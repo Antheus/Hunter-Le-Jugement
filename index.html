@@ -1,0 +1,3949 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunter : Le Jugement - Assistant Officiel (5e Édition)</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* =====================================================================
+       VARIABLES & THÈME WORLD OF DARKNESS / HUNTER
+       ===================================================================== */
+    :root {
+      --bg-dark: #0a0c10;
+      --bg-card: #131722;
+      --bg-card-alt: #181d2a;
+      --bg-input: #0e111a;
+      --border-color: #272d3f;
+      --border-accent: #8b181b;
+      --border-focus: #c53030;
+      
+      --accent-red: #c53030;
+      --accent-red-hover: #e53e3e;
+      --accent-red-glow: rgba(197, 48, 48, 0.35);
+      
+      --accent-amber: #d69e2e;
+      --accent-amber-glow: rgba(214, 158, 46, 0.25);
+      
+      --accent-danger: #e53e3e;
+      --accent-success: #38a169;
+      --accent-cyan: #319795;
+      
+      --text-main: #edf2f7;
+      --text-muted: #a0aec0;
+      --text-dim: #718096;
+      --text-gold: #f6e05e;
+      
+      --dice-reg-bg: #8b181b;
+      --dice-reg-text: #ffffff;
+      --dice-desp-bg: #111111;
+      --dice-desp-border: #dd6b20;
+      --dice-desp-text: #dd6b20;
+      
+      --font-display: 'Cinzel', serif;
+      --font-headers: 'Rajdhani', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+      
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 15px rgba(197, 48, 48, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(139, 24, 27, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(214, 158, 46, 0.05) 0%, transparent 40%),
+        linear-gradient(to bottom, #090b0e, #0f1218);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a3144;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-red);
+    }
+
+    /* =====================================================================
+       TYPOGRAPHIE & BASE
+       ===================================================================== */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-headers);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .title-cinzel {
+      font-family: var(--font-display);
+      letter-spacing: 0.1em;
+    }
+
+    a {
+      color: var(--accent-amber);
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       EN-TÊTE / NAVIGATION
+       ===================================================================== */
+    header {
+      background: rgba(15, 18, 26, 0.95);
+      border-bottom: 2px solid var(--border-accent);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #8b181b, #4a0e10);
+      border: 1px solid #d69e2e;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(139, 24, 27, 0.5);
+    }
+
+    .brand-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: #f6e05e;
+    }
+
+    .brand-titles h1 {
+      font-size: 1.35rem;
+      font-family: var(--font-display);
+      color: #f7fafc;
+      line-height: 1.1;
+      text-shadow: 0 0 10px rgba(197, 48, 48, 0.5);
+    }
+
+    .brand-titles p {
+      font-size: 0.75rem;
+      color: var(--accent-amber);
+      font-family: var(--font-headers);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--bg-dark);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-headers);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 0 12px var(--accent-red-glow);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-action {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-headers);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #1f2537;
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .btn-action.primary {
+      background: linear-gradient(135deg, #9b1c1c, #6d1214);
+      border-color: #c53030;
+      color: #fff;
+    }
+
+    .btn-action.primary:hover {
+      background: linear-gradient(135deg, #c53030, #8b181b);
+      box-shadow: 0 0 10px rgba(197, 48, 48, 0.5);
+    }
+
+    /* =====================================================================
+       MAIN LAYOUT & CONTENEUR
+       ===================================================================== */
+    main {
+      max-width: 1400px;
+      margin: 1.5rem auto 3rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       CARTE / CONTENEURS DE SECTION
+       ===================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .card.accented {
+      border-top: 3px solid var(--accent-red);
+    }
+
+    .card.amber {
+      border-top: 3px solid var(--accent-amber);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      color: var(--accent-amber);
+      font-family: var(--font-headers);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .card-badge.valid {
+      background: rgba(56, 161, 105, 0.2);
+      color: #68d391;
+      border: 1px solid rgba(56, 161, 105, 0.4);
+    }
+
+    .card-badge.warning {
+      background: rgba(229, 62, 62, 0.2);
+      color: #fc8181;
+      border: 1px solid rgba(229, 62, 62, 0.4);
+    }
+
+    /* Grilles flexibles */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* =====================================================================
+       FORMULAIRES & SÉLECTEURS STRICTS
+       ===================================================================== */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-family: var(--font-headers);
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-label span.req {
+      color: var(--accent-red);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 2px var(--accent-red-glow);
+    }
+
+    .form-select {
+      cursor: pointer;
+    }
+
+    .form-select option {
+      background: #181d2a;
+      color: #fff;
+    }
+
+    .form-help {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+      line-height: 1.35;
+    }
+
+    /* =====================================================================
+       COMPTEURS DE POINTS & INDICATEURS DE CONFORMITÉ
+       ===================================================================== */
+    .rules-tracker-bar {
+      background: rgba(14, 17, 26, 0.9);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .tracker-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tracker-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-family: var(--font-headers);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tracker-pill .value {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .tracker-pill.ok {
+      border-color: rgba(56, 161, 105, 0.6);
+      color: #68d391;
+    }
+
+    .tracker-pill.warning {
+      border-color: rgba(229, 62, 62, 0.6);
+      color: #fc8181;
+    }
+
+    /* =====================================================================
+       TABLEAUX DES ATTRIBUTS & COMPÉTENCES
+       ===================================================================== */
+    .trait-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      transition: background 0.15s;
+    }
+
+    .trait-row:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .trait-name-wrap {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .trait-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #edf2f7;
+    }
+
+    .trait-spec {
+      font-size: 0.75rem;
+      color: var(--accent-amber);
+      font-style: italic;
+    }
+
+    .trait-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dots-selector {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid #4a5568;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s;
+    }
+
+    .dot-btn:hover {
+      border-color: var(--accent-red);
+      transform: scale(1.15);
+    }
+
+    .dot-btn.filled {
+      background: var(--accent-red);
+      border-color: #e53e3e;
+      box-shadow: 0 0 5px rgba(229, 62, 62, 0.4);
+    }
+
+    .dot-btn.gold {
+      background: var(--accent-amber);
+      border-color: #f6e05e;
+      box-shadow: 0 0 5px var(--accent-amber-glow);
+    }
+
+    /* Sélecteur de score direct (strict dropdown) */
+    .score-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.4rem;
+      border-radius: var(--radius-sm);
+      width: 50px;
+      text-align: center;
+    }
+
+    .score-select:focus {
+      outline: none;
+      border-color: var(--accent-red);
+    }
+
+    /* =====================================================================
+       CARTES DE CHOIX EXCLUSIF (CRÉDO, MOTIVATION, PACKAGES)
+       ===================================================================== */
+    .selection-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .choice-card {
+      display: block;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      appearance: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .choice-card:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 3px;
+    }
+
+    .choice-card:hover {
+      border-color: rgba(214, 158, 46, 0.5);
+      background: #151a24;
+      transform: translateY(-2px);
+    }
+
+    .choice-card.selected {
+      border-color: var(--accent-red);
+      background: rgba(197, 48, 48, 0.12);
+      box-shadow: 0 0 10px rgba(197, 48, 48, 0.25);
+    }
+
+    .choice-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      color: var(--accent-red);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .choice-card-title {
+      font-family: var(--font-headers);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .choice-card-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .choice-card-meta {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       MODE JEU (PLAY MODE) : FICHE INTERACTIVE & LANCEUR DE DÉS
+       ===================================================================== */
+    .sheet-hero {
+      background: linear-gradient(135deg, #131722, #1d171d);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-red);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .sheet-hero {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .hero-name {
+      font-size: 1.8rem;
+      font-family: var(--font-display);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: var(--accent-amber);
+      font-family: var(--font-headers);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-drives {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-drives strong {
+      color: #fff;
+    }
+
+    /* PISTES DE SANTÉ & VOLONTÉ */
+    .track-container {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+    }
+
+    .track-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .track-title {
+      font-family: var(--font-headers);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #edf2f7;
+      text-transform: uppercase;
+    }
+
+    .track-boxes {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .track-box {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #4a5568;
+      background: var(--bg-input);
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 900;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .track-box:hover {
+      border-color: #fff;
+    }
+
+    .track-box.superficial {
+      background: #744210;
+      color: #f6e05e;
+      border-color: #d69e2e;
+    }
+
+    .track-box.aggravated {
+      background: #742a2a;
+      color: #feb2b2;
+      border-color: #e53e3e;
+    }
+
+    /* PISTES CELLULE : DÉTRESSE & DANGER */
+    .cell-trackers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cell-tracker-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .cell-tracker-card.danger {
+      border-left: 4px solid var(--accent-red);
+    }
+
+    .cell-tracker-card.desperation {
+      border-left: 4px solid var(--accent-amber);
+    }
+
+    .cell-tracker-info h3 {
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .cell-tracker-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .stepper-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .stepper-btn {
+      width: 28px;
+      height: 28px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .stepper-btn:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    .stepper-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      min-width: 32px;
+      text-align: center;
+    }
+
+    /* ÉTAT DE DÉSESPOIR (DESPAIR) */
+    .despair-banner {
+      background: rgba(229, 62, 62, 0.15);
+      border: 1px solid var(--accent-red);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .despair-banner.inactive {
+      display: none;
+    }
+
+    .despair-text {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .despair-icon {
+      font-size: 1.5rem;
+      color: var(--accent-red);
+    }
+
+    /* =====================================================================
+       LANCEUR DE DÉS (DICE ROLLER)
+       ===================================================================== */
+    .dice-roller-panel {
+      background: linear-gradient(180deg, #161a25 0%, #10131c 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+      margin-bottom: 2rem;
+    }
+
+    .roller-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .desperation-toggle-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .desperation-toggle-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-amber);
+      cursor: pointer;
+    }
+
+    .roll-action-group {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .btn-roll {
+      background: linear-gradient(135deg, #c53030, #821417);
+      border: 1px solid #fc8181;
+      color: #fff;
+      font-family: var(--font-headers);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.75rem 2rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 15px rgba(197, 48, 48, 0.4);
+      transition: all 0.2s;
+    }
+
+    .btn-roll:hover {
+      background: linear-gradient(135deg, #e53e3e, #9b1c1c);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(197, 48, 48, 0.6);
+    }
+
+    .btn-roll:active {
+      transform: translateY(0);
+    }
+
+    .btn-reroll {
+      background: rgba(214, 158, 46, 0.15);
+      border: 1px solid var(--accent-amber);
+      color: var(--accent-amber);
+      font-family: var(--font-headers);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-reroll:hover {
+      background: var(--accent-amber);
+      color: #000;
+    }
+
+    /* ZONE D'AFFICHAGE DES DÉS */
+    .dice-tray {
+      background: #090b10;
+      border: 2px dashed #242b3d;
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .dice-results-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    /* DESIGN DU DÉ D10 */
+    .die {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 800;
+      position: relative;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .die.regular {
+      background: linear-gradient(135deg, #8b181b, #4e0f11);
+      border: 2px solid #e53e3e;
+      color: #fff;
+    }
+
+    .die.desperation {
+      background: linear-gradient(135deg, #181818, #000000);
+      border: 2px solid var(--accent-amber);
+      color: #f6e05e;
+      box-shadow: 0 0 10px rgba(214, 158, 46, 0.35);
+    }
+
+    .die.success {
+      box-shadow: 0 0 12px rgba(56, 161, 105, 0.7);
+    }
+
+    .die.critical {
+      border-color: #f6e05e;
+      box-shadow: 0 0 14px rgba(246, 224, 94, 0.85);
+      animation: pulseGlow 1.5s infinite alternate;
+    }
+
+    .die.fumble {
+      border-color: #ff3333;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.9);
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .die-sub {
+      font-size: 0.55rem;
+      font-family: var(--font-headers);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+      margin-top: -3px;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+
+    /* RÉSULTAT NARRATIF GLOBAL */
+    .roll-summary-badge {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-family: var(--font-headers);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      max-width: 650px;
+      width: 100%;
+    }
+
+    .roll-summary-badge.success-crit {
+      background: rgba(214, 158, 46, 0.2);
+      border: 1px solid var(--accent-amber);
+      color: #f6e05e;
+    }
+
+    .roll-summary-badge.success-normal {
+      background: rgba(56, 161, 105, 0.2);
+      border: 1px solid var(--accent-success);
+      color: #68d391;
+    }
+
+    .roll-summary-badge.failure {
+      background: rgba(160, 174, 192, 0.15);
+      border: 1px solid #718096;
+      color: #cbd5e0;
+    }
+
+    .roll-summary-badge.despair {
+      background: rgba(229, 62, 62, 0.25);
+      border: 2px solid var(--accent-red);
+      color: #feb2b2;
+    }
+
+    .roll-summary-badge.overreach {
+      background: rgba(221, 107, 32, 0.25);
+      border: 2px solid #dd6b20;
+      color: #fbd38d;
+    }
+
+    /* =====================================================================
+       HISTORIQUE DES JETS & MODALES
+       ===================================================================== */
+    .history-log {
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .history-entry {
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Modal générique */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    /* =====================================================================
+       MEDIA QUERIES (RESPONSIVE)
+       ===================================================================== */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-actions {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .nav-actions .btn-action {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      .nav-tabs {
+        width: 100%;
+        overflow-x: auto;
+      }
+      .nav-btn {
+        flex: 1;
+        justify-content: center;
+        font-size: 0.85rem;
+        padding: 0.4rem 0.5rem;
+      }
+      .cell-trackers {
+        grid-template-columns: 1fr;
+      }
+      .roller-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       PRINT STYLES
+       ===================================================================== */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      header, .dice-roller-panel, .nav-actions, .rules-tracker-bar, .stepper-btn-group {
+        display: none !important;
+      }
+      .card {
+        border: 1px solid #ccc !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+      }
+      .sheet-hero {
+        background: #f7f7f7 !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+      }
+      .hero-name, h1, h2, h3, .trait-name {
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       HEADER & NAVIGATION
+       =================================================================== -->
+  <header>
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <!-- Torch / Hunter Cross SVG icon -->
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L14.5 7H18L15 11.5L16.5 16.5L12 13.5L7.5 16.5L9 11.5L6 7H9.5L12 2Z" />
+            <path d="M12 14V22M9 18H15" stroke="#f6e05e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>Hunter : Le Jugement</h1>
+          <p>Assistant de Table &bull; 5e Édition Officielle</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" onclick="switchTab('tab-sheet')">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          Création / Fiche
+        </button>
+        <button class="nav-btn" onclick="switchTab('tab-play')">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
+          Table de Jeu & Jets
+        </button>
+        <button class="nav-btn" onclick="switchTab('tab-rules')">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+          Règles Officielles
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-action primary" onclick="saveCharacter()" title="Enregistrer le personnage dans le navigateur">
+          💾 Sauvegarder
+        </button>
+        <button class="btn-action" onclick="newCharacterPrompt()" title="Créer un nouveau chasseur">
+          ➕ Nouveau
+        </button>
+        <button class="btn-action" onclick="openCharactersModal()" title="Gérer mes personnages">
+          👥 Personnages
+        </button>
+        <button class="btn-action" onclick="exportJSON()" title="Exporter en fichier JSON">
+          📤 Exporter
+        </button>
+        <button class="btn-action" onclick="triggerImportJSON()" title="Importer un fichier JSON">
+          📥 Importer
+        </button>
+        <input type="file" id="json-file-input" style="display: none;" accept=".json" onchange="importJSONFile(event)">
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       MAIN CONTAINER
+       =================================================================== -->
+  <main>
+
+    <!-- ===============================================================
+         ONGLET 1 : CRÉATION DU PERSONNAGE / FICHE COMPLÈTE
+         =============================================================== -->
+    <div id="tab-sheet" class="tab-content active">
+
+      <!-- BANDEAU D'ÉTAT DE CONFORMITÉ AUX RÈGLES OFFICIELLES -->
+      <div class="rules-tracker-bar">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <strong style="font-family: var(--font-headers); text-transform: uppercase; color: #fff;">Conformité aux règles :</strong>
+          <span id="global-compliance-badge" class="card-badge warning">En cours d'ajustement</span>
+        </div>
+        
+        <div class="tracker-pills">
+          <div id="pill-attributes" class="tracker-pill warning" title="Répartition requise : 1 à 4, 3 à 3, 4 à 2, 1 à 1">
+            Attributs: <span class="value" id="tracker-attr-text">4(0/1) 3(0/3) 2(0/4) 1(0/1)</span>
+          </div>
+          <div id="pill-skills" class="tracker-pill warning" title="Répartition selon le package choisi">
+            Compétences: <span class="value" id="tracker-skills-text">Non configuré</span>
+          </div>
+          <div id="pill-advantages" class="tracker-pill warning" title="Doit valoir 7 points d'avantages et 2 points de handicaps">
+            Avantages: <span class="value" id="tracker-adv-text">0/7 pts</span> | Handicaps: <span class="value" id="tracker-flaws-text">0/2 pts</span>
+          </div>
+        </div>
+
+        <button class="btn-action" onclick="applyPresetArch()" style="font-size: 0.78rem;">
+          ⚡ Modèles rapides légaux
+        </button>
+      </div>
+
+      <!-- SECTION 1 : IDENTITÉ & CONCEPT -->
+      <div class="card accented">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            1. Identité & Concept
+          </h2>
+          <span class="card-badge">Éléments Libres & Définition</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="char-name">Nom du Chasseur <span class="req">*</span></label>
+            <input type="text" id="char-name" class="form-input" placeholder="Ex: Lucas Moreau, Sarah Vance..." oninput="updateCharData('name', this.value)">
+            <div class="form-help">Saisie libre autorisée par les règles.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="char-concept-select">Concept du Personnage</label>
+            <select id="char-concept-select" class="form-select" onchange="onConceptSelect(this.value)">
+              <option value="">-- Choisir un concept officiel ou personnalisé --</option>
+              <option value="Ex-inspecteur de police désabusé">Ex-inspecteur de police désabusé</option>
+              <option value="Ambulancier de nuit en quête de vérité">Ambulancier de nuit en quête de vérité</option>
+              <option value="Journaliste d'investigation obstiné">Journaliste d'investigation obstiné</option>
+              <option value="Hacker du darknet traquant le Voile">Hacker du darknet traquant le Voile</option>
+              <option value="Mécanicien vétéran au lourd passé">Mécanicien vétéran au lourd passé</option>
+              <option value="Prêtre hanté par un exorcisme raté">Prêtre hanté par un exorcisme raté</option>
+              <option value="Universitaire spécialiste des mythes urbains">Universitaire spécialiste des mythes urbains</option>
+              <option value="Agent de sécurité nocturne insomniaque">Agent de sécurité nocturne insomniaque</option>
+              <option value="Médecin légiste ayant vu l'impossible">Médecin légiste ayant vu l'impossible</option>
+              <option value="Vagabond éveillé par un traumatisme">Vagabond éveillé par un traumatisme</option>
+              <option value="custom">[Autre concept personnalisé...]</option>
+            </select>
+            <input type="text" id="char-concept-custom" class="form-input" style="display: none; margin-top: 0.35rem;" placeholder="Saisir votre concept..." aria-label="Concept personnalisé" oninput="updateCharData('concept', this.value)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="char-cell">Nom de la Cellule</label>
+            <input type="text" id="char-cell" class="form-input" placeholder="Ex: Les Veilleurs du 13e, Cellule Lazare..." oninput="updateCharData('cell', this.value)">
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 0.5rem;">
+          <div class="form-group">
+            <label class="form-label" for="char-ambition-select">Ambition (Objectif à Long Terme)</label>
+            <select id="char-ambition-select" class="form-select" onchange="onAmbitionSelect(this.value)">
+              <option value="">-- Sélectionner une Ambition --</option>
+              <option value="Démanteler le culte vampirique local">Démanteler le culte vampirique local</option>
+              <option value="Purger le quartier de l'influence surnaturelle">Purger le quartier de l'influence surnaturelle</option>
+              <option value="Retrouver la créature responsable de la mort d'un proche">Retrouver la créature responsable de la mort d'un proche</option>
+              <option value="Prouver l'existence des monstres aux yeux du monde">Prouver l'existence des monstres aux yeux du monde</option>
+              <option value="Établir un réseau de refuges sécurisés pour survivants">Établir un réseau de refuges sécurisés pour survivants</option>
+              <option value="custom">[Autre ambition sur mesure...]</option>
+            </select>
+            <input type="text" id="char-ambition-custom" class="form-input" style="display: none; margin-top: 0.35rem;" placeholder="Votre ambition..." aria-label="Ambition personnalisée" oninput="updateCharData('ambition', this.value)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="char-desire-select">Désir (Objectif de Session)</label>
+            <select id="char-desire-select" class="form-select" onchange="onDesireSelect(this.value)">
+              <option value="">-- Sélectionner un Désir --</option>
+              <option value="Obtenir les enregistrements vidéo de la planque">Obtenir les enregistrements vidéo de la planque</option>
+              <option value="Interroger le témoin de la ruelle">Interroger le témoin de la ruelle</option>
+              <option value="Se procurer des munitions artisanales incendiaires">Se procurer des munitions artisanales incendiaires</option>
+              <option value="Protéger mon Attache d'une surveillance suspecte">Protéger mon Attache d'une surveillance suspecte</option>
+              <option value="Réparer notre véhicule avant la tombée de la nuit">Réparer notre véhicule avant la tombée de la nuit</option>
+              <option value="custom">[Autre désir immédiat...]</option>
+            </select>
+            <input type="text" id="char-desire-custom" class="form-input" style="display: none; margin-top: 0.35rem;" placeholder="Votre désir de session..." aria-label="Désir personnalisé" oninput="updateCharData('desire', this.value)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="char-touchstone">Attache (Touchstone humaine)</label>
+            <input type="text" id="char-touchstone" class="form-input" placeholder="Ex: Hélène (soeur cadette), Dr Chen (mentor)..." oninput="updateCharData('touchstone', this.value)">
+            <div class="form-help">L'humain qui vous relie à votre humanité et vous préserve du Désespoir.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 : CRÉDO & MOTIVATION (PULSION) -->
+      <div class="grid-2">
+        <!-- CRÉDO -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 16h2v2h-2zm0-6h2v4h-2z"/></svg>
+              2. Crédo (Doctrine de Chasse)
+            </h2>
+            <span class="card-badge">Sélection exclusive</span>
+          </div>
+          <div class="form-help" style="margin-bottom: 0.75rem;">
+            Le <strong>Crédo</strong> définit <em>comment</em> vous chassez et votre approche opérationnelle.
+          </div>
+
+          <div class="selection-cards" id="creed-cards-container" role="group" aria-label="Choisir le credo">
+            <!-- Injecté par JS depuis la liste officielle des 5 crédos -->
+          </div>
+        </div>
+
+        <!-- MOTIVATION / PULSION (DRIVE) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              3. Motivation / Pulsion (Drive)
+            </h2>
+            <span class="card-badge">Sélection officielle</span>
+          </div>
+          <div class="form-help" style="margin-bottom: 0.75rem;">
+            La <strong>Motivation</strong> définit <em>pourquoi</em> vous risquez votre vie. Elle détermine aussi la condition de votre <strong>Rédemption</strong> en cas de Désespoir !
+          </div>
+
+          <div class="selection-cards" id="drive-cards-container" role="group" aria-label="Choisir la pulsion">
+            <!-- Injecté par JS depuis la liste officielle des 7 drives -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3 : CARACTÉRISTIQUES (ATTRIBUTS) -->
+      <div class="card accented">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 18c4.42 0 8-3.58 8-8s-3.58-8-8-8-8 3.58-8 8 3.58 8 8 8zm1-13h-2v4H7v2h4v4h2v-4h4v-2h-4V7z"/></svg>
+            4. Caractéristiques (Attributs)
+          </h2>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <span class="card-badge" id="attr-quota-badge">Règle : 1×[4], 3×[3], 4×[2], 1×[1]</span>
+          </div>
+        </div>
+
+        <div class="form-help" style="margin-bottom: 1rem;">
+          Selon les règles officielles de <em>Hunter: The Reckoning 5e</em>, vous devez obligatoirement répartir : 
+          <strong>un attribut à 4</strong>, <strong>trois attributs à 3</strong>, <strong>quatre attributs à 2</strong>, et <strong>un attribut à 1</strong>.
+          Choisissez la valeur de chaque attribut dans les listes ci-dessous.
+        </div>
+
+        <div class="grid-3">
+          <!-- PHYSIQUES -->
+          <div class="card" style="background: var(--bg-card-alt); border-top: 2px solid #e53e3e;">
+            <div class="card-header" style="margin-bottom: 0.5rem; padding-bottom: 0.4rem;">
+              <h3 style="font-size: 0.95rem; color: #fc8181;">Physiques</h3>
+              <span style="font-size: 0.75rem; color: var(--text-dim);">Corps & Réflexes</span>
+            </div>
+            <div id="attr-col-physical"></div>
+          </div>
+
+          <!-- SOCIAUX -->
+          <div class="card" style="background: var(--bg-card-alt); border-top: 2px solid #319795;">
+            <div class="card-header" style="margin-bottom: 0.5rem; padding-bottom: 0.4rem;">
+              <h3 style="font-size: 0.95rem; color: #81e6d9;">Sociaux</h3>
+              <span style="font-size: 0.75rem; color: var(--text-dim);">Magnétisme & Volonté</span>
+            </div>
+            <div id="attr-col-social"></div>
+          </div>
+
+          <!-- MENTAUX -->
+          <div class="card" style="background: var(--bg-card-alt); border-top: 2px solid #d69e2e;">
+            <div class="card-header" style="margin-bottom: 0.5rem; padding-bottom: 0.4rem;">
+              <h3 style="font-size: 0.95rem; color: #f6e05e;">Mentaux</h3>
+              <span style="font-size: 0.75rem; color: var(--text-dim);">Esprit & Déduction</span>
+            </div>
+            <div id="attr-col-mental"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 : COMPÉTENCES (SKILLS) -->
+      <div class="card accented">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+            5. Compétences & Spécialités
+          </h2>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <span class="card-badge" id="skill-package-badge">Package en cours</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.25rem;">
+          <div class="form-label" id="skill-packages-label">Sélection du package de compétences officiel <span class="req">*</span></div>
+          <div class="selection-cards" id="skill-packages-container" role="group" aria-labelledby="skill-packages-label">
+            <!-- Rempli en JS avec Touche-à-tout, Équilibré, Spécialiste -->
+          </div>
+        </div>
+
+        <div id="skill-quotas-details" class="rules-tracker-bar" style="margin-bottom: 1rem; padding: 0.5rem 0.85rem;">
+          <!-- Détail des points restants par palier -->
+        </div>
+
+        <div class="grid-3">
+          <!-- PHYSIQUES -->
+          <div class="card" style="background: var(--bg-card-alt);">
+            <div class="card-header" style="margin-bottom: 0.4rem;">
+              <h3 style="font-size: 0.9rem; color: #fc8181;">Physiques (9)</h3>
+            </div>
+            <div id="skill-col-physical"></div>
+          </div>
+
+          <!-- SOCIALES -->
+          <div class="card" style="background: var(--bg-card-alt);">
+            <div class="card-header" style="margin-bottom: 0.4rem;">
+              <h3 style="font-size: 0.9rem; color: #81e6d9;">Sociales (9)</h3>
+            </div>
+            <div id="skill-col-social"></div>
+          </div>
+
+          <!-- MENTALES -->
+          <div class="card" style="background: var(--bg-card-alt);">
+            <div class="card-header" style="margin-bottom: 0.4rem;">
+              <h3 style="font-size: 0.9rem; color: #f6e05e;">Mentales (9)</h3>
+            </div>
+            <div id="skill-col-mental"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5 : ATOUTS (EDGES) & AMÉLIORATIONS (PERKS) -->
+      <div class="card accented">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            6. Atouts (Edges) & Améliorations (Perks)
+          </h2>
+          <span class="card-badge" id="edges-quota-badge">Règle : 2 Atouts + 1 Perk OU 1 Atout + 2 Perks</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="edge-config-select">Sélection de la configuration de départ <span class="req">*</span></label>
+          <select id="edge-config-select" class="form-select" onchange="onEdgeConfigChange(this.value)">
+            <option value="2-1">Configuration Polyvalente : 2 Atouts distincts + 1 Amélioration</option>
+            <option value="1-2">Configuration Spécialiste : 1 Atout unique + 2 Améliorations</option>
+          </select>
+        </div>
+
+        <div class="grid-2" id="edges-selection-area">
+          <!-- Dynamique selon la configuration 2-1 ou 1-2 -->
+        </div>
+      </div>
+
+      <!-- SECTION 6 : AVANTAGES & HANDICAPS (MERITS & FLAWS) -->
+      <div class="card accented">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            7. Avantages (7 pts) & Handicaps (2 pts)
+          </h2>
+          <span class="card-badge" id="adv-quota-badge">Requis : Exactement 7 pts d'Avantages / 2 pts de Handicaps</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- AVANTAGES (7 POINTS) -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h3 style="font-size: 0.95rem; color: #68d391;">Avantages (Mérites & Historiques)</h3>
+              <span id="adv-points-counter" style="font-family: var(--font-mono); font-size: 0.85rem; color: #68d391;">0 / 7 pts</span>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <select id="select-new-advantage" class="form-select">
+                <!-- Rempli avec les avantages officiels -->
+              </select>
+              <button class="btn-action primary" onclick="addSelectedAdvantage()">Ajouter</button>
+            </div>
+
+            <div id="advantages-list-container">
+              <!-- Liste dynamique des avantages choisis -->
+            </div>
+          </div>
+
+          <!-- HANDICAPS (2 POINTS) -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h3 style="font-size: 0.95rem; color: #fc8181;">Handicaps (Flaws)</h3>
+              <span id="flaw-points-counter" style="font-family: var(--font-mono); font-size: 0.85rem; color: #fc8181;">0 / 2 pts</span>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+              <select id="select-new-flaw" class="form-select">
+                <!-- Rempli avec les handicaps officiels -->
+              </select>
+              <button class="btn-action primary" onclick="addSelectedFlaw()">Ajouter</button>
+            </div>
+
+            <div id="flaws-list-container">
+              <!-- Liste dynamique des handicaps choisis -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOUTON D'ACTION DE PASSAGE EN JEU -->
+      <div style="text-align: center; margin-top: 1.5rem;">
+        <button class="btn-roll" onclick="goToPlayMode()">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          Prêt à chasser ! Passer à la Table de Jeu
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ===============================================================
+         ONGLET 2 : TABLE DE JEU & JETS DE DÉS (PLAY MODE)
+         =============================================================== -->
+    <div id="tab-play" class="tab-content">
+      
+      <!-- BANNIÈRE D'ÉTAT DE DÉSESPOIR (DÉCLENCHÉE SI ÉCHEC CRITIQUE SUR DÉ DE DÉTRESSE) -->
+      <div id="despair-alert-banner" class="despair-banner inactive">
+        <div class="despair-text">
+          <div class="despair-icon">☠</div>
+          <div>
+            <strong style="color: #fc8181; font-family: var(--font-headers); text-transform: uppercase;">Attention : Votre chasseur est en DÉSESPOIR !</strong>
+            <p style="font-size: 0.82rem; color: #cbd5e0; margin-top: 0.2rem;">
+              Vous ne pouvez plus faire appel à votre Motivation ni ajouter de dés de Détresse à vos jets.<br>
+              <strong>Condition de Rédemption :</strong> <span id="despair-redemption-text" style="color: var(--accent-amber);">Accomplir un acte en lien avec votre pulsion.</span>
+            </p>
+          </div>
+        </div>
+        <button class="btn-action" onclick="clearDespairStatus()" style="border-color: #68d391; color: #68d391;">
+          ✓ Rédemption accomplie (Lever le Désespoir)
+        </button>
+      </div>
+
+      <!-- HERO DE FICHE VIVANTE -->
+      <div class="sheet-hero">
+        <div>
+          <h2 class="hero-name" id="play-hero-name">Chasseur Sans Nom</h2>
+          <div class="hero-meta" id="play-hero-meta">Crédo : Inconnu &bull; Concept : En cours</div>
+          <div class="hero-drives">
+            <div><strong>Motivation :</strong> <span id="play-hero-drive">-</span></div>
+            <div><strong>Rédemption :</strong> <span id="play-hero-redemption" style="color: var(--accent-amber);">-</span></div>
+            <div><strong>Ambition :</strong> <span id="play-hero-ambition">-</span> | <strong>Désir :</strong> <span id="play-hero-desire">-</span></div>
+          </div>
+        </div>
+
+        <!-- PISTE SANTÉ -->
+        <div class="track-container">
+          <div class="track-header">
+            <span class="track-title">Santé</span>
+            <span id="play-health-counter" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-amber);">Max : 6</span>
+          </div>
+          <div class="track-boxes" id="play-health-boxes">
+            <!-- Cases dynamiques -->
+          </div>
+          <div style="font-size: 0.68rem; color: var(--text-dim); margin-top: 0.4rem;">
+            Clic : Superficiel (/) &bull; Double-clic : Aggravé (X) &bull; Reset : Clic droit
+          </div>
+        </div>
+
+        <!-- PISTE VOLONTÉ -->
+        <div class="track-container">
+          <div class="track-header">
+            <span class="track-title">Volonté</span>
+            <span id="play-willpower-counter" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-amber);">Max : 5</span>
+          </div>
+          <div class="track-boxes" id="play-willpower-boxes">
+            <!-- Cases dynamiques -->
+          </div>
+          <div style="font-size: 0.68rem; color: var(--text-dim); margin-top: 0.4rem;">
+            Dépensez 1 Volonté pour relancer jusqu'à 3 dés ordinaires !
+          </div>
+        </div>
+      </div>
+
+      <!-- CELL TRACKERS : DÉTRESSE (DESPERATION) & DANGER -->
+      <div class="cell-trackers">
+        <div class="cell-tracker-card desperation">
+          <div class="cell-tracker-info">
+            <h3 style="color: #f6e05e;">Détresse de la Cellule (1 - 5)</h3>
+            <p>Nombre de Dés de Détresse ajoutés quand vous puisez dans votre Pulsion.</p>
+          </div>
+          <div class="stepper-btn-group">
+            <button class="stepper-btn" onclick="adjustCellDesperation(-1)">-</button>
+            <div class="stepper-val" id="cell-desperation-val" style="color: #f6e05e;">1</div>
+            <button class="stepper-btn" onclick="adjustCellDesperation(1)">+</button>
+          </div>
+        </div>
+
+        <div class="cell-tracker-card danger">
+          <div class="cell-tracker-info">
+            <h3 style="color: #fc8181;">Danger de la Cellule (1 - 5)</h3>
+            <p>Menace et traque des monstres. Augmente en cas d'Excès de Zèle (Overreach).</p>
+          </div>
+          <div class="stepper-btn-group">
+            <button class="stepper-btn" onclick="adjustCellDanger(-1)">-</button>
+            <div class="stepper-val" id="cell-danger-val" style="color: #fc8181;">1</div>
+            <button class="stepper-btn" onclick="adjustCellDanger(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANCEUR DE DÉS OFFICIEL (STORYTELLER D10) -->
+      <div class="dice-roller-panel">
+        <div class="card-header" style="margin-bottom: 1.25rem;">
+          <h2 class="card-title">
+            <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
+            Lanceur de Dés Officiel (Système V5 / HTR 5e)
+          </h2>
+          <span class="card-badge" id="pool-preview-badge">Réserve : 0 dés</span>
+        </div>
+
+        <div class="roller-controls">
+          <div class="form-group">
+            <label class="form-label" for="roll-select-attr">Attribut de Base</label>
+            <select id="roll-select-attr" class="form-select" onchange="calculateRollPool()">
+              <!-- Rempli en JS avec les 9 attributs et leur valeur -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="roll-select-skill">Compétence Associée</label>
+            <select id="roll-select-skill" class="form-select" onchange="calculateRollPool()">
+              <!-- Rempli en JS avec les 27 compétences et leur valeur -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="roll-select-diff">Difficulté Requise (Succès)</label>
+            <select id="roll-select-diff" class="form-select">
+              <option value="1">Difficulté 1 (Simple)</option>
+              <option value="2" selected>Difficulté 2 (Standard)</option>
+              <option value="3">Difficulté 3 (Difficile)</option>
+              <option value="4">Difficulté 4 (Très difficile)</option>
+              <option value="5">Difficulté 5 (Extrême)</option>
+              <option value="6">Difficulté 6 (Héroïque)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="roll-select-mod">Modificateur de Dés (+/-)</label>
+            <select id="roll-select-mod" class="form-select" onchange="calculateRollPool()">
+              <option value="-3">-3 dés (Circonstance très défavorable)</option>
+              <option value="-2">-2 dés</option>
+              <option value="-1">-1 dé</option>
+              <option value="0" selected>Aucun modificateur (+0)</option>
+              <option value="1">+1 dé (Circonstance favorable / Matériel)</option>
+              <option value="2">+2 dés</option>
+              <option value="3">+3 dés (Avantage majeur)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- OPTIONS DU JET : SPÉCIALITÉ ET DÉS DE DÉTRESSE -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+          <label class="desperation-toggle-box" style="flex: 1; min-width: 250px;">
+            <input type="checkbox" id="roll-check-spec" onchange="calculateRollPool()">
+            <div>
+              <strong style="color: #fff; font-size: 0.85rem;">Appliquer une Spécialité (+1 Dé)</strong>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">Si l'action correspond précisément à votre spécialisation de compétence.</div>
+            </div>
+          </label>
+
+          <label class="desperation-toggle-box" id="roll-desperation-box" style="flex: 1; min-width: 280px; border-color: rgba(214, 158, 46, 0.4);">
+            <input type="checkbox" id="roll-check-desperation" onchange="calculateRollPool()">
+            <div>
+              <strong style="color: #f6e05e; font-size: 0.85rem;">Puiser dans la Motivation (Dés de Détresse)</strong>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">
+                Ajoute <span id="roll-desp-dice-count">1</span> dé(s) de Détresse. <span style="color: #fc8181;">Risque : '1' = Excès de zèle ou Désespoir !</span>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- ACTIONS DE LANCER -->
+        <div class="roll-action-group">
+          <button class="btn-roll" onclick="executeRoll()">
+            🎲 LANCER LES DÉS
+          </button>
+          <button class="btn-reroll" id="btn-reroll-willpower" onclick="rerollWithWillpower()" style="display: none;">
+            ⚡ Relance de Volonté (Relancer jusqu'à 3 dés ordinaires)
+          </button>
+          <button class="btn-action" onclick="toggleDespairManual()" style="font-size: 0.8rem;">
+            ⚠️ Basculer Désespoir manuel
+          </button>
+        </div>
+
+        <!-- ZONE DU PLATEAU DE DÉS (TRAY) -->
+        <div class="dice-tray" id="dice-tray">
+          <div id="dice-placeholder" style="color: var(--text-dim); font-size: 0.9rem; text-align: center;">
+            Sélectionnez votre réserve ci-dessus ou cliquez sur une compétence dans votre fiche, puis cliquez sur <strong>LANCER LES DÉS</strong>.
+          </div>
+
+          <div class="dice-results-container" id="dice-display-area" style="display: none;">
+            <!-- Dés D10 injectés dynamiquement -->
+          </div>
+
+          <div class="roll-summary-badge" id="roll-summary-badge" style="display: none;">
+            <!-- Message de résultat narratif officiel -->
+          </div>
+        </div>
+
+        <!-- HISTORIQUE RÉCENT DES JETS -->
+        <div style="margin-top: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+            <span style="font-size: 0.8rem; font-family: var(--font-headers); font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+              Journal des jets de la session
+            </span>
+            <button class="btn-action" onclick="clearRollHistory()" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;">Effacer</button>
+          </div>
+          <div class="history-log" id="history-log">
+            <div style="color: var(--text-dim); padding: 0.3rem;">Aucun jet effectué pour le moment.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ACCÈS DIRECT DEPUIS LA FICHE EN MODE JEU -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            Vue Synthétique & Lancer Rapide
+          </h2>
+          <span class="card-badge">Cliquez sur un Attribut ou une Compétence pour armer le lanceur !</span>
+        </div>
+
+        <div class="grid-3">
+          <!-- ATTRIBUTS CLICABLES -->
+          <div>
+            <h3 style="font-size: 0.9rem; color: var(--accent-amber); margin-bottom: 0.5rem;">Attributs (Cliquer pour armer)</h3>
+            <div id="play-attributes-quicklist"></div>
+          </div>
+
+          <!-- COMPÉTENCES LES PLUS HAUTES -->
+          <div>
+            <h3 style="font-size: 0.9rem; color: #68d391; margin-bottom: 0.5rem;">Compétences Majeures (2+)</h3>
+            <div id="play-skills-quicklist"></div>
+          </div>
+
+          <!-- ATOUTS ET FACULTÉS -->
+          <div>
+            <h3 style="font-size: 0.9rem; color: #fc8181; margin-bottom: 0.5rem;">Atouts & Équipement</h3>
+            <div id="play-edges-summary"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===============================================================
+         ONGLET 3 : RÈGLES OFFICIELLES & AIDE-MÉMOIRE
+         =============================================================== -->
+    <div id="tab-rules" class="tab-content">
+      <div class="card accented">
+        <div class="card-header">
+          <h2 class="card-title title-cinzel">Règles Officielles : Hunter Le Jugement (5e Édition)</h2>
+          <span class="card-badge valid">Arkhane Asylum Publishing / White Wolf</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="color: var(--accent-amber); margin-bottom: 0.4rem;">Le Système Storyteller (D10)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+              Chaque action incertaine nécessite de lancer une réserve de dés à 10 faces (d10), calculée par l'addition d'un <strong>Attribut + une Compétence</strong>.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-main); margin-left: 1.25rem; line-height: 1.6;">
+              <li><strong>Succès :</strong> Tout dé affichant <strong>6, 7, 8, 9 ou 10</strong> compte pour 1 succès.</li>
+              <li><strong>Réussite Critique :</strong> Chaque paire de <strong>10</strong> donne 2 succès supplémentaires (une paire de 10 équivaut donc à <strong>4 succès</strong>).</li>
+              <li><strong>Difficulté :</strong> Le nombre de succès requis fixé par le Conteur (généralement 2 pour une tâche standard).</li>
+            </ul>
+
+            <h3 style="color: var(--accent-red); margin-top: 1.25rem; margin-bottom: 0.4rem;">Détresse & Pulsion (Desperation & Drive)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+              Lorsque votre action s'inscrit directement dans la lignée de votre <strong>Motivation (Pulsion)</strong>, vous pouvez choisir de puiser dans la <strong>Détresse</strong> de votre cellule. Vous ajoutez alors autant de <strong>Dés de Détresse</strong> (d10 distincts) que le score actuel de Détresse de la cellule (de 1 à 5).
+            </p>
+          </div>
+
+          <div>
+            <h3 style="color: #fc8181; margin-bottom: 0.4rem;">Excès de Zèle & Désespoir (Overreach & Despair)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+              Les dés de Détresse offrent des succès critiques, mais comportent un danger immense. Si au moins un <strong>'1'</strong> apparaît sur un dé de Détresse :
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-main); margin-left: 1.25rem; line-height: 1.6;">
+              <li><strong>Si le jet est Réussi :</strong> Vous provoquez un <strong>Excès de Zèle (Overreach)</strong>. Votre action réussit mais attire l'attention ou crée une complication critique : le tracker de <strong>Danger</strong> de la cellule augmente immédiatement de +1 !</li>
+              <li><strong>Si le jet est Raté :</strong> Vous sombrez dans le <strong>Désespoir (Despair)</strong>. Le chasseur est anéanti moralement. Il perd tout accès à sa Pulsion et ne peut plus utiliser les dés de Détresse jusqu'à ce qu'il accomplisse sa <strong>Rédemption</strong>.</li>
+            </ul>
+
+            <h3 style="color: #68d391; margin-top: 1.25rem; margin-bottom: 0.4rem;">Relance de Volonté</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+              À tout moment après un jet, vous pouvez cocher 1 case de dégât Superficiel de <strong>Volonté</strong> pour relancer jusqu'à <strong>3 dés ordinaires</strong> qui n'étaient pas des succès (les dés de Détresse ne peuvent jamais être relancés par la volonté).
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+          <h3 style="color: var(--accent-amber); margin-bottom: 0.5rem;">Tableau des Crédos et des Pulsions Officielles</h3>
+          <div class="grid-2" style="font-size: 0.8rem; color: var(--text-muted);">
+            <div>
+              <strong style="color: #fff;">Crédos (Comment traquer) :</strong>
+              <p>• <strong>Entrepreneur :</strong> Approche technologique, artisanale, mercenariat ou recyclage de pièces surnaturelles.</p>
+              <p>• <strong>Croyant :</strong> Conviction sacrée, zèle mystique ou mission divine contre le mal.</p>
+              <p>• <strong>Inquisiteur :</strong> Recherche méthodique, archives, découverte et exploitation des faiblesses occultes.</p>
+              <p>• <strong>Martial :</strong> Discipline paramilitaire, armes lourdes, assauts tactiques coordonnés.</p>
+              <p>• <strong>Clandestin :</strong> Discrétion, piratage, infiltration, vie sous couverture et anonymat.</p>
+            </div>
+            <div>
+              <strong style="color: #fff;">Pulsions (Pourquoi risquer sa vie) :</strong>
+              <p>• <strong>Curiosité :</strong> Dévoiler le voile &bull; Rédemption : Découvrir une faiblesse majeure.</p>
+              <p>• <strong>Expiation :</strong> Racheter une faute passée &bull; Rédemption : Prendre un coup pour un autre.</p>
+              <p>• <strong>Vengeance :</strong> Détruire les bourreaux &bull; Rédemption : Frapper au coeur la proie.</p>
+              <p>• <strong>Serment :</strong> Honorer une promesse absolue &bull; Rédemption : Respecter le devoir juré.</p>
+              <p>• <strong>Cupidité :</strong> S'approprier butin & reliques &bull; Rédemption : Piller une ressource occulte.</p>
+              <p>• <strong>Orgueil :</strong> Prouver la supériorité de l'Homme &bull; Rédemption : Dominer la créature dans un duel.</p>
+              <p>• <strong>Envie :</strong> Convoiter la puissance ennemie &bull; Rédemption : Prélever un fluide ou secret de pouvoir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================
+       MODALE DE GESTION DES PERSONNAGES
+       =================================================================== -->
+  <div class="modal-overlay" id="characters-modal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">👥 Gestion des Chasseurs</h3>
+        <button class="btn-action" onclick="closeCharactersModal()">✕ Fermer</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Tous vos chasseurs enregistrés dans ce navigateur. Vous pouvez passer d'un personnage à l'autre en un clic.
+      </p>
+
+      <div id="characters-list-container" style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem;">
+        <!-- Injecté en JS -->
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button class="btn-action primary" onclick="newCharacterFromModal()">➕ Créer un Nouveau Chasseur</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SCRIPTS JAVASCRIPT : MOTEUR OFFICIEL DU JEU
+       =================================================================== -->
+  <script>
+    /* ===================================================================
+       DONNÉES OFFICIELLES HUNTER 5E (ARKHANE ASYLUM / WHITE WOLF)
+       =================================================================== */
+    
+    // 1. LES 5 CRÉDOS OFFICIELS
+    const OFFICIAL_CREEDS = [
+      {
+        id: "entrepreneur",
+        name: "Entrepreneur",
+        desc: "Innovateurs pragmatiques et débrouillards qui voient la traque à travers l'expérimentation, les technologies de pointe, la fabrication de matériel ou le profit tiré des ressources occultes.",
+        motto: "Adapter, inventer et exploiter."
+      },
+      {
+        id: "faithful",
+        name: "Croyant",
+        desc: "Guidés par une foi religieuse, une spiritualité absolue ou un code moral inviolable. Ils considèrent la chasse comme un devoir sacré face aux ténèbres.",
+        motto: "La lumière guidera nos pas."
+      },
+      {
+        id: "inquisitive",
+        name: "Inquisiteur",
+        desc: "Érudits, enquêteurs et analystes méticuleux. Ils traquent les connaissances secrètes, cataloguent les monstres et exploitent méthodiquement leurs faiblesses occultes.",
+        motto: "Connaître l'ennemi pour le détruire."
+      },
+      {
+        id: "martial",
+        name: "Martial",
+        desc: "Soldats, tacticiens et combattants de première ligne. Ils abordent la chasse avec la rigueur des opérations paramilitaires et une puissance de feu implacable.",
+        motto: "Discipline, puissance et assaut direct."
+      },
+      {
+        id: "underground",
+        name: "Clandestin",
+        desc: "Spécialistes de l'ombre, pirates informatiques, faussaires et infiltrateurs. Ils frappent depuis les angles morts de la société sans jamais laisser de trace.",
+        motto: "Invisible jusqu'au coup de grâce."
+      }
+    ];
+
+    // 2. LES 7 MOTIVATIONS / PULSIONS (DRIVES) OFFICIELLES
+    const OFFICIAL_DRIVES = [
+      {
+        id: "curiosity",
+        name: "Curiosité",
+        desc: "Vous devez percer le voile et comprendre la vérité derrière les mensonges surnaturels du monde.",
+        redemption: "La cellule découvre un indice capital ou un secret jusque-là caché concernant la cible."
+      },
+      {
+        id: "atonement",
+        name: "Expiation",
+        desc: "Vous cherchez à racheter une tragédie, un crime ou une négligence passée qui a coûté cher.",
+        redemption: "Vous vous interposez pour protéger quelqu'un ou secourir un allié au péril immédiat de votre vie."
+      },
+      {
+        id: "vengeance",
+        name: "Vengeance",
+        desc: "Les créatures de la nuit vous ont tout pris. Vous ne trouverez la paix qu'en anéantissant vos bourreaux.",
+        redemption: "La cellule porte un coup direct dévastateur ou élimine une créature liée à votre rancœur."
+      },
+      {
+        id: "oath",
+        name: "Serment",
+        desc: "Vous êtes lié par une promesse d'honneur, un vœu sacré ou un serment fait à une personne ou un idéal.",
+        redemption: "Vous accomplissez une action héroïque respectant ou faisant progresser votre promesse jurée."
+      },
+      {
+        id: "greed",
+        name: "Cupidité",
+        desc: "La chasse offre un accès unique à des artefacts d'une valeur inestimable, du pouvoir et des richesses.",
+        redemption: "Vous sécurisez une ressource rare, un artefact ou un butin substantiel issu d'une proie."
+      },
+      {
+        id: "pride",
+        name: "Orgueil",
+        desc: "Vous voulez prouver que l'intelligence et la ténacité humaine surpassent tous les prédateurs de la nuit.",
+        redemption: "Vous dominez ou déjouez la créature lors d'une confrontation directe d'esprit ou d'adresse."
+      },
+      {
+        id: "envy",
+        name: "Envie",
+        desc: "Vous convoitez les dons surnaturels, la force mystique ou la longévité des créatures que vous traquez.",
+        redemption: "Vous réussissez à prélever un échantillon de pouvoir, un fluide rare ou à soutirer une faveur au monstre."
+      }
+    ];
+
+    // 3. LES 9 ATTRIBUTS OFFICIELS
+    const OFFICIAL_ATTRIBUTES = {
+      physical: [
+        { id: "strength", name: "Force", desc: "Puissance musculaire brute et levage." },
+        { id: "dexterity", name: "Dextérité", desc: "Agilité, réflexes et coordination fine." },
+        { id: "stamina", name: "Vigueur", desc: "Résistance physique, encaissement et souffle." }
+      ],
+      social: [
+        { id: "charisma", name: "Charisme", desc: "Magnétisme naturel, éloquence et présence." },
+        { id: "manipulation", name: "Manipulation", desc: "Persuasion subtile, ruse et mensonge." },
+        { id: "composure", name: "Sang-froid", desc: "Maîtrise de soi, calme sous le stress et aplomb." }
+      ],
+      mental: [
+        { id: "intelligence", name: "Intelligence", desc: "Capacité de raisonnement, mémoire et analyse." },
+        { id: "wits", name: "Astuce", desc: "Vivacité d'esprit, intuition et réactivité." },
+        { id: "resolve", name: "Résolution", desc: "Détermination, ténacité mentale et volonté." }
+      ]
+    };
+
+    // 4. LES 27 COMPÉTENCES OFFICIELLES & LEURS SPÉCIALITÉS
+    const OFFICIAL_SKILLS = {
+      physical: [
+        { id: "athletics", name: "Athlétisme", specs: ["Course", "Escalade", "Saut", "Lancer", "Natation", "Esquive"] },
+        { id: "brawl", name: "Bagarre", specs: ["Boxe", "Grappin", "Arts martiaux", "Morsure/Griffes", "Coups vicieux"] },
+        { id: "craft", name: "Artisanat", specs: ["Mécanique", "Électronique", "Menuiserie", "Forge", "Armurerie", "Bricolage d'urgence"] },
+        { id: "drive", name: "Conduite", specs: ["Poursuites", "Motos", "Tout-terrain", "Poids lourds", "Évasion tactique"] },
+        { id: "firearms", name: "Armes à feu", specs: ["Pistolets", "Fusils de chasse", "Fusils d'assaut", "Tir de précision", "Tir rapide", "Rechargement sous le feu"] },
+        { id: "larceny", name: "Larcin", specs: ["Crochetage", "Pochettes / Vol à la tire", "Piratage de serrures", "Sabotage d'alarmes", "Discrétion d'objets"] },
+        { id: "melee", name: "Armes blanches", specs: ["Couteaux", "Lames lourdes", "Bâtons / Gourpins", "Haches", "Armes d'hast", "Escrime"] },
+        { id: "stealth", name: "Discrétion", specs: ["Ombres urbaines", "Filature", "Dissimulation dans la foule", "Infiltration nocturne", "Pas feutrés"] },
+        { id: "survival", name: "Survie", specs: ["Milieu urbain", "Forêt sauvage", "Pistage de proies", "Premiers secours de fortune", "Abris temporaires"] }
+      ],
+      social: [
+        { id: "animalken", name: "Animaux", specs: ["Chiens de garde", "Chiens d'attaque", "Chevaux", "Oiseaux de proie", "Apaisement de bêtes terrifiées"] },
+        { id: "etiquette", name: "Étiquette", specs: ["Milieux huppés", "Monde corporatiste", "Cercles académiques", "Sociétés secrètes", "Burocratie"] },
+        { id: "insight", name: "Empathie", specs: ["Déceler le mensonge", "Motivations cachées", "Langage corporel", "Peur sous-jacente", "Faiblesses émotionnelles"] },
+        { id: "intimidation", name: "Intimidation", specs: ["Menace physique", "Menace voilée", "Interrogatoire musclé", "Autorité implacable", "Regard glaçant"] },
+        { id: "leadership", name: "Commandement", specs: ["Sous le feu", "Maintien du moral", "Coordination de cellule", "Inspiration", "Autorité naturelle"] },
+        { id: "performance", name: "Représentation", specs: ["Discours en public", "Comédie / Rôles", "Musique", "Distraction théâtrale"] },
+        { id: "persuasion", name: "Persuasion", specs: ["Négociation", "Charme", "Conviction morale", "Marchandage", "Plaidoyer"] },
+        { id: "streetwise", name: "Rue", specs: ["Marché noir", "Réseaux de gangs", "Planques clandestines", "Indics", "Trafic d'armes"] },
+        { id: "subterfuge", name: "Subterfuge", specs: ["Imposture", "Bluff", "Faux semblants", "Faux alibis", "Séduction manipulatrice"] }
+      ],
+      mental: [
+        { id: "academics", name: "Érudition", specs: ["Histoire occulte", "Linguistique", "Droit", "Archéologie", "Théologie / Textes sacrés"] },
+        { id: "awareness", name: "Vigilance", specs: ["Affûter les sens", "Détection d'embuscades", "Perception des bruits suspects", "Repérage de détails anormaux"] },
+        { id: "finance", name: "Finances", specs: ["Blanchiment d'argent", "Traçage de comptes bancaires", "Évaluation d'actifs", "Pots-de-vin"] },
+        { id: "investigation", name: "Enquêtes", specs: ["Scènes de crime", "Fouilles de planques", "Profilage criminel", "Croisement d'indices", "Dépouillement d'archives"] },
+        { id: "medicine", name: "Médecine", specs: ["Chirurgie de terrain", "Traumatologie par morsure", "Pharmacologie", "Pathologie / Autopsies", "Stabilisation d'urgence"] },
+        { id: "occult", name: "Occultisme", specs: ["Vampires & Sang", "Loups-garous", "Fantômes & Esprits", "Sorcellerie & Rituels", "Démons & Possessions", "Symboles de protection"] },
+        { id: "politics", name: "Politique", specs: ["Politique locale / Mairie", "Forces de l'ordre", "Agences gouvernementales", "Lois secrètes"] },
+        { id: "science", name: "Sciences", specs: ["Chimie des poisons", "Physique", "Biologie médico-légale", "Génétique", "Balistique"] },
+        { id: "technology", name: "Technologie", specs: ["Piratage informatique", "Surveillance électronique", "Cryptage", "Drones", "Contournement d'alarmes numériques"] }
+      ]
+    };
+
+    // PACKAGES DE RÉPARTITION DES COMPÉTENCES OFFICIELS
+    const OFFICIAL_SKILL_PACKAGES = [
+      {
+        id: "jack",
+        name: "Touche-à-tout (Jack-of-all-trades)",
+        desc: "1 compétence à 3, 8 compétences à 2, 10 compétences à 1 (les 8 autres à 0).",
+        quota: { 4: 0, 3: 1, 2: 8, 1: 10 }
+      },
+      {
+        id: "balanced",
+        name: "Équilibré (Balanced)",
+        desc: "3 compétences à 3, 5 compétences à 2, 7 compétences à 1 (les 12 autres à 0).",
+        quota: { 4: 0, 3: 3, 2: 5, 1: 7 }
+      },
+      {
+        id: "specialist",
+        name: "Spécialiste (Specialist)",
+        desc: "1 compétence à 4, 3 compétences à 3, 3 compétences à 2, 3 compétences à 1 (les 17 autres à 0).",
+        quota: { 4: 1, 3: 3, 2: 3, 1: 3 }
+      }
+    ];
+
+    // 5. ATOUTS (EDGES) & LEURS AMÉLIORATIONS (PERKS) OFFICIELLES
+    const OFFICIAL_EDGES = [
+      // RESSOURCES (ASSETS)
+      {
+        id: "arsenal",
+        category: "Ressources (Assets)",
+        name: "Arsenal",
+        desc: "Accès à une réserve permanente d'armes à feu, armes de corps à corps et munitions spécialisées.",
+        perks: [
+          { id: "ars_team", name: "Dotation d'équipe", desc: "Permet d'équiper également les autres membres de la cellule en armes identiques." },
+          { id: "ars_features", name: "Accessoires tactiques", desc: "Lunettes de visée, silencieux haut de gamme, chargeurs grande capacité." },
+          { id: "ars_exotics", name: "Armes exotiques / Illégales", desc: "Accès à des armes militaires lourdes ou des prototypes rares." }
+        ]
+      },
+      {
+        id: "fleet",
+        category: "Ressources (Assets)",
+        name: "Flotte de véhicules",
+        desc: "Véhicules préparés pour la traque, le transport d'équipe ou l'évacuation d'urgence.",
+        perks: [
+          { id: "flt_armor", name: "Blindage renforcé", desc: "Protection pare-balles et vitres sécurisées pour résister aux assauts." },
+          { id: "flt_surv", name: "Poste de surveillance mobile", desc: "Matériel d'écoute, brouilleurs et caméras intégrés dans le véhicule." },
+          { id: "flt_ghost", name: "Véhicule fantôme / Faux papiers", desc: "Introuvable dans les bases de données de la police ou des agences fédérales." }
+        ]
+      },
+      {
+        id: "ordnance",
+        category: "Ressources (Assets)",
+        name: "Démolition & Explosifs",
+        desc: "Munitions destructrices, charges explosives et pièges lourds conçus pour détruire les repaires de monstres.",
+        perks: [
+          { id: "ord_remote", name: "Déclencheurs à distance", desc: "Mise à feu sécurisée par fréquence chiffrée ou minuterie de précision." },
+          { id: "ord_shaped", name: "Charges creuses ciblées", desc: "Explosion directionnelle limitant les dégâts collatéraux civils." },
+          { id: "ord_special", name: "Compositions incendiaires / UV", desc: "Substances spécialement formulées pour brûler les vampires ou les bêtes." }
+        ]
+      },
+      {
+        id: "library",
+        category: "Ressources (Assets)",
+        name: "Archives & Bibliothèque",
+        desc: "Archives physiques et bases de données cryptées répertoriant les légendes, fiches de monstres et rituels.",
+        perks: [
+          { id: "lib_grimoires", name: "Grimoires & Écrits rares", desc: "Textes anciens détaillant les faiblesses précises de créatures uniques." },
+          { id: "lib_encrypted", name: "Réseau chiffré décentralisé", desc: "Partage sécurisé de données sur le darknet inaccessible aux autorités." },
+          { id: "lib_crossref", name: "Dépouillement rapide", desc: "Bonus aux jets d'Enquêtes et Occultisme lors des phases de préparation." }
+        ]
+      },
+
+      // APTITUDES
+      {
+        id: "improvised_gear",
+        category: "Aptitudes",
+        name: "Matériel improvisé",
+        desc: "Capacité à fabriquer des armes, pièges ou outils d'intervention à partir de bricoles et de matériaux du quotidien.",
+        perks: [
+          { id: "imp_speed", name: "Fabrication d'urgence", desc: "Confectionne un piège ou une arme de fortune en quelques secondes sous le feu." },
+          { id: "imp_frugal", name: "Économe en ressources", desc: "N'a besoin que d'un minimum d'objets pour fabriquer du matériel fiable." },
+          { id: "imp_spec", name: "Spécialité incendiaire / Électrique", desc: "Maîtrise pointue de pièges électriques ou de cocktails incendiaires." }
+        ]
+      },
+      {
+        id: "global_access",
+        category: "Aptitudes",
+        name: "Accès global",
+        desc: "Réseaux, faux badges et savoir-faire bureaucratique permettant de franchir barrages policiers et zones bouclées.",
+        perks: [
+          { id: "glo_clearance", name: "Fausses accréditations fédérales", desc: "Badges de très haute qualité trompant les officiers réguliers." },
+          { id: "glo_border", name: "Passage de frontières", desc: "Facilité à transporter du matériel interdit à travers les points de contrôle." }
+        ]
+      },
+      {
+        id: "drone_jockey",
+        category: "Aptitudes",
+        name: "Pilote de drone",
+        desc: "Maîtrise tactique des drones de reconnaissance et de combat miniature pour cartographier le danger.",
+        perks: [
+          { id: "drn_thermal", name: "Vision thermique & nocturne", desc: "Détecte les créatures dissimulées dans le noir ou les conduits." },
+          { id: "drn_payload", name: "Charge utile largable", desc: "Le drone peut larguer une balise GPS, un fumigène ou une mini-charge." }
+        ]
+      },
+      {
+        id: "beast_whisperer",
+        category: "Aptitudes",
+        name: "Charmeur d'animaux",
+        desc: "Connexion instinctive avec les animaux, permettant de les apaiser ou d'utiliser leurs sens pour pister.",
+        perks: [
+          { id: "bst_hound", name: "Pistage canin d'élite", desc: "Un animal dressé détecte immédiatement l'odeur du sang surnaturel." },
+          { id: "bst_calm", name: "Apaisement immédiat", desc: "Calme instantanément des bêtes rendues folles par la présence d'un monstre." }
+        ]
+      },
+
+      // DONS / POUVOIRS (ENDOWMENTS)
+      {
+        id: "sense_unnatural",
+        category: "Dons (Endowments)",
+        name: "Perception de l'innaturel",
+        desc: "Sixième sens permettant de déceler la présence, l'odeur ou les résidus d'énergies surnaturelles.",
+        perks: [
+          { id: "sen_precision", name: "Précision sensorielle", desc: "Identifie le type exact d'entité (vampire, loup, fantôme, etc.)." },
+          { id: "sen_range", name: "Portée étendue", desc: "Ressent la perturbation surnaturelle à travers murs et grandes distances." },
+          { id: "sen_handsfree", name: "Réflexe passif", desc: "Avertissement instinctif en cas d'embuscade ou d'approche occulte." }
+        ]
+      },
+      {
+        id: "repel_unnatural",
+        category: "Dons (Endowments)",
+        name: "Répulsion de l'innaturel",
+        desc: "Capacité à brandir un symbole de foi, une fréquence d'ondes ou une volonté d'acier pour repousser les monstres.",
+        perks: [
+          { id: "rep_circle", name: "Cercle sanctifié", desc: "Crée une zone temporaire infranchissable pour les entités repoussées." },
+          { id: "rep_force", name: "Onde de choc psychique", desc: "Fait reculer physiquement les prédateurs qui s'approchent trop près." }
+        ]
+      },
+      {
+        id: "thwart_unnatural",
+        category: "Dons (Endowments)",
+        name: "Rempart contre l'innaturel",
+        desc: "Résistance exceptionnelle face aux pouvoirs de domination mentale, séduction vampirique ou possession.",
+        perks: [
+          { id: "thw_mind", name: "Forteresse mentale", desc: "Bonus massif de dés pour résister aux ordres télépathiques ou hypnotiques." },
+          { id: "thw_purge", name: "Purge de toxine", desc: "Résiste plus facilement aux venins et substances altérées." }
+        ]
+      },
+      {
+        id: "artifact",
+        category: "Dons (Endowments)",
+        name: "Artefact occulte",
+        desc: "Possession d'un objet ancien, relique consacrée ou appareil expérimental doué de propriétés étranges.",
+        perks: [
+          { id: "art_strike", name: "Lame / Arme sanctifiée", desc: "Inflige des blessures aggravées directes aux entités vulnérables." },
+          { id: "art_shield", name: "Bouclier protecteur", desc: "Dévie les attaques surnaturelles une fois par combat." }
+        ]
+      }
+    ];
+
+    // 6. AVANTAGES (7 POINTS) ET HANDICAPS (2 POINTS) OFFICIELS
+    const OFFICIAL_ADVANTAGES = [
+      { id: "allies_1", name: "Alliés (1 pt)", points: 1, desc: "Un allié dévoué (ex: collègue ambulancier, ami d'enfance)." },
+      { id: "allies_2", name: "Alliés (2 pts)", points: 2, desc: "Deux alliés fiables ou un allié disposant de moyens sérieux." },
+      { id: "allies_3", name: "Alliés (3 pts)", points: 3, desc: "Un groupe d'alliés ou un contact de haut vol pouvant intervenir." },
+      { id: "contacts_1", name: "Contacts (1 pt)", points: 1, desc: "Accès à des informations dans un milieu précis (police de quartier, hôpital)." },
+      { id: "contacts_2", name: "Contacts (2 pts)", points: 2, desc: "Réseau d'informateurs dans deux domaines clés." },
+      { id: "contacts_3", name: "Contacts (3 pts)", points: 3, desc: "Réseau influent capable de fournir des renseignements confidentiels." },
+      { id: "safehouse_1", name: "Planque sécurisée (1 pt)", points: 1, desc: "Un sous-sol ou garage secret, discret et difficile à localiser." },
+      { id: "safehouse_2", name: "Planque fortifiée (2 pts)", points: 2, desc: "Porte blindée, issue de secours secrète et surveillance extérieure." },
+      { id: "safehouse_3", name: "Refuge autonome (3 pts)", points: 3, desc: "Bunker urbain avec réserves médicales, générateur et matériel de pointe." },
+      { id: "resources_1", name: "Ressources : Classe moyenne (1 pt)", points: 1, desc: "Revenus stables, logement décent, véhicule ordinaire." },
+      { id: "resources_2", name: "Ressources : Aisé (2 pts)", points: 2, desc: "Épargne confortable, atelier bien équipé, fonds d'urgence." },
+      { id: "resources_3", name: "Ressources : Fortune (3 pts)", points: 3, desc: "Comptes approvisionnés permettant d'acheter du matériel haut de gamme." },
+      { id: "iron_stamina", name: "Santé de fer (2 pts)", points: 2, desc: "Votre constitution physique vous octroie +1 case de Santé maximale." },
+      { id: "iron_will", name: "Volonté d'acier (2 pts)", points: 2, desc: "Votre détermination inébranlable vous octroie +1 case de Volonté maximale." },
+      { id: "fame_1", name: "Renommée locale (1 pt)", points: 1, desc: "Figure respectée dans votre communauté ou profession." },
+      { id: "veil_lore", name: "Connaissance du Voile (1 pt)", points: 1, desc: "Aperçu des lois secrètes régissant le comportement des monstres locaux." }
+    ];
+
+    const OFFICIAL_FLAWS = [
+      { id: "nemesis_1", name: "Ennemi juré (1 pt)", points: 1, desc: "Un flic corrompu ou un criminel local cherche à vous nuire." },
+      { id: "nemesis_2", name: "Traque mortelle (2 pts)", points: 2, desc: "Un serviteur de monstre ou une faction vous traque activement." },
+      { id: "wanted_1", name: "Signalé aux autorités (1 pt)", points: 1, desc: "Votre nom apparaît dans des rapports d'incidents suspects." },
+      { id: "wanted_2", name: "Avis de recherche fédéral (2 pts)", points: 2, desc: "La police vous recherche pour des actes présumés terroristes ou criminels." },
+      { id: "addiction_1", name: "Dépendance légère (1 pt)", points: 1, desc: "Alcool ou analgésiques nécessaires pour supporter la tension nerveuse." },
+      { id: "addiction_2", name: "Dépendance sévère (2 pts)", points: 2, desc: "Besoin impérieux d'une substance lourde affectant votre efficacité sans dose." },
+      { id: "dark_secret_1", name: "Secret compromettant (1 pt)", points: 1, desc: "Un passé qui ruinerait votre famille ou votre statut s'il éclatait." },
+      { id: "dark_secret_2", name: "Faute impardonnable (2 pts)", points: 2, desc: "Vous avez causé la mort d'innocents ou aidé un monstre par le passé." },
+      { id: "nightmares", name: "Cauchemars traumatiques (1 pt)", points: 1, desc: "Sommeil agité diminuant votre récupération de Volonté." },
+      { id: "chronic_injury", name: "Séquelle physique permanente (2 pts)", points: 2, desc: "Ancienne blessure non soignée pénalisant les efforts athlétiques prolongés." },
+      { id: "pariah", name: "Paria (1 pt)", points: 1, desc: "Votre quartier ou entourage vous considère comme un fou dangereux." }
+    ];
+
+    /* ===================================================================
+       MODÈLES PRÉDÉFINIS CONFORMES AUX RÈGLES (PRESETS)
+       =================================================================== */
+    const PRESETS = [
+      {
+        name: "Combattant Tactique (Crédo Martial)",
+        creed: "martial",
+        drive: "vengeance",
+        package: "specialist",
+        attrs: { strength: 4, dexterity: 3, stamina: 3, charisma: 2, manipulation: 1, composure: 3, intelligence: 2, wits: 2, resolve: 2 },
+        skills: { firearms: 4, melee: 3, athletics: 3, awareness: 3, brawl: 2, drive: 2, survival: 2, stealth: 1, streetwise: 1, medicine: 1 },
+        specs: { firearms: "Fusils d'assaut", melee: "Couteaux", awareness: "Détection d'embuscades" }
+      },
+      {
+        name: "Enquêteur Occulte (Crédo Inquisiteur)",
+        creed: "inquisitive",
+        drive: "curiosity",
+        package: "balanced",
+        attrs: { strength: 2, dexterity: 2, stamina: 2, charisma: 2, manipulation: 2, composure: 3, intelligence: 4, wits: 3, resolve: 3 },
+        skills: { investigation: 3, occult: 3, academics: 3, awareness: 2, technology: 2, insight: 2, stealth: 2, firearms: 2, medicine: 1, streetwise: 1, science: 1, persuasion: 1, drive: 1, etiquette: 1, survival: 1 },
+        specs: { investigation: "Scènes de crime", occult: "Vampires & Sang", academics: "Histoire occulte" }
+      },
+      {
+        name: "Hacker Clandestin (Crédo Clandestin)",
+        creed: "underground",
+        drive: "oath",
+        package: "jack",
+        attrs: { strength: 1, dexterity: 3, stamina: 2, charisma: 2, manipulation: 3, composure: 2, intelligence: 4, wits: 3, resolve: 2 },
+        skills: { technology: 3, stealth: 2, larceny: 2, awareness: 2, investigation: 2, streetwise: 2, craft: 2, drive: 2, subterfuge: 2, firearms: 1, academics: 1, science: 1, insight: 1, persuasion: 1, politics: 1, finance: 1, survival: 1, medicine: 1, etiquette: 1 },
+        specs: { technology: "Piratage informatique" }
+      }
+    ];
+
+    /* ===================================================================
+       ÉTAT DE L'APPLICATION (APPLICATION STATE)
+       =================================================================== */
+    let currentCharacter = createDefaultCharacter();
+    let rollHistory = [];
+    let lastRollData = null; // Pour la relance de volonté
+
+    function createDefaultCharacter() {
+      return {
+        id: "char_" + Date.now(),
+        name: "Nouveau Chasseur",
+        concept: "",
+        cell: "Cellule Solitaire",
+        ambition: "",
+        desire: "",
+        touchstone: "",
+        creed: "inquisitive",
+        drive: "curiosity",
+        // Attributs : scores initiaux conformes (1 à 4, 3 à 3, 4 à 2, 1 à 1)
+        attributes: {
+          strength: 2,
+          dexterity: 3,
+          stamina: 2,
+          charisma: 2,
+          manipulation: 1,
+          composure: 3,
+          intelligence: 4,
+          wits: 3,
+          resolve: 2
+        },
+        skillPackage: "balanced",
+        skills: {
+          investigation: 3,
+          occult: 3,
+          academics: 3,
+          awareness: 2,
+          technology: 2,
+          insight: 2,
+          stealth: 2,
+          firearms: 2,
+          medicine: 1,
+          streetwise: 1,
+          science: 1,
+          persuasion: 1,
+          drive: 1,
+          etiquette: 1,
+          survival: 1
+        },
+        specialties: {
+          investigation: "Scènes de crime",
+          occult: "Vampires & Sang",
+          academics: "Histoire occulte"
+        },
+        edgeConfig: "2-1", // '2-1' ou '1-2'
+        edges: [
+          { edgeId: "library", perkIds: ["lib_grimoires"] },
+          { edgeId: "sense_unnatural", perkIds: [] }
+        ],
+        advantages: [
+          { id: "safehouse_2", points: 2, name: "Planque fortifiée (2 pts)" },
+          { id: "contacts_2", points: 2, name: "Contacts (2 pts)" },
+          { id: "resources_2", points: 2, name: "Ressources : Aisé (2 pts)" },
+          { id: "veil_lore", points: 1, name: "Connaissance du Voile (1 pt)" }
+        ],
+        flaws: [
+          { id: "nemesis_2", points: 2, name: "Traque mortelle (2 pts)" }
+        ],
+        // Données dynamiques de jeu
+        healthDamage: { superficial: 0, aggravated: 0 },
+        willpowerDamage: { superficial: 0, aggravated: 0 },
+        cellDesperation: 1,
+        cellDanger: 1,
+        inDespair: false
+      };
+    }
+
+    /* ===================================================================
+       INITIALISATION AU CHARGEMENT DU DOM
+       =================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedCharactersList();
+      loadActiveCharacter();
+      renderAllComponents();
+      initAudio();
+    });
+
+    /* ===================================================================
+       GESTION DES ONGLETS & NAVIGATION
+       =================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+
+      const btnIndex = tabId === 'tab-sheet' ? 0 : (tabId === 'tab-play' ? 1 : 2);
+      const navButtons = document.querySelectorAll('.nav-btn');
+      if (navButtons[btnIndex]) navButtons[btnIndex].classList.add('active');
+
+      if (tabId === 'tab-play') {
+        syncPlayModeView();
+      }
+    }
+
+    function goToPlayMode() {
+      saveCharacter();
+      switchTab('tab-play');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ===================================================================
+       RENDU DES COMPOSANTS DE CRÉATION
+       =================================================================== */
+    function renderAllComponents() {
+      renderIdentity();
+      renderCreeds();
+      renderDrives();
+      renderAttributes();
+      renderSkillPackages();
+      renderSkills();
+      renderEdges();
+      renderAdvantagesAndFlaws();
+      updateAllComplianceTrackers();
+      syncPlayModeView();
+    }
+
+    // 1. Identité
+    function renderIdentity() {
+      document.getElementById('char-name').value = currentCharacter.name || "";
+      document.getElementById('char-cell').value = currentCharacter.cell || "";
+      document.getElementById('char-touchstone').value = currentCharacter.touchstone || "";
+
+      // Concept
+      const conceptSelect = document.getElementById('char-concept-select');
+      const conceptCustom = document.getElementById('char-concept-custom');
+      let foundConcept = false;
+      for (let opt of conceptSelect.options) {
+        if (opt.value === currentCharacter.concept) {
+          conceptSelect.value = currentCharacter.concept;
+          foundConcept = true;
+          break;
+        }
+      }
+      if (!foundConcept && currentCharacter.concept) {
+        conceptSelect.value = "custom";
+        conceptCustom.style.display = "block";
+        conceptCustom.value = currentCharacter.concept;
+      } else {
+        conceptCustom.style.display = (conceptSelect.value === "custom") ? "block" : "none";
+      }
+
+      // Ambition
+      const ambSelect = document.getElementById('char-ambition-select');
+      const ambCustom = document.getElementById('char-ambition-custom');
+      let foundAmb = false;
+      for (let opt of ambSelect.options) {
+        if (opt.value === currentCharacter.ambition) {
+          ambSelect.value = currentCharacter.ambition;
+          foundAmb = true;
+          break;
+        }
+      }
+      if (!foundAmb && currentCharacter.ambition) {
+        ambSelect.value = "custom";
+        ambCustom.style.display = "block";
+        ambCustom.value = currentCharacter.ambition;
+      } else {
+        ambCustom.style.display = (ambSelect.value === "custom") ? "block" : "none";
+      }
+
+      // Désir
+      const desSelect = document.getElementById('char-desire-select');
+      const desCustom = document.getElementById('char-desire-custom');
+      let foundDes = false;
+      for (let opt of desSelect.options) {
+        if (opt.value === currentCharacter.desire) {
+          desSelect.value = currentCharacter.desire;
+          foundDes = true;
+          break;
+        }
+      }
+      if (!foundDes && currentCharacter.desire) {
+        desSelect.value = "custom";
+        desCustom.style.display = "block";
+        desCustom.value = currentCharacter.desire;
+      } else {
+        desCustom.style.display = (desSelect.value === "custom") ? "block" : "none";
+      }
+    }
+
+    function onConceptSelect(val) {
+      const customInput = document.getElementById('char-concept-custom');
+      if (val === 'custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+        currentCharacter.concept = customInput.value;
+      } else {
+        customInput.style.display = 'none';
+        currentCharacter.concept = val;
+      }
+      autoSave();
+    }
+
+    function onAmbitionSelect(val) {
+      const customInput = document.getElementById('char-ambition-custom');
+      if (val === 'custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+        currentCharacter.ambition = customInput.value;
+      } else {
+        customInput.style.display = 'none';
+        currentCharacter.ambition = val;
+      }
+      autoSave();
+    }
+
+    function onDesireSelect(val) {
+      const customInput = document.getElementById('char-desire-custom');
+      if (val === 'custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+        currentCharacter.desire = customInput.value;
+      } else {
+        customInput.style.display = 'none';
+        currentCharacter.desire = val;
+      }
+      autoSave();
+    }
+
+    function updateCharData(field, val) {
+      currentCharacter[field] = val;
+      autoSave();
+    }
+
+    // 2. Crédos (Sélection par carte)
+    function renderCreeds() {
+      const container = document.getElementById('creed-cards-container');
+      container.innerHTML = "";
+      OFFICIAL_CREEDS.forEach(c => {
+        const isSel = currentCharacter.creed === c.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `choice-card ${isSel ? 'selected' : ''}`;
+        card.setAttribute('aria-pressed', String(isSel));
+        card.dataset.choiceId = c.id;
+        card.onclick = () => {
+          currentCharacter.creed = c.id;
+          renderCreeds();
+          const selectedCard = Array.from(container.children).find(choice => choice.dataset.choiceId === c.id);
+          if (selectedCard) selectedCard.focus();
+          autoSave();
+        };
+        card.innerHTML = `
+          <span class="choice-card-title">${c.name}</span>
+          <span class="choice-card-desc">${c.desc}</span>
+          <span class="choice-card-meta">« ${c.motto} »</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // 3. Pulsions (Drives) (Sélection par carte)
+    function renderDrives() {
+      const container = document.getElementById('drive-cards-container');
+      container.innerHTML = "";
+      OFFICIAL_DRIVES.forEach(d => {
+        const isSel = currentCharacter.drive === d.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `choice-card ${isSel ? 'selected' : ''}`;
+        card.setAttribute('aria-pressed', String(isSel));
+        card.dataset.choiceId = d.id;
+        card.onclick = () => {
+          currentCharacter.drive = d.id;
+          renderDrives();
+          const selectedCard = Array.from(container.children).find(choice => choice.dataset.choiceId === d.id);
+          if (selectedCard) selectedCard.focus();
+          autoSave();
+        };
+        card.innerHTML = `
+          <span class="choice-card-title">${d.name}</span>
+          <span class="choice-card-desc">${d.desc}</span>
+          <span class="choice-card-meta">Rédemption : ${d.redemption}</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // 4. Caractéristiques (Attributs) - Dropdowns stricts & Dots
+    function renderAttributes() {
+      ['physical', 'social', 'mental'].forEach(cat => {
+        const col = document.getElementById(`attr-col-${cat}`);
+        col.innerHTML = "";
+        OFFICIAL_ATTRIBUTES[cat].forEach(attr => {
+          const val = currentCharacter.attributes[attr.id] || 1;
+          const row = document.createElement('div');
+          row.className = "trait-row";
+          row.innerHTML = `
+            <div class="trait-name-wrap">
+              <span class="trait-name">${attr.name}</span>
+              <span style="font-size: 0.7rem; color: var(--text-dim);">${attr.desc}</span>
+            </div>
+            <div class="trait-controls">
+              <!-- Dots visuels -->
+              <div class="dots-selector">
+                ${[1, 2, 3, 4, 5].map(dot => `
+                  <button type="button" class="dot-btn ${dot <= val ? 'filled' : ''}" onclick="setAttributeScore('${attr.id}', ${dot})" title="${attr.name} : ${dot}"></button>
+                `).join('')}
+              </div>
+              <!-- Sélecteur strict obligatoire -->
+              <select class="score-select" onchange="setAttributeScore('${attr.id}', parseInt(this.value))">
+                ${[1, 2, 3, 4, 5].map(num => `
+                  <option value="${num}" ${num === val ? 'selected' : ''}>${num}</option>
+                `).join('')}
+              </select>
+            </div>
+          `;
+          col.appendChild(row);
+        });
+      });
+      updateAttributesCompliance();
+    }
+
+    function setAttributeScore(attrId, score) {
+      if (score < 1) score = 1;
+      if (score > 5) score = 5;
+      currentCharacter.attributes[attrId] = score;
+      renderAttributes();
+      updateAllComplianceTrackers();
+      autoSave();
+    }
+
+    // 5. Compétences & Packages
+    function renderSkillPackages() {
+      const container = document.getElementById('skill-packages-container');
+      container.innerHTML = "";
+      OFFICIAL_SKILL_PACKAGES.forEach(pkg => {
+        const isSel = currentCharacter.skillPackage === pkg.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `choice-card ${isSel ? 'selected' : ''}`;
+        card.setAttribute('aria-pressed', String(isSel));
+        card.dataset.choiceId = pkg.id;
+        card.onclick = () => {
+          currentCharacter.skillPackage = pkg.id;
+          renderSkillPackages();
+          const selectedCard = Array.from(container.children).find(choice => choice.dataset.choiceId === pkg.id);
+          if (selectedCard) selectedCard.focus();
+          renderSkills();
+          updateAllComplianceTrackers();
+          autoSave();
+        };
+        card.innerHTML = `
+          <span class="choice-card-title">${pkg.name}</span>
+          <span class="choice-card-desc">${pkg.desc}</span>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderSkills() {
+      ['physical', 'social', 'mental'].forEach(cat => {
+        const col = document.getElementById(`skill-col-${cat}`);
+        col.innerHTML = "";
+        OFFICIAL_SKILLS[cat].forEach(skill => {
+          const val = currentCharacter.skills[skill.id] || 0;
+          const currentSpec = currentCharacter.specialties[skill.id] || "";
+          const row = document.createElement('div');
+          row.className = "trait-row";
+          row.style.flexDirection = "column";
+          row.style.alignItems = "stretch";
+
+          let specSelectorHTML = "";
+          if (val >= 3) {
+            // Liste déroulante des spécialités officielles de la compétence
+            specSelectorHTML = `
+              <div style="margin-top: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">
+                <span style="font-size: 0.72rem; color: var(--accent-amber); font-weight: 700;">Spécialité :</span>
+                <select class="form-select" style="padding: 0.2rem 0.4rem; font-size: 0.75rem; flex: 1;" onchange="setSkillSpecialty('${skill.id}', this.value)">
+                  <option value="">-- Choisir une spécialité --</option>
+                  ${skill.specs.map(s => `<option value="${s}" ${s === currentSpec ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+            `;
+          }
+
+          row.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div class="trait-name-wrap">
+                <span class="trait-name">${skill.name}</span>
+                ${currentSpec && val >= 3 ? `<span class="trait-spec">(${currentSpec})</span>` : ''}
+              </div>
+              <div class="trait-controls">
+                <!-- Dots visuels -->
+                <div class="dots-selector">
+                  ${[1, 2, 3, 4, 5].map(dot => `
+                    <button type="button" class="dot-btn ${dot <= val ? 'gold' : ''}" onclick="setSkillScore('${skill.id}', ${dot === val ? dot - 1 : dot})" title="${skill.name} : ${dot}"></button>
+                  `).join('')}
+                </div>
+                <!-- Sélecteur strict -->
+                <select class="score-select" onchange="setSkillScore('${skill.id}', parseInt(this.value))">
+                  ${[0, 1, 2, 3, 4, 5].map(num => `
+                    <option value="${num}" ${num === val ? 'selected' : ''}>${num}</option>
+                  `).join('')}
+                </select>
+              </div>
+            </div>
+            ${specSelectorHTML}
+          `;
+          col.appendChild(row);
+        });
+      });
+      updateSkillsCompliance();
+    }
+
+    function setSkillScore(skillId, score) {
+      if (score <= 0) {
+        delete currentCharacter.skills[skillId];
+        delete currentCharacter.specialties[skillId];
+      } else {
+        currentCharacter.skills[skillId] = score;
+        if (score < 3 && currentCharacter.specialties[skillId]) {
+          delete currentCharacter.specialties[skillId];
+        }
+      }
+      renderSkills();
+      updateAllComplianceTrackers();
+      autoSave();
+    }
+
+    function setSkillSpecialty(skillId, spec) {
+      if (!spec) {
+        delete currentCharacter.specialties[skillId];
+      } else {
+        currentCharacter.specialties[skillId] = spec;
+      }
+      renderSkills();
+      autoSave();
+    }
+
+    // 6. Atouts (Edges) & Améliorations (Perks)
+    function onEdgeConfigChange(val) {
+      currentCharacter.edgeConfig = val;
+      if (val === '2-1') {
+        if (currentCharacter.edges.length < 2) {
+          currentCharacter.edges.push({ edgeId: "sense_unnatural", perkIds: [] });
+        }
+        if (currentCharacter.edges.length > 2) {
+          currentCharacter.edges = currentCharacter.edges.slice(0, 2);
+        }
+      } else {
+        // 1-2
+        if (currentCharacter.edges.length > 1) {
+          currentCharacter.edges = [currentCharacter.edges[0]];
+        }
+      }
+      renderEdges();
+      updateAllComplianceTrackers();
+      autoSave();
+    }
+
+    function renderEdges() {
+      const configSelect = document.getElementById('edge-config-select');
+      configSelect.value = currentCharacter.edgeConfig;
+
+      const container = document.getElementById('edges-selection-area');
+      container.innerHTML = "";
+
+      const isConfig21 = currentCharacter.edgeConfig === '2-1';
+      const edgeSlots = isConfig21 ? 2 : 1;
+
+      for (let i = 0; i < edgeSlots; i++) {
+        const edgeEntry = currentCharacter.edges[i] || { edgeId: OFFICIAL_EDGES[0].id, perkIds: [] };
+        const selectedEdgeObj = OFFICIAL_EDGES.find(e => e.id === edgeEntry.edgeId) || OFFICIAL_EDGES[0];
+
+        const slotCard = document.createElement('div');
+        slotCard.className = "card";
+        slotCard.style.background = "var(--bg-card-alt)";
+
+        // Options d'Atouts groupées par catégorie
+        let edgeOptionsHTML = "";
+        const categories = ["Ressources (Assets)", "Aptitudes", "Dons (Endowments)"];
+        categories.forEach(cat => {
+          edgeOptionsHTML += `<optgroup label="${cat}">`;
+          OFFICIAL_EDGES.filter(e => e.category === cat).forEach(e => {
+            edgeOptionsHTML += `<option value="${e.id}" ${e.id === edgeEntry.edgeId ? 'selected' : ''}>${e.name}</option>`;
+          });
+          edgeOptionsHTML += `</optgroup>`;
+        });
+
+        // Améliorations associées à cet atout
+        let perksHTML = "";
+        if (selectedEdgeObj.perks && selectedEdgeObj.perks.length > 0) {
+          perksHTML = `
+            <div style="margin-top: 0.85rem;">
+              <span class="form-label" style="font-size: 0.8rem; color: var(--accent-amber);">Améliorations (Perks) disponibles :</span>
+              <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.35rem;">
+                ${selectedEdgeObj.perks.map(p => {
+                  const isChecked = edgeEntry.perkIds.includes(p.id);
+                  return `
+                    <label style="display: flex; align-items: flex-start; gap: 0.5rem; background: var(--bg-input); padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); cursor: pointer;">
+                      <input type="checkbox" style="margin-top: 3px; accent-color: var(--accent-red);" ${isChecked ? 'checked' : ''} onchange="toggleEdgePerk(${i}, '${p.id}', this.checked)">
+                      <div>
+                        <strong style="font-size: 0.85rem; color: #fff;">${p.name}</strong>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${p.desc}</div>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        slotCard.innerHTML = `
+          <div class="card-header" style="margin-bottom: 0.75rem;">
+            <h3 style="font-size: 0.95rem; color: #fc8181;">Atout n°${i + 1}</h3>
+            <span class="card-badge">${selectedEdgeObj.category}</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edge-slot-select-${i}">Choisir l'Atout officiel <span class="req">*</span></label>
+            <select id="edge-slot-select-${i}" class="form-select" onchange="changeSlotEdge(${i}, this.value)">
+              ${edgeOptionsHTML}
+            </select>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
+            ${selectedEdgeObj.desc}
+          </div>
+          ${perksHTML}
+        `;
+        container.appendChild(slotCard);
+      }
+      updateEdgesCompliance();
+    }
+
+    function changeSlotEdge(slotIndex, newEdgeId) {
+      if (!currentCharacter.edges[slotIndex]) {
+        currentCharacter.edges[slotIndex] = { edgeId: newEdgeId, perkIds: [] };
+      } else {
+        currentCharacter.edges[slotIndex].edgeId = newEdgeId;
+        currentCharacter.edges[slotIndex].perkIds = [];
+      }
+      renderEdges();
+      updateAllComplianceTrackers();
+      autoSave();
+    }
+
+    function toggleEdgePerk(slotIndex, perkId, isChecked) {
+      if (!currentCharacter.edges[slotIndex]) return;
+      let perks = currentCharacter.edges[slotIndex].perkIds || [];
+      if (isChecked) {
+        if (!perks.includes(perkId)) perks.push(perkId);
+      } else {
+        perks = perks.filter(id => id !== perkId);
+      }
+      currentCharacter.edges[slotIndex].perkIds = perks;
+      updateEdgesCompliance();
+      autoSave();
+    }
+
+    // 7. Avantages (7 pts) & Handicaps (2 pts)
+    function renderAdvantagesAndFlaws() {
+      // Sélecteur pour ajouter un avantage
+      const selAdv = document.getElementById('select-new-advantage');
+      selAdv.innerHTML = OFFICIAL_ADVANTAGES.map(a => `
+        <option value="${a.id}">${a.name} - ${a.desc}</option>
+      `).join('');
+
+      // Sélecteur pour ajouter un handicap
+      const selFlaw = document.getElementById('select-new-flaw');
+      selFlaw.innerHTML = OFFICIAL_FLAWS.map(f => `
+        <option value="${f.id}">${f.name} - ${f.desc}</option>
+      `).join('');
+
+      // Liste courante des avantages
+      const advList = document.getElementById('advantages-list-container');
+      advList.innerHTML = "";
+      let totalAdvPts = 0;
+      currentCharacter.advantages.forEach((adv, idx) => {
+        totalAdvPts += adv.points || 0;
+        const item = document.createElement('div');
+        item.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.35rem;";
+        item.innerHTML = `
+          <div>
+            <strong style="font-size: 0.85rem; color: #fff;">${adv.name}</strong>
+            <span style="font-size: 0.75rem; color: #68d391; margin-left: 0.5rem;">(${adv.points} pt${adv.points > 1 ? 's' : ''})</span>
+          </div>
+          <button class="btn-action" onclick="removeAdvantage(${idx})" style="padding: 0.2rem 0.45rem; font-size: 0.75rem; color: #fc8181;">✕</button>
+        `;
+        advList.appendChild(item);
+      });
+      document.getElementById('adv-points-counter').textContent = `${totalAdvPts} / 7 pts`;
+
+      // Liste courante des handicaps
+      const flawList = document.getElementById('flaws-list-container');
+      flawList.innerHTML = "";
+      let totalFlawPts = 0;
+      currentCharacter.flaws.forEach((flaw, idx) => {
+        totalFlawPts += flaw.points || 0;
+        const item = document.createElement('div');
+        item.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.35rem;";
+        item.innerHTML = `
+          <div>
+            <strong style="font-size: 0.85rem; color: #fff;">${flaw.name}</strong>
+            <span style="font-size: 0.75rem; color: #fc8181; margin-left: 0.5rem;">(${flaw.points} pt${flaw.points > 1 ? 's' : ''})</span>
+          </div>
+          <button class="btn-action" onclick="removeFlaw(${idx})" style="padding: 0.2rem 0.45rem; font-size: 0.75rem; color: #fc8181;">✕</button>
+        `;
+        flawList.appendChild(item);
+      });
+      document.getElementById('flaw-points-counter').textContent = `${totalFlawPts} / 2 pts`;
+
+      updateAdvantagesCompliance(totalAdvPts, totalFlawPts);
+    }
+
+    function addSelectedAdvantage() {
+      const sel = document.getElementById('select-new-advantage');
+      const advObj = OFFICIAL_ADVANTAGES.find(a => a.id === sel.value);
+      if (advObj) {
+        currentCharacter.advantages.push({ id: advObj.id, points: advObj.points, name: advObj.name });
+        renderAdvantagesAndFlaws();
+        updateAllComplianceTrackers();
+        autoSave();
+      }
+    }
+
+    function removeAdvantage(idx) {
+      currentCharacter.advantages.splice(idx, 1);
+      renderAdvantagesAndFlaws();
+      updateAllComplianceTrackers();
+      autoSave();
+    }
+
+    function addSelectedFlaw() {
+      const sel = document.getElementById('select-new-flaw');
+      const flawObj = OFFICIAL_FLAWS.find(f => f.id === sel.value);
+      if (flawObj) {
+        currentCharacter.flaws.push({ id: flawObj.id, points: flawObj.points, name: flawObj.name });
+        renderAdvantagesAndFlaws();
+        updateAllComplianceTrackers();
+        autoSave();
+      }
+    }
+
+    function removeFlaw(idx) {
+      currentCharacter.flaws.splice(idx, 1);
+      renderAdvantagesAndFlaws();
+      updateAllComplianceTrackers();
+      autoSave();
+    }
+
+    /* ===================================================================
+       VÉRIFICATIONS ET VALIDATIONS DE CONFORMITÉ AUX RÈGLES
+       ===================================================================== */
+    function updateAttributesCompliance() {
+      const counts = { 4: 0, 3: 0, 2: 0, 1: 0, other: 0 };
+      Object.values(currentCharacter.attributes).forEach(val => {
+        if (counts[val] !== undefined) counts[val]++;
+        else counts.other++;
+      });
+
+      const isOk = (counts[4] === 1 && counts[3] === 3 && counts[2] === 4 && counts[1] === 1 && counts.other === 0);
+      const badge = document.getElementById('attr-quota-badge');
+      const pill = document.getElementById('pill-attributes');
+      const text = document.getElementById('tracker-attr-text');
+
+      text.textContent = `4(${counts[4]}/1) 3(${counts[3]}/3) 2(${counts[2]}/4) 1(${counts[1]}/1)`;
+      if (isOk) {
+        badge.className = "card-badge valid";
+        badge.textContent = "✓ Répartition 100% conforme";
+        pill.className = "tracker-pill ok";
+      } else {
+        badge.className = "card-badge warning";
+        badge.textContent = `Requis : 1×[4], 3×[3], 4×[2], 1×[1]`;
+        pill.className = "tracker-pill warning";
+      }
+      return isOk;
+    }
+
+    function updateSkillsCompliance() {
+      const pkg = OFFICIAL_SKILL_PACKAGES.find(p => p.id === currentCharacter.skillPackage) || OFFICIAL_SKILL_PACKAGES[1];
+      const counts = { 4: 0, 3: 0, 2: 0, 1: 0, 0: 0 };
+      
+      let allSkillIds = [];
+      ['physical', 'social', 'mental'].forEach(c => OFFICIAL_SKILLS[c].forEach(s => allSkillIds.push(s.id)));
+      
+      allSkillIds.forEach(id => {
+        const val = currentCharacter.skills[id] || 0;
+        if (counts[val] !== undefined) counts[val]++;
+      });
+
+      const req = pkg.quota;
+      const isOk = (counts[4] === req[4] && counts[3] === req[3] && counts[2] === req[2] && counts[1] === req[1]);
+
+      const badge = document.getElementById('skill-package-badge');
+      const pill = document.getElementById('pill-skills');
+      const text = document.getElementById('tracker-skills-text');
+      const details = document.getElementById('skill-quotas-details');
+
+      badge.className = isOk ? "card-badge valid" : "card-badge warning";
+      badge.textContent = `${pkg.name} : ${isOk ? '✓ Conforme' : 'Ajustements requis'}`;
+
+      pill.className = isOk ? "tracker-pill ok" : "tracker-pill warning";
+      text.textContent = `3(${counts[3]}/${req[3]}) 2(${counts[2]}/${req[2]}) 1(${counts[1]}/${req[1]})`;
+      if (req[4] > 0) {
+        text.textContent = `4(${counts[4]}/${req[4]}) ` + text.textContent;
+      }
+
+      // Détail affiché sous le sélecteur
+      details.innerHTML = `
+        <div style="font-size: 0.8rem; font-family: var(--font-headers); font-weight: 700; color: #fff;">
+          Quotas du package ${pkg.name} :
+        </div>
+        <div class="tracker-pills">
+          ${req[4] > 0 ? `<div class="tracker-pill ${counts[4] === req[4] ? 'ok' : 'warning'}">Niveau 4: <span class="value">${counts[4]} / ${req[4]}</span></div>` : ''}
+          <div class="tracker-pill ${counts[3] === req[3] ? 'ok' : 'warning'}">Niveau 3: <span class="value">${counts[3]} / ${req[3]}</span></div>
+          <div class="tracker-pill ${counts[2] === req[2] ? 'ok' : 'warning'}">Niveau 2: <span class="value">${counts[2]} / ${req[2]}</span></div>
+          <div class="tracker-pill ${counts[1] === req[1] ? 'ok' : 'warning'}">Niveau 1: <span class="value">${counts[1]} / ${req[1]}</span></div>
+        </div>
+      `;
+
+      return isOk;
+    }
+
+    function updateEdgesCompliance() {
+      const isConfig21 = currentCharacter.edgeConfig === '2-1';
+      let totalPerks = 0;
+      currentCharacter.edges.forEach(e => {
+        totalPerks += (e.perkIds || []).length;
+      });
+
+      let isOk = false;
+      if (isConfig21) {
+        isOk = (currentCharacter.edges.length === 2 && totalPerks === 1);
+      } else {
+        isOk = (currentCharacter.edges.length === 1 && totalPerks === 2);
+      }
+
+      const badge = document.getElementById('edges-quota-badge');
+      if (badge) {
+        badge.className = isOk ? "card-badge valid" : "card-badge warning";
+        badge.textContent = isConfig21 ? `Config 2-1 : 2 Atouts (${currentCharacter.edges.length}/2), 1 Perk (${totalPerks}/1)` : `Config 1-2 : 1 Atout (${currentCharacter.edges.length}/1), 2 Perks (${totalPerks}/2)`;
+      }
+      return isOk;
+    }
+
+    function updateAdvantagesCompliance(totalAdv, totalFlaw) {
+      const isOk = (totalAdv === 7 && totalFlaw === 2);
+      const badge = document.getElementById('adv-quota-badge');
+      const pill = document.getElementById('pill-advantages');
+      const advText = document.getElementById('tracker-adv-text');
+      const flawText = document.getElementById('tracker-flaws-text');
+
+      advText.textContent = `${totalAdv}/7 pts`;
+      flawText.textContent = `${totalFlaw}/2 pts`;
+
+      if (isOk) {
+        badge.className = "card-badge valid";
+        badge.textContent = "✓ 7 Avantages & 2 Handicaps respectés";
+        pill.className = "tracker-pill ok";
+      } else {
+        badge.className = "card-badge warning";
+        badge.textContent = `Requis : 7 pts d'Avantages (${totalAdv}/7), 2 pts de Handicaps (${totalFlaw}/2)`;
+        pill.className = "tracker-pill warning";
+      }
+      return isOk;
+    }
+
+    function updateAllComplianceTrackers() {
+      const attrOk = updateAttributesCompliance();
+      const skillOk = updateSkillsCompliance();
+      const edgeOk = updateEdgesCompliance();
+
+      let totalAdv = 0;
+      currentCharacter.advantages.forEach(a => totalAdv += a.points || 0);
+      let totalFlaw = 0;
+      currentCharacter.flaws.forEach(f => totalFlaw += f.points || 0);
+      const advOk = updateAdvantagesCompliance(totalAdv, totalFlaw);
+
+      const allOk = attrOk && skillOk && edgeOk && advOk;
+      const globalBadge = document.getElementById('global-compliance-badge');
+      if (globalBadge) {
+        globalBadge.className = allOk ? "card-badge valid" : "card-badge warning";
+        globalBadge.textContent = allOk ? "✓ 100% Conforme aux Règles Officielles" : "⚠️ Fiche non conforme (ajustements requis)";
+      }
+    }
+
+    /* ===================================================================
+       APPLICATION DE MODÈLES RAPIDES LÉGAUX (PRESETS)
+       =================================================================== */
+    function applyPresetArch() {
+      const choice = prompt("Choisissez un modèle préconfiguré 100% légal :\n1. Combattant Tactique (Martial)\n2. Enquêteur Occulte (Inquisiteur)\n3. Hacker Clandestin (Clandestin)", "1");
+      let selectedPreset = null;
+      if (choice === "1") selectedPreset = PRESETS[0];
+      else if (choice === "2") selectedPreset = PRESETS[1];
+      else if (choice === "3") selectedPreset = PRESETS[2];
+
+      if (selectedPreset) {
+        currentCharacter.creed = selectedPreset.creed;
+        currentCharacter.drive = selectedPreset.drive;
+        currentCharacter.attributes = JSON.parse(JSON.stringify(selectedPreset.attrs));
+        currentCharacter.skillPackage = selectedPreset.package;
+        currentCharacter.skills = JSON.parse(JSON.stringify(selectedPreset.skills));
+        currentCharacter.specialties = JSON.parse(JSON.stringify(selectedPreset.specs));
+        renderAllComponents();
+        autoSave();
+        alert(`Le modèle "${selectedPreset.name}" a été appliqué avec succès ! La répartition est 100% légale.`);
+      }
+    }
+
+    /* ===================================================================
+       SYNCHRONISATION ET GESTION DU MODE JEU (PLAY MODE)
+       =================================================================== */
+    function syncPlayModeView() {
+      // Nom, crédo, motivation
+      document.getElementById('play-hero-name').textContent = currentCharacter.name || "Chasseur Sans Nom";
+      
+      const creedObj = OFFICIAL_CREEDS.find(c => c.id === currentCharacter.creed);
+      const driveObj = OFFICIAL_DRIVES.find(d => d.id === currentCharacter.drive);
+
+      document.getElementById('play-hero-meta').textContent = `Crédo : ${creedObj ? creedObj.name : 'Inconnu'} • Cellule : ${currentCharacter.cell || 'Non assignée'}`;
+      document.getElementById('play-hero-drive').textContent = driveObj ? `${driveObj.name} (« ${driveObj.desc} »)` : "-";
+      document.getElementById('play-hero-redemption').textContent = driveObj ? driveObj.redemption : "-";
+      document.getElementById('play-hero-ambition').textContent = currentCharacter.ambition || "Non définie";
+      document.getElementById('play-hero-desire').textContent = currentCharacter.desire || "Non défini";
+
+      // Pistes de santé et volonté
+      renderHealthTrack();
+      renderWillpowerTrack();
+
+      // Pistes de cellule
+      document.getElementById('cell-desperation-val').textContent = currentCharacter.cellDesperation || 1;
+      document.getElementById('cell-danger-val').textContent = currentCharacter.cellDanger || 1;
+      document.getElementById('roll-desp-dice-count').textContent = currentCharacter.cellDesperation || 1;
+
+      // État de désespoir
+      syncDespairBanner();
+
+      // Sélecteurs de jets d10
+      populateRollSelectors();
+      calculateRollPool();
+
+      // Vues synthétiques cliquables
+      renderQuickPlayLists();
+    }
+
+    // Calcul de la Santé Max = Vigueur + 3 (+ Avantage Santé de fer)
+    function getMaxHealth() {
+      let stam = currentCharacter.attributes.stamina || 1;
+      let hasIronStamina = currentCharacter.advantages.some(a => a.id === 'iron_stamina');
+      return stam + 3 + (hasIronStamina ? 1 : 0);
+    }
+
+    // Calcul de la Volonté Max = Sang-froid + Résolution (+ Avantage Volonté d'acier)
+    function getMaxWillpower() {
+      let comp = currentCharacter.attributes.composure || 1;
+      let res = currentCharacter.attributes.resolve || 1;
+      let hasIronWill = currentCharacter.advantages.some(a => a.id === 'iron_will');
+      return comp + res + (hasIronWill ? 1 : 0);
+    }
+
+    function renderHealthTrack() {
+      const maxH = getMaxHealth();
+      document.getElementById('play-health-counter').textContent = `Max : ${maxH}`;
+      const container = document.getElementById('play-health-boxes');
+      container.innerHTML = "";
+
+      let sup = currentCharacter.healthDamage.superficial || 0;
+      let agg = currentCharacter.healthDamage.aggravated || 0;
+
+      for (let i = 0; i < maxH; i++) {
+        const box = document.createElement('div');
+        box.className = "track-box";
+        if (i < agg) {
+          box.classList.add('aggravated');
+          box.textContent = "X";
+        } else if (i < agg + sup) {
+          box.classList.add('superficial');
+          box.textContent = "/";
+        } else {
+          box.textContent = "";
+        }
+
+        // Clic gauche : Superficial -> Aggravated -> Clear
+        box.onclick = () => {
+          cycleHealthDamage(i);
+        };
+        box.oncontextmenu = (e) => {
+          e.preventDefault();
+          clearHealthDamage();
+        };
+        container.appendChild(box);
+      }
+    }
+
+    function cycleHealthDamage(boxIndex) {
+      let sup = currentCharacter.healthDamage.superficial || 0;
+      let agg = currentCharacter.healthDamage.aggravated || 0;
+      const maxH = getMaxHealth();
+
+      if (boxIndex >= agg + sup) {
+        // Ajoute superficiel
+        if (agg + sup < maxH) currentCharacter.healthDamage.superficial++;
+      } else if (boxIndex >= agg && boxIndex < agg + sup) {
+        // Transforme en aggravé
+        currentCharacter.healthDamage.superficial--;
+        currentCharacter.healthDamage.aggravated++;
+      } else {
+        // Réduit aggravé
+        if (currentCharacter.healthDamage.aggravated > 0) currentCharacter.healthDamage.aggravated--;
+      }
+      renderHealthTrack();
+      autoSave();
+    }
+
+    function clearHealthDamage() {
+      currentCharacter.healthDamage = { superficial: 0, aggravated: 0 };
+      renderHealthTrack();
+      autoSave();
+    }
+
+    function renderWillpowerTrack() {
+      const maxW = getMaxWillpower();
+      document.getElementById('play-willpower-counter').textContent = `Max : ${maxW}`;
+      const container = document.getElementById('play-willpower-boxes');
+      container.innerHTML = "";
+
+      let sup = currentCharacter.willpowerDamage.superficial || 0;
+      let agg = currentCharacter.willpowerDamage.aggravated || 0;
+
+      for (let i = 0; i < maxW; i++) {
+        const box = document.createElement('div');
+        box.className = "track-box";
+        if (i < agg) {
+          box.classList.add('aggravated');
+          box.textContent = "X";
+        } else if (i < agg + sup) {
+          box.classList.add('superficial');
+          box.textContent = "/";
+        } else {
+          box.textContent = "";
+        }
+
+        box.onclick = () => {
+          cycleWillpowerDamage(i);
+        };
+        box.oncontextmenu = (e) => {
+          e.preventDefault();
+          clearWillpowerDamage();
+        };
+        container.appendChild(box);
+      }
+    }
+
+    function cycleWillpowerDamage(boxIndex) {
+      let sup = currentCharacter.willpowerDamage.superficial || 0;
+      let agg = currentCharacter.willpowerDamage.aggravated || 0;
+      const maxW = getMaxWillpower();
+
+      if (boxIndex >= agg + sup) {
+        if (agg + sup < maxW) currentCharacter.willpowerDamage.superficial++;
+      } else if (boxIndex >= agg && boxIndex < agg + sup) {
+        currentCharacter.willpowerDamage.superficial--;
+        currentCharacter.willpowerDamage.aggravated++;
+      } else {
+        if (currentCharacter.willpowerDamage.aggravated > 0) currentCharacter.willpowerDamage.aggravated--;
+      }
+      renderWillpowerTrack();
+      autoSave();
+    }
+
+    function clearWillpowerDamage() {
+      currentCharacter.willpowerDamage = { superficial: 0, aggravated: 0 };
+      renderWillpowerTrack();
+      autoSave();
+    }
+
+    // Gestion de la Détresse & du Danger
+    function adjustCellDesperation(delta) {
+      let val = (currentCharacter.cellDesperation || 1) + delta;
+      if (val < 1) val = 1;
+      if (val > 5) val = 5;
+      currentCharacter.cellDesperation = val;
+      document.getElementById('cell-desperation-val').textContent = val;
+      document.getElementById('roll-desp-dice-count').textContent = val;
+      calculateRollPool();
+      autoSave();
+    }
+
+    function adjustCellDanger(delta) {
+      let val = (currentCharacter.cellDanger || 1) + delta;
+      if (val < 1) val = 1;
+      if (val > 5) val = 5;
+      currentCharacter.cellDanger = val;
+      document.getElementById('cell-danger-val').textContent = val;
+      autoSave();
+    }
+
+    // Désespoir & Rédemption
+    function syncDespairBanner() {
+      const banner = document.getElementById('despair-alert-banner');
+      const driveObj = OFFICIAL_DRIVES.find(d => d.id === currentCharacter.drive);
+      if (driveObj) {
+        document.getElementById('despair-redemption-text').textContent = driveObj.redemption;
+      }
+
+      if (currentCharacter.inDespair) {
+        banner.classList.remove('inactive');
+        document.getElementById('roll-check-desperation').checked = false;
+        document.getElementById('roll-check-desperation').disabled = true;
+        document.getElementById('roll-desperation-box').style.opacity = '0.5';
+      } else {
+        banner.classList.add('inactive');
+        document.getElementById('roll-check-desperation').disabled = false;
+        document.getElementById('roll-desperation-box').style.opacity = '1';
+      }
+    }
+
+    function toggleDespairManual() {
+      currentCharacter.inDespair = !currentCharacter.inDespair;
+      syncDespairBanner();
+      calculateRollPool();
+      autoSave();
+    }
+
+    function clearDespairStatus() {
+      currentCharacter.inDespair = false;
+      syncDespairBanner();
+      calculateRollPool();
+      autoSave();
+      playAudio('success');
+      alert("Votre acte de Rédemption a restauré votre foi ! Le Désespoir est levé.");
+    }
+
+    // Sélecteurs de jets dans le lanceur
+    function populateRollSelectors() {
+      const selAttr = document.getElementById('roll-select-attr');
+      const currentSelectedAttr = selAttr.value || 'dexterity';
+      selAttr.innerHTML = "";
+      ['physical', 'social', 'mental'].forEach(cat => {
+        OFFICIAL_ATTRIBUTES[cat].forEach(a => {
+          const score = currentCharacter.attributes[a.id] || 1;
+          const opt = document.createElement('option');
+          opt.value = a.id;
+          opt.textContent = `${a.name} (${score})`;
+          if (a.id === currentSelectedAttr) opt.selected = true;
+          selAttr.appendChild(opt);
+        });
+      });
+
+      const selSkill = document.getElementById('roll-select-skill');
+      const currentSelectedSkill = selSkill.value || 'firearms';
+      selSkill.innerHTML = `<option value="none">[Aucune compétence / Test d'Attribut pur (+0)]</option>`;
+      ['physical', 'social', 'mental'].forEach(cat => {
+        OFFICIAL_SKILLS[cat].forEach(s => {
+          const score = currentCharacter.skills[s.id] || 0;
+          const spec = currentCharacter.specialties[s.id];
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = `${s.name} (${score})${spec ? ` [${spec}]` : ''}`;
+          if (s.id === currentSelectedSkill) opt.selected = true;
+          selSkill.appendChild(opt);
+        });
+      });
+    }
+
+    function calculateRollPool() {
+      const attrId = document.getElementById('roll-select-attr').value;
+      const skillId = document.getElementById('roll-select-skill').value;
+      const mod = parseInt(document.getElementById('roll-select-mod').value) || 0;
+      const specChecked = document.getElementById('roll-check-spec').checked;
+      const useDesperation = document.getElementById('roll-check-desperation').checked && !currentCharacter.inDespair;
+
+      let attrScore = currentCharacter.attributes[attrId] || 1;
+      let skillScore = (skillId !== 'none') ? (currentCharacter.skills[skillId] || 0) : 0;
+      let specBonus = (specChecked) ? 1 : 0;
+
+      let totalBase = attrScore + skillScore + mod + specBonus;
+      if (totalBase < 1) totalBase = 1;
+
+      let desperationDice = useDesperation ? (currentCharacter.cellDesperation || 1) : 0;
+      let regularDice = totalBase;
+
+      // Dans le système WoD, les dés de détresse ne s'ajoutent pas au-delà sauf règle H5 où ils s'ajoutent
+      // Selon H5 p. 128 : "When you tap your Drive, you ADD Desperation Dice equal to the cell's Desperation rating to your pool."
+      document.getElementById('pool-preview-badge').textContent = `Réserve : ${regularDice} Réguliers + ${desperationDice} Détresse = ${regularDice + desperationDice} Dés`;
+
+      return { regularDice, desperationDice };
+    }
+
+    // Listes de raccourcis rapides en bas du Play Mode
+    function renderQuickPlayLists() {
+      const attrContainer = document.getElementById('play-attributes-quicklist');
+      attrContainer.innerHTML = "";
+      ['physical', 'social', 'mental'].forEach(cat => {
+        OFFICIAL_ATTRIBUTES[cat].forEach(a => {
+          const score = currentCharacter.attributes[a.id] || 1;
+          const div = document.createElement('div');
+          div.style.cssText = "display: flex; justify-content: space-between; padding: 0.35rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.15s;";
+          div.onmouseenter = () => div.style.background = "rgba(255,255,255,0.05)";
+          div.onmouseleave = () => div.style.background = "transparent";
+          div.onclick = () => {
+            document.getElementById('roll-select-attr').value = a.id;
+            calculateRollPool();
+            window.scrollTo({ top: 380, behavior: 'smooth' });
+          };
+          div.innerHTML = `<span style="color: #fff; font-size: 0.85rem;">${a.name}</span><strong style="color: var(--accent-amber); font-family: var(--font-mono);">${score}</strong>`;
+          attrContainer.appendChild(div);
+        });
+      });
+
+      const skillContainer = document.getElementById('play-skills-quicklist');
+      skillContainer.innerHTML = "";
+      let highSkills = [];
+      ['physical', 'social', 'mental'].forEach(cat => {
+        OFFICIAL_SKILLS[cat].forEach(s => {
+          const val = currentCharacter.skills[s.id] || 0;
+          if (val >= 2) highSkills.push({ ...s, score: val });
+        });
+      });
+      highSkills.sort((a, b) => b.score - a.score);
+
+      if (highSkills.length === 0) {
+        skillContainer.innerHTML = `<div style="font-size: 0.78rem; color: var(--text-dim); padding: 0.5rem;">Aucune compétence à 2+ configurée.</div>`;
+      } else {
+        highSkills.forEach(s => {
+          const spec = currentCharacter.specialties[s.id];
+          const div = document.createElement('div');
+          div.style.cssText = "display: flex; justify-content: space-between; padding: 0.35rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.15s;";
+          div.onmouseenter = () => div.style.background = "rgba(255,255,255,0.05)";
+          div.onmouseleave = () => div.style.background = "transparent";
+          div.onclick = () => {
+            document.getElementById('roll-select-skill').value = s.id;
+            if (spec) {
+              document.getElementById('roll-check-spec').checked = true;
+            }
+            calculateRollPool();
+            window.scrollTo({ top: 380, behavior: 'smooth' });
+          };
+          div.innerHTML = `
+            <div>
+              <span style="color: #fff; font-size: 0.85rem;">${s.name}</span>
+              ${spec ? `<span style="font-size: 0.72rem; color: var(--accent-amber); margin-left: 0.35rem;">(${spec})</span>` : ''}
+            </div>
+            <strong style="color: #68d391; font-family: var(--font-mono);">${s.score}</strong>
+          `;
+          skillContainer.appendChild(div);
+        });
+      }
+
+      const edgesContainer = document.getElementById('play-edges-summary');
+      edgesContainer.innerHTML = "";
+      if (currentCharacter.edges.length === 0) {
+        edgesContainer.innerHTML = `<div style="font-size: 0.78rem; color: var(--text-dim); padding: 0.5rem;">Aucun atout sélectionné.</div>`;
+      } else {
+        currentCharacter.edges.forEach(e => {
+          const edgeObj = OFFICIAL_EDGES.find(oe => oe.id === e.edgeId);
+          if (edgeObj) {
+            const perkNames = (e.perkIds || []).map(pid => {
+              const p = edgeObj.perks.find(op => op.id === pid);
+              return p ? p.name : pid;
+            });
+            const div = document.createElement('div');
+            div.style.cssText = "background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); margin-bottom: 0.4rem;";
+            div.innerHTML = `
+              <strong style="font-size: 0.85rem; color: #fc8181;">${edgeObj.name}</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">${edgeObj.desc}</div>
+              ${perkNames.length > 0 ? `<div style="font-size: 0.72rem; color: var(--accent-amber); margin-top: 0.25rem;">Amélioration(s) : ${perkNames.join(', ')}</div>` : ''}
+            `;
+            edgesContainer.appendChild(div);
+          }
+        });
+      }
+    }
+
+    /* ===================================================================
+       MOTEUR DE SIMULATION DE JETS D10 (STORYTELLER H5)
+       =================================================================== */
+    function executeRoll() {
+      const { regularDice, desperationDice } = calculateRollPool();
+      const difficulty = parseInt(document.getElementById('roll-select-diff').value) || 2;
+
+      playAudio('dice');
+
+      // Masquer le placeholder et afficher les conteneurs
+      document.getElementById('dice-placeholder').style.display = 'none';
+      const displayArea = document.getElementById('dice-display-area');
+      const badge = document.getElementById('roll-summary-badge');
+      displayArea.style.display = 'flex';
+      badge.style.display = 'block';
+
+      displayArea.innerHTML = "";
+
+      let rollsRegular = [];
+      let rollsDesperation = [];
+
+      for (let i = 0; i < regularDice; i++) {
+        rollsRegular.push(Math.floor(Math.random() * 10) + 1);
+      }
+      for (let i = 0; i < desperationDice; i++) {
+        rollsDesperation.push(Math.floor(Math.random() * 10) + 1);
+      }
+
+      // Stocker les données pour la relance de volonté
+      lastRollData = {
+        regularDice,
+        desperationDice,
+        rollsRegular: [...rollsRegular],
+        rollsDesperation: [...rollsDesperation],
+        difficulty
+      };
+
+      analyzeAndDisplayRoll(rollsRegular, rollsDesperation, difficulty);
+    }
+
+    function analyzeAndDisplayRoll(rollsRegular, rollsDesperation, difficulty) {
+      const displayArea = document.getElementById('dice-display-area');
+      const badge = document.getElementById('roll-summary-badge');
+      displayArea.innerHTML = "";
+
+      let successes = 0;
+      let totalTens = 0;
+      let desperationOnes = 0;
+
+      // 1. Dés réguliers
+      rollsRegular.forEach(val => {
+        let isSuccess = val >= 6;
+        let isTen = val === 10;
+        if (isSuccess) successes++;
+        if (isTen) totalTens++;
+
+        const die = document.createElement('div');
+        die.className = `die regular ${isTen ? 'critical' : (isSuccess ? 'success' : '')}`;
+        die.innerHTML = `
+          <span>${val}</span>
+          <span class="die-sub">${val === 10 ? 'CRIT' : (isSuccess ? 'SUCCÈS' : 'ÉCHEC')}</span>
+        `;
+        displayArea.appendChild(die);
+      });
+
+      // 2. Dés de Détresse
+      rollsDesperation.forEach(val => {
+        let isSuccess = val >= 6;
+        let isTen = val === 10;
+        let isOne = val === 1;
+
+        if (isSuccess) successes++;
+        if (isTen) totalTens++;
+        if (isOne) desperationOnes++;
+
+        const die = document.createElement('div');
+        die.className = `die desperation ${isTen ? 'critical' : (isSuccess ? 'success' : (isOne ? 'fumble' : ''))}`;
+        die.innerHTML = `
+          <span>${val}</span>
+          <span class="die-sub">${isOne ? 'DANGER' : (val === 10 ? 'CRIT' : (isSuccess ? 'SUCCÈS' : 'ÉCHEC'))}</span>
+        `;
+        displayArea.appendChild(die);
+      });
+
+      // Règle des critiques : Paires de 10 = +2 succès bonus par paire
+      const critPairs = Math.floor(totalTens / 2);
+      const totalSuccesses = successes + (critPairs * 2);
+
+      const isOverallSuccess = totalSuccesses >= difficulty;
+
+      // Analyse narrative H5 officielle
+      let badgeClass = "";
+      let badgeText = "";
+
+      if (desperationOnes > 0) {
+        if (isOverallSuccess) {
+          // Excès de zèle (Overreach)
+          badgeClass = "roll-summary-badge overreach";
+          badgeText = `⚠️ EXCÈS DE ZÈLE (OVERREACH) ! [${totalSuccesses} succès vs diff ${difficulty}] — Votre action réussit, mais au moins un '1' sur un dé de Détresse fait grimper le Danger de la cellule de +1 !`;
+          playAudio('warning');
+          // Augmenter automatiquement le Danger
+          adjustCellDanger(1);
+        } else {
+          // Désespoir (Despair)
+          badgeClass = "roll-summary-badge despair";
+          badgeText = `☠ DÉSESPOIR (DESPAIR) ! [${totalSuccesses} succès vs diff ${difficulty}] — Jet raté avec un '1' sur un dé de Détresse ! Le chasseur sombre dans le Désespoir et perd l'accès à sa Pulsion.`;
+          playAudio('despair');
+          currentCharacter.inDespair = true;
+          syncDespairBanner();
+          autoSave();
+        }
+      } else {
+        if (isOverallSuccess) {
+          if (critPairs > 0) {
+            badgeClass = "roll-summary-badge success-crit";
+            badgeText = `★ RÉUSSITE CRITIQUE MAJEURE ! [${totalSuccesses} succès (${critPairs} paire${critPairs > 1 ? 's' : ''} de 10) vs diff ${difficulty}] — Triomphe spectaculaire !`;
+            playAudio('crit');
+          } else {
+            badgeClass = "roll-summary-badge success-normal";
+            badgeText = `✓ SUCCÈS CONFIRMÉ ! [${totalSuccesses} succès vs difficulté ${difficulty}]`;
+            playAudio('success');
+          }
+        } else {
+          badgeClass = "roll-summary-badge failure";
+          badgeText = `✗ ÉCHEC... [${totalSuccesses} succès vs difficulté ${difficulty}]`;
+          playAudio('fail');
+        }
+      }
+
+      badge.className = badgeClass;
+      badge.textContent = badgeText;
+
+      // Afficher le bouton de relance de volonté si des dés réguliers ont échoué
+      const canReroll = rollsRegular.some(val => val < 6);
+      document.getElementById('btn-reroll-willpower').style.display = canReroll ? 'inline-flex' : 'none';
+
+      // Ajouter à l'historique
+      logRollEntry(totalSuccesses, difficulty, badgeText, rollsRegular, rollsDesperation);
+    }
+
+    // Relance de Volonté (Relance jusqu'à 3 dés réguliers ratés)
+    function rerollWithWillpower() {
+      if (!lastRollData) return;
+      
+      // Cocher 1 case de dégât superficiel de Volonté
+      const maxW = getMaxWillpower();
+      let sup = currentCharacter.willpowerDamage.superficial || 0;
+      let agg = currentCharacter.willpowerDamage.aggravated || 0;
+      if (sup + agg < maxW) {
+        currentCharacter.willpowerDamage.superficial++;
+        renderWillpowerTrack();
+      }
+
+      playAudio('dice');
+
+      // Identifier jusqu'à 3 dés réguliers qui ne sont pas des succès (< 6)
+      let rerolledCount = 0;
+      for (let i = 0; i < lastRollData.rollsRegular.length; i++) {
+        if (lastRollData.rollsRegular[i] < 6 && rerolledCount < 3) {
+          lastRollData.rollsRegular[i] = Math.floor(Math.random() * 10) + 1;
+          rerolledCount++;
+        }
+      }
+
+      // Désactiver le bouton de relance pour ce jet
+      document.getElementById('btn-reroll-willpower').style.display = 'none';
+
+      analyzeAndDisplayRoll(lastRollData.rollsRegular, lastRollData.rollsDesperation, lastRollData.difficulty);
+      autoSave();
+    }
+
+    function logRollEntry(successes, diff, summaryText, regRolls, despRolls) {
+      const log = document.getElementById('history-log');
+      const time = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      
+      const entry = document.createElement('div');
+      entry.className = "history-entry";
+      entry.innerHTML = `
+        <div>
+          <span style="color: var(--text-dim); margin-right: 0.5rem;">[${time}]</span>
+          <span style="color: #fff; font-weight: 700;">${successes} succès (diff ${diff})</span> : 
+          <span style="color: var(--text-muted); font-size: 0.75rem;">${summaryText.substring(0, 75)}...</span>
+        </div>
+        <div style="font-size: 0.72rem; color: var(--accent-amber);">
+          Dés: [${regRolls.join(', ')}]${despRolls.length > 0 ? ` + Détresse: [${despRolls.join(', ')}]` : ''}
+        </div>
+      `;
+
+      if (log.children.length === 1 && log.children[0].textContent.includes('Aucun jet')) {
+        log.innerHTML = "";
+      }
+      log.insertBefore(entry, log.firstChild);
+    }
+
+    function clearRollHistory() {
+      document.getElementById('history-log').innerHTML = `<div style="color: var(--text-dim); padding: 0.3rem;">Historique réinitialisé.</div>`;
+    }
+
+    /* ===================================================================
+       SYNTHÈSE SONORE WEB AUDIO API (IMMERSION SANS FICHIER EXTERNE)
+       =================================================================== */
+    let audioCtx = null;
+    function initAudio() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      } catch (e) {
+        console.warn("Audio non supporté");
+      }
+    }
+
+    function playAudio(type) {
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+
+      if (type === 'dice') {
+        // Son de roulement de dés
+        for (let i = 0; i < 4; i++) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(140 + Math.random() * 120, now + (i * 0.04));
+          gain.gain.setValueAtTime(0.15, now + (i * 0.04));
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (i * 0.04) + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + (i * 0.04));
+          osc.stop(now + (i * 0.04) + 0.09);
+        }
+      } else if (type === 'success') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.2);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'crit') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + (idx * 0.06));
+          gain.gain.setValueAtTime(0.25, now + (idx * 0.06));
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.06) + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + (idx * 0.06));
+          osc.stop(now + (idx * 0.06) + 0.36);
+        });
+      } else if (type === 'fail') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.3);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } else if (type === 'warning' || type === 'despair') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(90, now);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      }
+    }
+
+    /* ===================================================================
+       PERSISTANCE ET GESTION MULTI-PERSONNAGES (LOCALSTORAGE & JSON)
+       =================================================================== */
+    const STORAGE_KEY_ACTIVE = "htr5_active_character";
+    const STORAGE_KEY_LIST = "htr5_characters_list";
+
+    function autoSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY_ACTIVE, JSON.stringify(currentCharacter));
+        saveToCharactersList(currentCharacter);
+      } catch (e) {
+        console.warn("Échec de sauvegarde locale:", e);
+      }
+    }
+
+    function saveCharacter() {
+      autoSave();
+      playAudio('success');
+      alert(`Chasseur "${currentCharacter.name}" enregistré avec succès dans votre navigateur !`);
+    }
+
+    function loadActiveCharacter() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_ACTIVE);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.name) {
+            currentCharacter = Object.assign(createDefaultCharacter(), parsed);
+          }
+        }
+      } catch (e) {
+        console.warn("Erreur chargement personnage:", e);
+      }
+    }
+
+    function saveToCharactersList(char) {
+      try {
+        let list = JSON.parse(localStorage.getItem(STORAGE_KEY_LIST) || "[]");
+        const idx = list.findIndex(c => c.id === char.id);
+        const summary = {
+          id: char.id,
+          name: char.name || "Chasseur Sans Nom",
+          creed: char.creed,
+          drive: char.drive,
+          updatedAt: Date.now()
+        };
+        if (idx >= 0) {
+          list[idx] = summary;
+        } else {
+          list.push(summary);
+        }
+        localStorage.setItem(STORAGE_KEY_LIST, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function loadSavedCharactersList() {
+      // Préparé pour la modale
+    }
+
+    function openCharactersModal() {
+      const modal = document.getElementById('characters-modal');
+      const container = document.getElementById('characters-list-container');
+      container.innerHTML = "";
+
+      let list = [];
+      try {
+        list = JSON.parse(localStorage.getItem(STORAGE_KEY_LIST) || "[]");
+      } catch (e) {}
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">Aucun autre personnage sauvegardé pour le moment.</div>`;
+      } else {
+        list.forEach(c => {
+          const creedObj = OFFICIAL_CREEDS.find(cr => cr.id === c.creed);
+          const isCurrent = c.id === currentCharacter.id;
+
+          const row = document.createElement('div');
+          row.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.75rem 1rem; border-radius: var(--radius-sm);";
+          row.innerHTML = `
+            <div>
+              <strong style="color: #fff; font-size: 0.95rem;">${c.name}</strong>
+              <div style="font-size: 0.75rem; color: var(--accent-amber);">Crédo : ${creedObj ? creedObj.name : 'Non défini'} ${isCurrent ? '• (Personnage Actuel)' : ''}</div>
+            </div>
+            <div style="display: flex; gap: 0.4rem;">
+              ${!isCurrent ? `<button class="btn-action primary" onclick="loadCharacterById('${c.id}')" style="font-size: 0.75rem;">Charger</button>` : ''}
+              <button class="btn-action" onclick="deleteCharacterById('${c.id}')" style="font-size: 0.75rem; color: #fc8181;">Supprimer</button>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeCharactersModal() {
+      document.getElementById('characters-modal').classList.remove('active');
+    }
+
+    function loadCharacterById(charId) {
+      try {
+        const fullKey = "htr5_char_full_" + charId;
+        const fullSaved = localStorage.getItem(fullKey);
+        if (fullSaved) {
+          currentCharacter = JSON.parse(fullSaved);
+        } else {
+          // Si actif
+          const active = JSON.parse(localStorage.getItem(STORAGE_KEY_ACTIVE) || "{}");
+          if (active.id === charId) currentCharacter = active;
+        }
+        autoSave();
+        renderAllComponents();
+        closeCharactersModal();
+        alert(`Chasseur "${currentCharacter.name}" chargé avec succès !`);
+      } catch (e) {
+        alert("Impossible de charger ce personnage.");
+      }
+    }
+
+    function deleteCharacterById(charId) {
+      if (!confirm("Voulez-vous vraiment supprimer ce chasseur ? Cette action est irréversible.")) return;
+      try {
+        let list = JSON.parse(localStorage.getItem(STORAGE_KEY_LIST) || "[]");
+        list = list.filter(c => c.id !== charId);
+        localStorage.setItem(STORAGE_KEY_LIST, JSON.stringify(list));
+        localStorage.removeItem("htr5_char_full_" + charId);
+
+        if (currentCharacter.id === charId) {
+          currentCharacter = createDefaultCharacter();
+          autoSave();
+          renderAllComponents();
+        }
+        openCharactersModal();
+      } catch (e) {}
+    }
+
+    function newCharacterPrompt() {
+      if (confirm("Créer un nouveau chasseur ? Vos modifications actuelles ont été sauvegardées.")) {
+        // Stocker la version complète du chasseur actuel
+        localStorage.setItem("htr5_char_full_" + currentCharacter.id, JSON.stringify(currentCharacter));
+        currentCharacter = createDefaultCharacter();
+        autoSave();
+        renderAllComponents();
+        switchTab('tab-sheet');
+      }
+    }
+
+    function newCharacterFromModal() {
+      localStorage.setItem("htr5_char_full_" + currentCharacter.id, JSON.stringify(currentCharacter));
+      currentCharacter = createDefaultCharacter();
+      autoSave();
+      renderAllComponents();
+      closeCharactersModal();
+      switchTab('tab-sheet');
+    }
+
+    // Exportation JSON
+    function exportJSON() {
+      autoSave();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(currentCharacter, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      const safeName = (currentCharacter.name || "Chasseur").replace(/[^a-zA-Z0-9_-]/g, "_");
+      downloadAnchor.setAttribute("download", `Hunter_${safeName}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    // Importation JSON
+    function triggerImportJSON() {
+      document.getElementById('json-file-input').click();
+    }
+
+    function importJSONFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && (imported.name || imported.attributes)) {
+            currentCharacter = Object.assign(createDefaultCharacter(), imported);
+            autoSave();
+            renderAllComponents();
+            alert(`Personnage "${currentCharacter.name}" importé avec succès !`);
+          } else {
+            alert("Le fichier JSON sélectionné n'est pas une fiche de personnage Hunter 5e valide.");
+          }
+        } catch (err) {
+          alert("Erreur lors de la lecture du fichier JSON : " + err.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+  </script>
+</body>
+</html>
