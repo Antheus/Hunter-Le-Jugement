@@ -255,6 +255,15 @@
       box-shadow: 0 0 10px rgba(197, 48, 48, 0.5);
     }
 
+    #experience-section {
+      scroll-margin-top: 10rem;
+    }
+
+    #xp-expense-submit:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
     /* =====================================================================
        MAIN LAYOUT & CONTENEUR
        ===================================================================== */
@@ -557,7 +566,7 @@
     }
 
     /* =====================================================================
-       CARTES DE CHOIX EXCLUSIF (CRÉDO, MOTIVATION, PACKAGES)
+       CARTES DE CHOIX EXCLUSIF (CREDO, PULSIONS, PACKAGES)
        ===================================================================== */
     .selection-cards {
       display: grid;
@@ -1358,44 +1367,44 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="char-touchstone">Attache (Touchstone humaine)</label>
+            <label class="form-label" for="char-touchstone">Attache</label>
             <input type="text" id="char-touchstone" class="form-input" placeholder="Ex: Hélène (soeur cadette), Dr Chen (mentor)..." oninput="updateCharData('touchstone', this.value)">
             <div class="form-help">L'humain qui vous relie à votre humanité et vous préserve du Désespoir.</div>
           </div>
         </div>
       </div>
 
-      <!-- SECTION 2 : CRÉDO & MOTIVATION (PULSION) -->
+      <!-- SECTION 2 : CREDO & PULSION -->
       <div class="grid-2">
-        <!-- CRÉDO -->
+        <!-- CREDO -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 16h2v2h-2zm0-6h2v4h-2z"/></svg>
-              2. Crédo (Doctrine de Chasse)
+              2. Credo (Doctrine de chasse)
             </h2>
             <span class="card-badge">Sélection exclusive</span>
           </div>
           <div class="form-help" style="margin-bottom: 0.75rem;">
-            Le <strong>Crédo</strong> définit <em>comment</em> vous chassez et votre approche opérationnelle.
+            Le <strong>credo</strong> définit <em>comment</em> vous chassez et votre approche opérationnelle.
           </div>
 
           <div class="selection-cards" id="creed-cards-container" role="group" aria-label="Choisir le credo">
-            <!-- Injecté par JS depuis la liste officielle des 5 crédos -->
+            <!-- Injecté par JS depuis la liste officielle des 5 credo -->
           </div>
         </div>
 
-        <!-- MOTIVATION / PULSION (DRIVE) -->
+        <!-- PULSION -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              3. Motivation / Pulsion (Drive)
+              3. Pulsion
             </h2>
             <span class="card-badge">Sélection officielle</span>
           </div>
           <div class="form-help" style="margin-bottom: 0.75rem;">
-            La <strong>Motivation</strong> définit <em>pourquoi</em> vous risquez votre vie. Elle détermine aussi la condition de votre <strong>Rédemption</strong> en cas de Désespoir !
+            La <strong>Pulsion</strong> est la raison qui vous pousse à chasser et détermine votre condition de <strong>Rédemption</strong> en cas de Désespoir.
           </div>
 
           <div class="selection-cards" id="drive-cards-container" role="group" aria-label="Choisir la pulsion">
@@ -1417,9 +1426,9 @@
         </div>
 
         <div class="form-help" style="margin-bottom: 1rem;">
-          Selon les règles officielles de <em>Hunter: The Reckoning 5e</em>, vous devez obligatoirement répartir : 
+          Selon les règles officielles de <em>Hunter : Le Jugement</em>, vous devez obligatoirement répartir : 
           <strong>un attribut à 4</strong>, <strong>trois attributs à 3</strong>, <strong>quatre attributs à 2</strong>, et <strong>un attribut à 1</strong>.
-          Choisissez la valeur de chaque attribut dans les listes ci-dessous.
+          Cliquez sur les points ci-dessous pour définir la valeur de chaque attribut.
         </div>
 
         <div class="grid-3">
@@ -1502,21 +1511,21 @@
         </div>
       </div>
 
-      <!-- SECTION 5 : ATOUTS (EDGES) & AMÉLIORATIONS (PERKS) -->
+      <!-- SECTION 5 : ASCENDANTS & EXTRAS -->
       <div class="card accented">
         <div class="card-header">
           <h2 class="card-title">
             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-            6. Atouts (Edges) & Améliorations (Perks)
+            6. Ascendants & Extras
           </h2>
-          <span class="card-badge" id="edges-quota-badge">Règle : 2 Atouts + 1 Perk OU 1 Atout + 2 Perks</span>
+          <span class="card-badge" id="edges-quota-badge">Règle : 2 Ascendants + 1 Extra OU 1 Ascendant + 2 Extras</span>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="edge-config-select">Sélection de la configuration de départ <span class="req">*</span></label>
           <select id="edge-config-select" class="form-select" onchange="onEdgeConfigChange(this.value)">
-            <option value="2-1">Configuration Polyvalente : 2 Atouts distincts + 1 Amélioration</option>
-            <option value="1-2">Configuration Spécialiste : 1 Atout unique + 2 Améliorations</option>
+            <option value="2-1">Configuration polyvalente : 2 Ascendants distincts + 1 Extra</option>
+            <option value="1-2">Configuration spécialiste : 1 Ascendant + 2 Extras</option>
           </select>
         </div>
 
@@ -1576,6 +1585,95 @@
         </div>
       </div>
 
+      <!-- SECTION 7 : EXPÉRIENCE -->
+      <section class="card amber" id="experience-section" aria-labelledby="experience-title">
+        <div class="card-header">
+          <h2 class="card-title" id="experience-title">8. Expérience</h2>
+          <span class="card-badge">Progression du Chasseur</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 1.25rem;">
+          <div class="card" style="background: var(--bg-card-alt); margin: 0;">
+            <div class="form-label">Expérience totale acquise</div>
+            <strong id="xp-total-earned" style="font: 700 1.5rem var(--font-mono); color: var(--accent-amber);">0 PX</strong>
+          </div>
+          <div class="card" style="background: var(--bg-card-alt); margin: 0;">
+            <div class="form-label">Expérience dépensée</div>
+            <strong id="xp-total-spent" style="font: 700 1.5rem var(--font-mono); color: #fc8181;">0 PX</strong>
+          </div>
+          <div class="card" style="background: var(--bg-card-alt); margin: 0;">
+            <div class="form-label">Expérience après dépense</div>
+            <strong id="xp-balance" style="font: 700 1.5rem var(--font-mono); color: #68d391;">0 PX</strong>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size: 0.95rem; color: #68d391; margin-bottom: 0.65rem;">Ajouter un gain</h3>
+            <div class="form-group">
+              <label class="form-label" for="xp-gain-reason">Récompense</label>
+              <select id="xp-gain-reason" class="form-select" onchange="updateExperienceGainSuggestion()">
+                <option value="participation" data-suggested="1">Participation à la partie (1 PX)</option>
+                <option value="remarkable" data-suggested="1">Action ou parole remarquable (1 PX)</option>
+                <option value="trait-use" data-suggested="1">Utilisation intelligente ou critique d'un trait (1 PX)</option>
+                <option value="learning" data-suggested="1">Apprentissage important pendant la partie (1 PX)</option>
+                <option value="scenario" data-suggested="2">Conclusion d'un scénario (2–3 PX)</option>
+                <option value="custom" data-suggested="1">Autre récompense décidée par le Conteur</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="xp-gain-amount">Points accordés</label>
+              <select id="xp-gain-amount" class="form-select" onchange="toggleExperienceCustomGainAmount()"></select>
+            </div>
+            <div class="form-group" id="xp-gain-custom-amount-group" style="display: none;">
+              <label class="form-label" for="xp-gain-custom-amount">Montant personnalisé (PX)</label>
+              <input id="xp-gain-custom-amount" class="form-input" type="number" min="1" step="1" value="1" inputmode="numeric">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="xp-gain-note">Note (facultative)</label>
+              <input id="xp-gain-note" class="form-input" type="text" maxlength="120" placeholder="Partie, scénario ou motif">
+            </div>
+            <button type="button" class="btn-action primary" onclick="addExperienceGain()">Enregistrer le gain</button>
+            <p class="form-help">Le Conteur ajuste la récompense selon la chronique : 2–4 PX par partie en moyenne.</p>
+          </div>
+
+          <div>
+            <h3 style="font-size: 0.95rem; color: #fc8181; margin-bottom: 0.65rem;">Enregistrer une dépense</h3>
+            <div class="form-group">
+              <label class="form-label" for="xp-expense-type">Trait acheté</label>
+              <select id="xp-expense-type" class="form-select" onchange="updateExperienceExpenseControls()">
+                <option value="attribute">Attribut</option>
+                <option value="skill">Compétence</option>
+                <option value="specialty">Nouvelle spécialité</option>
+                <option value="edge">Ascendant</option>
+                <option value="extra">Extra</option>
+                <option value="advantage">Avantage</option>
+              </select>
+              <p class="form-help">Coûts : attribut niveau × 5 PX · compétence niveau × 3 PX · spécialité 3 PX · Ascendant 7 PX · Extra 3 PX · Avantage 3 PX/point.</p>
+            </div>
+            <div class="form-group" id="xp-expense-quantity-group">
+              <label class="form-label" id="xp-expense-quantity-label" for="xp-expense-quantity">Niveau visé</label>
+              <select id="xp-expense-quantity" class="form-select" onchange="updateExperienceExpenseControls()"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="xp-expense-note">Trait concerné (facultatif)</label>
+              <input id="xp-expense-note" class="form-input" type="text" maxlength="120" placeholder="Ex. Vigueur, Investigation, spécialité…">
+            </div>
+            <p class="form-help" style="margin-bottom: 0.75rem;">Coût calculé : <strong id="xp-expense-cost" style="color: var(--accent-amber);">5 PX</strong>. Une augmentation de trait s'achète niveau par niveau.</p>
+            <button type="button" id="xp-expense-submit" class="btn-action primary" onclick="addExperienceExpense()">Enregistrer la dépense</button>
+          </div>
+        </div>
+
+        <p id="xp-status" class="form-help" role="status" aria-live="polite" style="margin-top: 0.75rem;"></p>
+        <div style="margin-top: 1.25rem;">
+          <div class="form-label">Historique de l'expérience</div>
+          <div id="xp-ledger" aria-live="polite">
+            <p class="form-help">Aucun gain ni dépense enregistré.</p>
+          </div>
+        </div>
+        <p class="form-help" style="margin-top: 0.75rem;">Les coûts suivent le tableau officiel. Après avoir enregistré une dépense, appliquez l'amélioration correspondante aux traits de la fiche.</p>
+      </section>
+
       <!-- BOUTON D'ACTION DE PASSAGE EN JEU -->
       <div style="text-align: center; margin-top: 1.5rem;">
         <button class="btn-roll" onclick="goToPlayMode()">
@@ -1591,14 +1689,14 @@
          =============================================================== -->
     <div id="tab-play" class="tab-content">
       
-      <!-- BANNIÈRE D'ÉTAT DE DÉSESPOIR (DÉCLENCHÉE SI ÉCHEC CRITIQUE SUR DÉ DE DÉTRESSE) -->
+      <!-- BANNIÈRE D'ÉTAT DE DÉSESPOIR -->
       <div id="despair-alert-banner" class="despair-banner inactive">
         <div class="despair-text">
           <div class="despair-icon">☠</div>
           <div>
             <strong style="color: #fc8181; font-family: var(--font-headers); text-transform: uppercase;">Attention : Votre chasseur est en DÉSESPOIR !</strong>
             <p style="font-size: 0.82rem; color: #cbd5e0; margin-top: 0.2rem;">
-              Vous ne pouvez plus faire appel à votre Motivation ni ajouter de dés de Détresse à vos jets.<br>
+              Vous ne pouvez plus invoquer votre Pulsion ni ajouter de dés de Détresse à vos jets.<br>
               <strong>Condition de Rédemption :</strong> <span id="despair-redemption-text" style="color: var(--accent-amber);">Accomplir un acte en lien avec votre pulsion.</span>
             </p>
           </div>
@@ -1612,9 +1710,9 @@
       <div class="sheet-hero">
         <div>
           <h2 class="hero-name" id="play-hero-name">Chasseur Sans Nom</h2>
-          <div class="hero-meta" id="play-hero-meta">Crédo : Inconnu &bull; Concept : En cours</div>
+          <div class="hero-meta" id="play-hero-meta">Credo : Inconnu &bull; Concept : En cours</div>
           <div class="hero-drives">
-            <div><strong>Motivation :</strong> <span id="play-hero-drive">-</span></div>
+            <div><strong>Pulsion :</strong> <span id="play-hero-drive">-</span></div>
             <div><strong>Rédemption :</strong> <span id="play-hero-redemption" style="color: var(--accent-amber);">-</span></div>
             <div><strong>Ambition :</strong> <span id="play-hero-ambition">-</span> | <strong>Désir :</strong> <span id="play-hero-desire">-</span></div>
           </div>
@@ -1649,12 +1747,12 @@
         </div>
       </div>
 
-      <!-- CELL TRACKERS : DÉTRESSE (DESPERATION) & DANGER -->
+      <!-- CELL TRACKERS : DÉTRESSE & DANGER -->
       <div class="cell-trackers">
         <div class="cell-tracker-card desperation">
           <div class="cell-tracker-info">
-            <h3 style="color: #f6e05e;">Détresse de la Cellule (1 - 5)</h3>
-            <p>Nombre de Dés de Détresse ajoutés quand vous puisez dans votre Pulsion.</p>
+            <h3 style="color: #f6e05e;">Détresse de la cellule (1 - 5)</h3>
+            <p>Détermine le nombre de dés de Détresse ajoutés quand un Chasseur fait appel à sa Pulsion.</p>
           </div>
           <div class="stepper-btn-group">
             <button class="stepper-btn" onclick="adjustCellDesperation(-1)">-</button>
@@ -1665,12 +1763,12 @@
 
         <div class="cell-tracker-card danger">
           <div class="cell-tracker-info">
-            <h3 style="color: #fc8181;">Danger de la Cellule (1 - 5)</h3>
-            <p>Menace et traque des monstres. Augmente en cas d'Excès de Zèle (Overreach).</p>
+            <h3 style="color: #fc8181;">Danger de la cellule (0 - 5)</h3>
+            <p>Menace et vigilance de la proie. Augmente lorsque vous Visez trop haut ; revient à 0 au début de chaque scénario.</p>
           </div>
           <div class="stepper-btn-group">
             <button class="stepper-btn" onclick="adjustCellDanger(-1)">-</button>
-            <div class="stepper-val" id="cell-danger-val" style="color: #fc8181;">1</div>
+            <div class="stepper-val" id="cell-danger-val" style="color: #fc8181;">0</div>
             <button class="stepper-btn" onclick="adjustCellDanger(1)">+</button>
           </div>
         </div>
@@ -1683,7 +1781,7 @@
             <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
             Lanceur de Dés Officiel (Système V5 / HTR 5e)
           </h2>
-          <span class="card-badge" id="pool-preview-badge">Réserve : 0 dés</span>
+          <span class="card-badge" id="pool-preview-badge">Groupement : 0 dés</span>
         </div>
 
         <div class="roller-controls">
@@ -1702,7 +1800,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="roll-select-diff">Difficulté Requise (Succès)</label>
+            <label class="form-label" for="roll-select-diff">Difficulté (réussites requises)</label>
             <select id="roll-select-diff" class="form-select">
               <option value="1">Difficulté 1 (Simple)</option>
               <option value="2" selected>Difficulté 2 (Standard)</option>
@@ -1740,9 +1838,9 @@
           <label class="desperation-toggle-box" id="roll-desperation-box" style="flex: 1; min-width: 280px; border-color: rgba(214, 158, 46, 0.4);">
             <input type="checkbox" id="roll-check-desperation" onchange="calculateRollPool()">
             <div>
-              <strong style="color: #f6e05e; font-size: 0.85rem;">Puiser dans la Motivation (Dés de Détresse)</strong>
+              <strong style="color: #f6e05e; font-size: 0.85rem;">Faire appel à la Pulsion (dés de Détresse)</strong>
               <div style="font-size: 0.72rem; color: var(--text-muted);">
-                Ajoute <span id="roll-desp-dice-count">1</span> dé(s) de Détresse. <span style="color: #fc8181;">Risque : '1' = Excès de zèle ou Désespoir !</span>
+                Ajoute <span id="roll-desp-dice-count">0 dé de Détresse</span>. <span style="color: #fc8181;">Risque : '1' = Viser trop haut ou Désespoir !</span>
               </div>
             </div>
           </label>
@@ -1756,6 +1854,9 @@
           <button class="btn-reroll" id="btn-reroll-willpower" onclick="rerollWithWillpower()" style="display: none;">
             ⚡ Relance de Volonté (Relancer jusqu'à 3 dés ordinaires)
           </button>
+          <button class="btn-action" id="btn-resolve-without-reroll" onclick="resolveRollWithoutReroll()" style="display: none; font-size: 0.8rem;">
+            Terminer sans relancer
+          </button>
           <button class="btn-action" onclick="toggleDespairManual()" style="font-size: 0.8rem;">
             ⚠️ Basculer Désespoir manuel
           </button>
@@ -1764,7 +1865,7 @@
         <!-- ZONE DU PLATEAU DE DÉS (TRAY) -->
         <div class="dice-tray" id="dice-tray">
           <div id="dice-placeholder" style="color: var(--text-dim); font-size: 0.9rem; text-align: center;">
-            Sélectionnez votre réserve ci-dessus ou cliquez sur une compétence dans votre fiche, puis cliquez sur <strong>LANCER LES DÉS</strong>.
+            Sélectionnez votre groupement ci-dessus ou cliquez sur une compétence dans votre fiche, puis cliquez sur <strong>LANCER LES DÉS</strong>.
           </div>
 
           <div class="dice-results-container" id="dice-display-area" style="display: none;">
@@ -1774,6 +1875,7 @@
           <div class="roll-summary-badge" id="roll-summary-badge" style="display: none;">
             <!-- Message de résultat narratif officiel -->
           </div>
+          <div id="distress-resolution-options" style="display: none; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.75rem;"></div>
         </div>
 
         <!-- HISTORIQUE RÉCENT DES JETS -->
@@ -1814,9 +1916,9 @@
             <div id="play-skills-quicklist"></div>
           </div>
 
-          <!-- ATOUTS ET FACULTÉS -->
+          <!-- ASCENDANTS ET FACULTÉS -->
           <div>
-            <h3 style="font-size: 0.9rem; color: #fc8181; margin-bottom: 0.5rem;">Atouts & Équipement</h3>
+            <h3 style="font-size: 0.9rem; color: #fc8181; margin-bottom: 0.5rem;">Ascendants & équipement</h3>
             <div id="play-edges-summary"></div>
           </div>
         </div>
@@ -1836,59 +1938,68 @@
 
         <div class="grid-2">
           <div>
-            <h3 style="color: var(--accent-amber); margin-bottom: 0.4rem;">Le Système Storyteller (D10)</h3>
+            <h3 style="color: var(--accent-amber); margin-bottom: 0.4rem;">Le Système du Conteur (d10)</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-              Chaque action incertaine nécessite de lancer une réserve de dés à 10 faces (d10), calculée par l'addition d'un <strong>Attribut + une Compétence</strong>.
+              Chaque action incertaine nécessite un <strong>groupement de dés</strong> à 10 faces (d10), généralement calculé en additionnant un <strong>Attribut + une Compétence</strong> (+1 dé maximum si une Spécialité s'applique).
             </p>
             <ul style="font-size: 0.85rem; color: var(--text-main); margin-left: 1.25rem; line-height: 1.6;">
-              <li><strong>Succès :</strong> Tout dé affichant <strong>6, 7, 8, 9 ou 10</strong> compte pour 1 succès.</li>
-              <li><strong>Réussite Critique :</strong> Chaque paire de <strong>10</strong> donne 2 succès supplémentaires (une paire de 10 équivaut donc à <strong>4 succès</strong>).</li>
-              <li><strong>Difficulté :</strong> Le nombre de succès requis fixé par le Conteur (généralement 2 pour une tâche standard).</li>
+              <li><strong>Réussite :</strong> Tout dé affichant <strong>6 ou plus</strong> (6, 7, 8, 9 ou 10) compte pour 1 réussite.</li>
+              <li><strong>Réussite critique :</strong> Chaque paire de <strong>10</strong> donne 2 réussites supplémentaires (une paire de 10 = <strong>4 réussites</strong>).</li>
+              <li><strong>Difficulté & Marge :</strong> Atteindre la difficulté donne la victoire ; les réussites excédentaires forment la <strong>marge</strong>. Si votre groupement vaut au moins le double de la difficulté, le Conteur peut accorder une <strong>victoire automatique</strong>.</li>
             </ul>
 
-            <h3 style="color: var(--accent-red); margin-top: 1.25rem; margin-bottom: 0.4rem;">Détresse & Pulsion (Desperation & Drive)</h3>
+            <h3 style="color: var(--accent-red); margin-top: 1.25rem; margin-bottom: 0.4rem;">Pulsion et dés de Détresse</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
-              Lorsque votre action s'inscrit directement dans la lignée de votre <strong>Motivation (Pulsion)</strong>, vous pouvez choisir de puiser dans la <strong>Détresse</strong> de votre cellule. Vous ajoutez alors autant de <strong>Dés de Détresse</strong> (d10 distincts) que le score actuel de Détresse de la cellule (de 1 à 5).
+              Pour un jet qui rentre dans le <strong>champ d'action de votre credo</strong>, vous pouvez faire appel à votre <strong>Pulsion</strong> et ajouter à votre groupement un nombre de <strong>dés de Détresse</strong> égal au niveau actuel de <strong>Détresse</strong> de votre cellule (de 1 à 5).
             </p>
+
+            <h3 style="color: #81e6d9; margin-top: 1.25rem; margin-bottom: 0.4rem;">Santé, Volonté & Affaiblissement</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-main); margin-left: 1.25rem; line-height: 1.6;">
+              <li><strong>Jauges :</strong> Santé = <code>Vigueur + 3</code> &bull; Volonté = <code>Sang-froid + Résolution</code>.</li>
+              <li><strong>Dégâts superficiels (<code>/</code>) :</strong> Divisés par 2 (arrondi au supérieur) avant notation, sauf dépense volontaire de Volonté.</li>
+              <li><strong>Dégâts aggravés (<code>X</code>) :</strong> Notés directement sans division.</li>
+              <li><strong>Affaiblissement :</strong> Si une jauge est pleine, vous subissez <strong>&minus;2 dés</strong> aux groupements concernés (physiques pour Santé, sociaux/mentaux pour Volonté) et tout nouveau dégât convertit un <code>/</code> en <code>X</code>.</li>
+              <li><strong>Attaches :</strong> Sans Attache, un Chasseur ne peut pas regagner de Volonté et reste en permanence au Désespoir.</li>
+            </ul>
           </div>
 
           <div>
-            <h3 style="color: #fc8181; margin-bottom: 0.4rem;">Excès de Zèle & Désespoir (Overreach & Despair)</h3>
+            <h3 style="color: #fc8181; margin-bottom: 0.4rem;">Viser trop haut & Désespoir</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-              Les dés de Détresse offrent des succès critiques, mais comportent un danger immense. Si au moins un <strong>'1'</strong> apparaît sur un dé de Détresse :
+              Les dés de Détresse comptent pour les réussites et les critiques, mais si au moins un <strong>« 1 »</strong> apparaît sur un dé de Détresse :
             </p>
             <ul style="font-size: 0.85rem; color: var(--text-main); margin-left: 1.25rem; line-height: 1.6;">
-              <li><strong>Si le jet est Réussi :</strong> Vous provoquez un <strong>Excès de Zèle (Overreach)</strong>. Votre action réussit mais attire l'attention ou crée une complication critique : le tracker de <strong>Danger</strong> de la cellule augmente immédiatement de +1 !</li>
-              <li><strong>Si le jet est Raté :</strong> Vous sombrez dans le <strong>Désespoir (Despair)</strong>. Le chasseur est anéanti moralement. Il perd tout accès à sa Pulsion et ne peut plus utiliser les dés de Détresse jusqu'à ce qu'il accomplisse sa <strong>Rédemption</strong>.</li>
+              <li><strong>Si le jet est une victoire :</strong> vous choisissez de conserver la victoire en <strong>Visant trop haut</strong> (le <strong>Danger</strong> de la cellule augmente de +1 pour chaque « 1 » obtenu), ou de renoncer à la victoire pour échouer et sombrer dans le <strong>Désespoir</strong>.</li>
+              <li><strong>Si le jet est un échec :</strong> vous sombrez automatiquement dans le <strong>Désespoir</strong>. Le Chasseur ne peut plus invoquer sa Pulsion ni utiliser les dés de Détresse jusqu'à l'accomplissement de sa <strong>Rédemption</strong>.</li>
             </ul>
 
             <h3 style="color: #68d391; margin-top: 1.25rem; margin-bottom: 0.4rem;">Relance de Volonté</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
-              À tout moment après un jet, vous pouvez cocher 1 case de dégât Superficiel de <strong>Volonté</strong> pour relancer jusqu'à <strong>3 dés ordinaires</strong> qui n'étaient pas des succès (les dés de Détresse ne peuvent jamais être relancés par la volonté).
+              Après un jet, vous pouvez cocher 1 dégât superficiel de <strong>Volonté</strong> (ou convertir un <code>/</code> en <code>X</code> si la jauge est déjà pleine de superficiels) pour relancer jusqu'à <strong>3 dés ordinaires</strong> qui n'ont pas donné de réussite. Les dés de Détresse ne peuvent jamais être relancés par la Volonté. Effectuez cette relance avant de résoudre les « 1 » de Détresse.
             </p>
           </div>
         </div>
 
         <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08);">
-          <h3 style="color: var(--accent-amber); margin-bottom: 0.5rem;">Tableau des Crédos et des Pulsions Officielles</h3>
-          <div class="grid-2" style="font-size: 0.8rem; color: var(--text-muted);">
+          <h3 style="color: var(--accent-amber); margin-bottom: 0.5rem;">Champs d'action des credo & Rédemptions des Pulsions</h3>
+          <div class="grid-2" style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.55;">
             <div>
-              <strong style="color: #fff;">Crédos (Comment traquer) :</strong>
-              <p>• <strong>Entrepreneur :</strong> Approche technologique, artisanale, mercenariat ou recyclage de pièces surnaturelles.</p>
-              <p>• <strong>Croyant :</strong> Conviction sacrée, zèle mystique ou mission divine contre le mal.</p>
-              <p>• <strong>Inquisiteur :</strong> Recherche méthodique, archives, découverte et exploitation des faiblesses occultes.</p>
-              <p>• <strong>Martial :</strong> Discipline paramilitaire, armes lourdes, assauts tactiques coordonnés.</p>
-              <p>• <strong>Clandestin :</strong> Discrétion, piratage, infiltration, vie sous couverture et anonymat.</p>
+              <strong style="color: #fff;">Champs d'action des credo (accès aux dés de Détresse) :</strong>
+              <p>&bull; <strong>Entreprenant :</strong> construction, invention, amélioration ou réparations pendant la Chasse.</p>
+              <p>&bull; <strong>Croyant :</strong> tout conflit direct (physique, social ou mental) avec le surnaturel pendant la Chasse.</p>
+              <p>&bull; <strong>Investigateur :</strong> obtenir des renseignements pendant la Chasse (recherches, effraction, interrogatoire).</p>
+              <p>&bull; <strong>Martial :</strong> conflit physique pendant la Chasse (pas nécessairement avec la proie ou le surnaturel).</p>
+              <p>&bull; <strong>Clandestin :</strong> discrétion et subterfuge au service de la Chasse.</p>
             </div>
             <div>
-              <strong style="color: #fff;">Pulsions (Pourquoi risquer sa vie) :</strong>
-              <p>• <strong>Curiosité :</strong> Dévoiler le voile &bull; Rédemption : Découvrir une faiblesse majeure.</p>
-              <p>• <strong>Expiation :</strong> Racheter une faute passée &bull; Rédemption : Prendre un coup pour un autre.</p>
-              <p>• <strong>Vengeance :</strong> Détruire les bourreaux &bull; Rédemption : Frapper au coeur la proie.</p>
-              <p>• <strong>Serment :</strong> Honorer une promesse absolue &bull; Rédemption : Respecter le devoir juré.</p>
-              <p>• <strong>Cupidité :</strong> S'approprier butin & reliques &bull; Rédemption : Piller une ressource occulte.</p>
-              <p>• <strong>Orgueil :</strong> Prouver la supériorité de l'Homme &bull; Rédemption : Dominer la créature dans un duel.</p>
-              <p>• <strong>Envie :</strong> Convoiter la puissance ennemie &bull; Rédemption : Prélever un fluide ou secret de pouvoir.</p>
+              <strong style="color: #fff;">Pulsions & Conditions de Rédemption :</strong>
+              <p>&bull; <strong>Curiosité :</strong> la cellule doit découvrir de nouvelles informations sur sa proie.</p>
+              <p>&bull; <strong>Vengeance :</strong> la cellule doit blesser sa proie (ou une créature semblable), directement ou non.</p>
+              <p>&bull; <strong>Serment :</strong> la cellule doit aider le Chasseur à respecter son serment ou à le faire progresser.</p>
+              <p>&bull; <strong>Cupidité :</strong> obtenir des ressources appartenant à la proie ou à des créatures semblables.</p>
+              <p>&bull; <strong>Orgueil :</strong> battre la proie dans un défi quelconque, directement ou non.</p>
+              <p>&bull; <strong>Envie :</strong> entrer dans les bonnes grâces de la proie ou obtenir un échantillon de son pouvoir.</p>
+              <p>&bull; <strong>Expiation :</strong> protéger quelqu'un (ou un compagnon de cellule) de la proie en se mettant en travers du danger.</p>
             </div>
           </div>
         </div>
@@ -1928,11 +2039,11 @@
        DONNÉES OFFICIELLES HUNTER 5E (ARKHANE ASYLUM / WHITE WOLF)
        =================================================================== */
     
-    // 1. LES 5 CRÉDOS OFFICIELS
+    // 1. LES 5 CREDO OFFICIELS
     const OFFICIAL_CREEDS = [
       {
         id: "entrepreneur",
-        name: "Entrepreneur",
+        name: "Entreprenant",
         desc: "Innovateurs pragmatiques et débrouillards qui voient la traque à travers l'expérimentation, les technologies de pointe, la fabrication de matériel ou le profit tiré des ressources occultes.",
         motto: "Adapter, inventer et exploiter."
       },
@@ -1944,7 +2055,7 @@
       },
       {
         id: "inquisitive",
-        name: "Inquisiteur",
+        name: "Investigateur",
         desc: "Érudits, enquêteurs et analystes méticuleux. Ils traquent les connaissances secrètes, cataloguent les monstres et exploitent méthodiquement leurs faiblesses occultes.",
         motto: "Connaître l'ennemi pour le détruire."
       },
@@ -1962,7 +2073,7 @@
       }
     ];
 
-    // 2. LES 7 MOTIVATIONS / PULSIONS (DRIVES) OFFICIELLES
+    // 2. LES 7 PULSIONS OFFICIELLES
     const OFFICIAL_DRIVES = [
       {
         id: "curiosity",
@@ -2036,8 +2147,8 @@
         { id: "drive", name: "Conduite", specs: ["Poursuites", "Motos", "Tout-terrain", "Poids lourds", "Évasion tactique"] },
         { id: "firearms", name: "Armes à feu", specs: ["Pistolets", "Fusils de chasse", "Fusils d'assaut", "Tir de précision", "Tir rapide", "Rechargement sous le feu"] },
         { id: "larceny", name: "Larcin", specs: ["Crochetage", "Pochettes / Vol à la tire", "Piratage de serrures", "Sabotage d'alarmes", "Discrétion d'objets"] },
-        { id: "melee", name: "Armes blanches", specs: ["Couteaux", "Lames lourdes", "Bâtons / Gourpins", "Haches", "Armes d'hast", "Escrime"] },
-        { id: "stealth", name: "Discrétion", specs: ["Ombres urbaines", "Filature", "Dissimulation dans la foule", "Infiltration nocturne", "Pas feutrés"] },
+        { id: "melee", name: "Mêlée", specs: ["Couteaux", "Lames lourdes", "Bâtons / Gourdins", "Haches", "Armes d'hast", "Escrime"] },
+        { id: "stealth", name: "Furtivité", specs: ["Ombres urbaines", "Filature", "Déguisement", "Infiltration nocturne", "Pas feutrés"] },
         { id: "survival", name: "Survie", specs: ["Milieu urbain", "Forêt sauvage", "Pistage de proies", "Premiers secours de fortune", "Abris temporaires"] }
       ],
       social: [
@@ -2048,14 +2159,14 @@
         { id: "leadership", name: "Commandement", specs: ["Sous le feu", "Maintien du moral", "Coordination de cellule", "Inspiration", "Autorité naturelle"] },
         { id: "performance", name: "Représentation", specs: ["Discours en public", "Comédie / Rôles", "Musique", "Distraction théâtrale"] },
         { id: "persuasion", name: "Persuasion", specs: ["Négociation", "Charme", "Conviction morale", "Marchandage", "Plaidoyer"] },
-        { id: "streetwise", name: "Rue", specs: ["Marché noir", "Réseaux de gangs", "Planques clandestines", "Indics", "Trafic d'armes"] },
+        { id: "streetwise", name: "Expérience de la rue", specs: ["Marché noir", "Réseaux de gangs", "Planques clandestines", "Indics", "Trafic d'armes"] },
         { id: "subterfuge", name: "Subterfuge", specs: ["Imposture", "Bluff", "Faux semblants", "Faux alibis", "Séduction manipulatrice"] }
       ],
       mental: [
         { id: "academics", name: "Érudition", specs: ["Histoire occulte", "Linguistique", "Droit", "Archéologie", "Théologie / Textes sacrés"] },
         { id: "awareness", name: "Vigilance", specs: ["Affûter les sens", "Détection d'embuscades", "Perception des bruits suspects", "Repérage de détails anormaux"] },
         { id: "finance", name: "Finances", specs: ["Blanchiment d'argent", "Traçage de comptes bancaires", "Évaluation d'actifs", "Pots-de-vin"] },
-        { id: "investigation", name: "Enquêtes", specs: ["Scènes de crime", "Fouilles de planques", "Profilage criminel", "Croisement d'indices", "Dépouillement d'archives"] },
+        { id: "investigation", name: "Investigation", specs: ["Scènes de crime", "Fouilles de planques", "Profilage criminel", "Croisement d'indices", "Dépouillement d'archives"] },
         { id: "medicine", name: "Médecine", specs: ["Chirurgie de terrain", "Traumatologie par morsure", "Pharmacologie", "Pathologie / Autopsies", "Stabilisation d'urgence"] },
         { id: "occult", name: "Occultisme", specs: ["Vampires & Sang", "Loups-garous", "Fantômes & Esprits", "Sorcellerie & Rituels", "Démons & Possessions", "Symboles de protection"] },
         { id: "politics", name: "Politique", specs: ["Politique locale / Mairie", "Forces de l'ordre", "Agences gouvernementales", "Lois secrètes"] },
@@ -2086,173 +2197,297 @@
       }
     ];
 
-    // 5. ATOUTS (EDGES) & LEURS AMÉLIORATIONS (PERKS) OFFICIELLES
+    // 5. ASCENDANTS ET EXTRAS OFFICIELS
     const OFFICIAL_EDGES = [
-      // RESSOURCES (ASSETS)
       {
         id: "arsenal",
-        category: "Ressources (Assets)",
+        category: "Dotations",
         name: "Arsenal",
-        desc: "Accès à une réserve permanente d'armes à feu, armes de corps à corps et munitions spécialisées.",
-        perks: [
-          { id: "ars_team", name: "Dotation d'équipe", desc: "Permet d'équiper également les autres membres de la cellule en armes identiques." },
-          { id: "ars_features", name: "Accessoires tactiques", desc: "Lunettes de visée, silencieux haut de gamme, chargeurs grande capacité." },
-          { id: "ars_exotics", name: "Armes exotiques / Illégales", desc: "Accès à des armes militaires lourdes ou des prototypes rares." }
+        desc: "Obtenez une arme ordinaire auprès d'un contact ou de votre équipement pour la scène.",
+        extras: [
+          { id: "ars_team", name: "Réquisition d'équipe", desc: "Fournit des exemplaires supplémentaires de l'arme selon la marge." },
+          { id: "ars_features", name: "Caractéristiques spéciales", desc: "Ajoute des caractéristiques d'équipement selon la marge." },
+          { id: "ars_exotics", name: "Exotiques", desc: "Permet d'obtenir des armes ou munitions rares." },
+          { id: "ars_untraceable", name: "Intraçable", desc: "Empêche de remonter des armes fournies jusqu'aux Chasseurs." }
         ]
       },
       {
         id: "fleet",
-        category: "Ressources (Assets)",
-        name: "Flotte de véhicules",
-        desc: "Véhicules préparés pour la traque, le transport d'équipe ou l'évacuation d'urgence.",
-        perks: [
-          { id: "flt_armor", name: "Blindage renforcé", desc: "Protection pare-balles et vitres sécurisées pour résister aux assauts." },
-          { id: "flt_surv", name: "Poste de surveillance mobile", desc: "Matériel d'écoute, brouilleurs et caméras intégrés dans le véhicule." },
-          { id: "flt_ghost", name: "Véhicule fantôme / Faux papiers", desc: "Introuvable dans les bases de données de la police ou des agences fédérales." }
+        category: "Dotations",
+        name: "Flotte",
+        desc: "Obtenez pour la scène un véhicule civil ou commercial accessible par un contact ou un garage.",
+        extras: [
+          { id: "flt_armor", name: "Blindage", desc: "Protège le véhicule et ses passagers contre certaines attaques." },
+          { id: "flt_performance", name: "Performances", desc: "Améliore les jets de Conduite lors d'une course-poursuite." },
+          { id: "flt_surv", name: "Surveillance", desc: "Équipe le véhicule de matériel de surveillance." },
+          { id: "flt_ghost", name: "Intraçable", desc: "Empêche de remonter des véhicules fournis jusqu'aux Chasseurs." }
         ]
       },
       {
         id: "ordnance",
-        category: "Ressources (Assets)",
-        name: "Démolition & Explosifs",
-        desc: "Munitions destructrices, charges explosives et pièges lourds conçus pour détruire les repaires de monstres.",
-        perks: [
-          { id: "ord_remote", name: "Déclencheurs à distance", desc: "Mise à feu sécurisée par fréquence chiffrée ou minuterie de précision." },
-          { id: "ord_shaped", name: "Charges creuses ciblées", desc: "Explosion directionnelle limitant les dégâts collatéraux civils." },
-          { id: "ord_special", name: "Compositions incendiaires / UV", desc: "Substances spécialement formulées pour brûler les vampires ou les bêtes." }
+        category: "Dotations",
+        name: "Engins explosifs",
+        desc: "Obtenez ou confectionnez un explosif utilisable pendant la scène.",
+        extras: [
+          { id: "ord_multiple", name: "Charges multiples", desc: "Fournit des explosifs supplémentaires selon la marge." },
+          { id: "ord_nonlethal", name: "Non létaux", desc: "Remplace les explosifs par des munitions ou substances incapacitantes." },
+          { id: "ord_exotic", name: "Exotiques", desc: "Permet d'obtenir des explosifs ou substances rares." },
+          { id: "ord_disguised", name: "Livraison déguisée", desc: "Rend les engins plus difficiles à repérer." }
         ]
       },
       {
         id: "library",
-        category: "Ressources (Assets)",
-        name: "Archives & Bibliothèque",
-        desc: "Archives physiques et bases de données cryptées répertoriant les légendes, fiches de monstres et rituels.",
-        perks: [
-          { id: "lib_grimoires", name: "Grimoires & Écrits rares", desc: "Textes anciens détaillant les faiblesses précises de créatures uniques." },
-          { id: "lib_encrypted", name: "Réseau chiffré décentralisé", desc: "Partage sécurisé de données sur le darknet inaccessible aux autorités." },
-          { id: "lib_crossref", name: "Dépouillement rapide", desc: "Bonus aux jets d'Enquêtes et Occultisme lors des phases de préparation." }
+        category: "Dotations",
+        name: "Bibliothèque",
+        desc: "Recherchez des indices sur la nature, les habitudes ou les faiblesses d'une proie.",
+        extras: [
+          { id: "lib_hide", name: "Où ils se cachent", desc: "Accorde un bonus ponctuel pour localiser l'antre de la proie." },
+          { id: "lib_identity", name: "Qui ils sont", desc: "Accorde un bonus ponctuel pour identifier la proie." },
+          { id: "lib_stop", name: "Comment les arrêter", desc: "Accorde un bonus ponctuel pour protéger une cible ou une zone." },
+          { id: "lib_hurt", name: "Comment les blesser", desc: "Accorde un bonus ponctuel pour exploiter une vulnérabilité." }
         ]
       },
-
-      // APTITUDES
       {
         id: "improvised_gear",
         category: "Aptitudes",
         name: "Matériel improvisé",
-        desc: "Capacité à fabriquer des armes, pièges ou outils d'intervention à partir de bricoles et de matériaux du quotidien.",
-        perks: [
-          { id: "imp_speed", name: "Fabrication d'urgence", desc: "Confectionne un piège ou une arme de fortune en quelques secondes sous le feu." },
-          { id: "imp_frugal", name: "Économe en ressources", desc: "N'a besoin que d'un minimum d'objets pour fabriquer du matériel fiable." },
-          { id: "imp_spec", name: "Spécialité incendiaire / Électrique", desc: "Maîtrise pointue de pièges électriques ou de cocktails incendiaires." }
+        desc: "Fabriquez un outil temporaire à partir d'objets courants pour améliorer ou rendre possible une action.",
+        extras: [
+          { id: "imp_chiche", name: "Chiche", desc: "Permet de fabriquer avec le matériel transporté, même dans un lieu dépourvu de ressources." },
+          { id: "imp_mass", name: "Production de masse", desc: "Fabrique des objets supplémentaires identiques selon la marge." },
+          { id: "imp_specialization", name: "Spécialisation", desc: "Augmente le bonus pour une compétence choisie; peut être repris pour d'autres compétences." },
+          { id: "imp_accelerated", name: "Fabrication accélérée", desc: "Permet de fabriquer l'outil rapidement, même en situation tendue." }
         ]
       },
       {
         id: "global_access",
         category: "Aptitudes",
         name: "Accès global",
-        desc: "Réseaux, faux badges et savoir-faire bureaucratique permettant de franchir barrages policiers et zones bouclées.",
-        perks: [
-          { id: "glo_clearance", name: "Fausses accréditations fédérales", desc: "Badges de très haute qualité trompant les officiers réguliers." },
-          { id: "glo_border", name: "Passage de frontières", desc: "Facilité à transporter du matériel interdit à travers les points de contrôle." }
+        desc: "Accédez à des données de systèmes informatiques, même très sécurisés.",
+        extras: [
+          { id: "glo_big_brother", name: "Big Brother", desc: "Permet de modifier les images de vidéosurveillance consultées." },
+          { id: "glo_multi_pass", name: "Multi-passe", desc: "Permet de manipuler des serrures électroniques et systèmes de sécurité." },
+          { id: "glo_funds", name: "Drain de fonds", desc: "Permet de manipuler les données et ressources financières d'une cible." },
+          { id: "glo_law", name: "La lettre de la loi", desc: "Permet de manipuler des dossiers criminels et administratifs." }
         ]
       },
       {
         id: "drone_jockey",
         category: "Aptitudes",
-        name: "Pilote de drone",
-        desc: "Maîtrise tactique des drones de reconnaissance et de combat miniature pour cartographier le danger.",
-        perks: [
-          { id: "drn_thermal", name: "Vision thermique & nocturne", desc: "Détecte les créatures dissimulées dans le noir ou les conduits." },
-          { id: "drn_payload", name: "Charge utile largable", desc: "Le drone peut larguer une balise GPS, un fumigène ou une mini-charge." }
+        name: "Pilote de drones",
+        desc: "Contrôlez un drone spécialisé, réparable et capable d'utiliser deux compétences.",
+        extras: [
+          { id: "drn_autonomous", name: "Autonome", desc: "Permet au drone d'exécuter des comportements programmés." },
+          { id: "drn_variants", name: "Variantes", desc: "Ajoute un autre modèle de drone; peut être repris." },
+          { id: "drn_specialist", name: "Spécialiste", desc: "Ajoute une compétence au drone; peut être repris." },
+          { id: "drn_armed", name: "Armement", desc: "Permet d'équiper une variante de drone d'une arme." },
+          { id: "drn_cargo", name: "Chargement", desc: "Augmente la capacité de transport du drone." }
         ]
       },
       {
         id: "beast_whisperer",
         category: "Aptitudes",
-        name: "Charmeur d'animaux",
-        desc: "Connexion instinctive avec les animaux, permettant de les apaiser ou d'utiliser leurs sens pour pister.",
-        perks: [
-          { id: "bst_hound", name: "Pistage canin d'élite", desc: "Un animal dressé détecte immédiatement l'odeur du sang surnaturel." },
-          { id: "bst_calm", name: "Apaisement immédiat", desc: "Calme instantanément des bêtes rendues folles par la présence d'un monstre." }
+        name: "Ami des bêtes",
+        desc: "Dressez un animal loyal qui peut vous accompagner et vous aider pendant la Chasse.",
+        extras: [
+          { id: "bst_incorruptible", name: "Incorruptible", desc: "Protège l'animal contre les pouvoirs surnaturels qui chercheraient à le retourner." },
+          { id: "bst_menagerie", name: "Ménagerie", desc: "Ajoute un autre type d'animal à la réserve disponible." },
+          { id: "bst_orders", name: "Ordres complexes", desc: "Permet à l'animal de comprendre des consignes complexes." },
+          { id: "bst_unseen", name: "Ni vu ni connu", desc: "Aide l'animal à rester dissimulé ou à passer inaperçu." }
         ]
       },
-
-      // DONS / POUVOIRS (ENDOWMENTS)
       {
         id: "sense_unnatural",
-        category: "Dons (Endowments)",
-        name: "Perception de l'innaturel",
-        desc: "Sixième sens permettant de déceler la présence, l'odeur ou les résidus d'énergies surnaturelles.",
-        perks: [
-          { id: "sen_precision", name: "Précision sensorielle", desc: "Identifie le type exact d'entité (vampire, loup, fantôme, etc.)." },
-          { id: "sen_range", name: "Portée étendue", desc: "Ressent la perturbation surnaturelle à travers murs et grandes distances." },
-          { id: "sen_handsfree", name: "Réflexe passif", desc: "Avertissement instinctif en cas d'embuscade ou d'approche occulte." }
+        category: "Facultés",
+        name: "Sentir le surnaturel",
+        desc: "Utilisez un focus pour détecter la présence proche d'une créature surnaturelle.",
+        extras: [
+          { id: "sen_specialization", name: "Spécialisation dans un type de créature", desc: "Accorde un bonus contre un type donné; peut être repris pour d'autres types." },
+          { id: "sen_range", name: "Portée", desc: "Étend la distance à laquelle la présence surnaturelle peut être détectée." },
+          { id: "sen_precision", name: "Précision", desc: "Permet d'identifier quelle personne présente est surnaturelle." },
+          { id: "sen_handsfree", name: "Mains libres", desc: "Permet d'utiliser la Faculté sans tenir son focus." }
         ]
       },
       {
         id: "repel_unnatural",
-        category: "Dons (Endowments)",
-        name: "Répulsion de l'innaturel",
-        desc: "Capacité à brandir un symbole de foi, une fréquence d'ondes ou une volonté d'acier pour repousser les monstres.",
-        perks: [
-          { id: "rep_circle", name: "Cercle sanctifié", desc: "Crée une zone temporaire infranchissable pour les entités repoussées." },
-          { id: "rep_force", name: "Onde de choc psychique", desc: "Fait reculer physiquement les prédateurs qui s'approchent trop près." }
+        category: "Facultés",
+        name: "Repousser le surnaturel",
+        desc: "Utilisez un focus pour tenir une créature surnaturelle à distance.",
+        extras: [
+          { id: "rep_specialization", name: "Spécialisation dans un type de créature", desc: "Accorde un bonus contre un type donné; peut être repris pour d'autres types." },
+          { id: "rep_barrier", name: "Barrière", desc: "Étend la protection aux personnes proches du Chasseur." },
+          { id: "rep_damage", name: "Dégâts", desc: "Permet au focus d'infliger des dégâts aggravés à la créature repoussée." },
+          { id: "rep_handsfree", name: "Mains libres", desc: "Permet d'utiliser la Faculté sans tenir son focus." }
         ]
       },
       {
         id: "thwart_unnatural",
-        category: "Dons (Endowments)",
-        name: "Rempart contre l'innaturel",
-        desc: "Résistance exceptionnelle face aux pouvoirs de domination mentale, séduction vampirique ou possession.",
-        perks: [
-          { id: "thw_mind", name: "Forteresse mentale", desc: "Bonus massif de dés pour résister aux ordres télépathiques ou hypnotiques." },
-          { id: "thw_purge", name: "Purge de toxine", desc: "Résiste plus facilement aux venins et substances altérées." }
+        category: "Facultés",
+        name: "Déjouer le surnaturel",
+        desc: "Utilisez un focus et de la Volonté pour résister à des capacités surnaturelles.",
+        extras: [
+          { id: "thw_specialization", name: "Spécialisation dans un type de créature", desc: "Accorde un bonus contre un type donné; peut être repris pour d'autres types." },
+          { id: "thw_barrier", name: "Barrière", desc: "Étend la protection aux personnes proches du Chasseur." },
+          { id: "thw_awareness", name: "Prise de conscience", desc: "Révèle au Chasseur qu'une capacité surnaturelle a été utilisée contre lui." },
+          { id: "thw_handsfree", name: "Mains libres", desc: "Permet d'utiliser la Faculté sans tenir son focus." }
         ]
       },
       {
         id: "artifact",
-        category: "Dons (Endowments)",
-        name: "Artefact occulte",
-        desc: "Possession d'un objet ancien, relique consacrée ou appareil expérimental doué de propriétés étranges.",
-        perks: [
-          { id: "art_strike", name: "Lame / Arme sanctifiée", desc: "Inflige des blessures aggravées directes aux entités vulnérables." },
-          { id: "art_shield", name: "Bouclier protecteur", desc: "Dévie les attaques surnaturelles une fois par combat." }
+        category: "Facultés",
+        name: "Artefact",
+        desc: "Un objet singulier confère un bonus à une compétence associée à sa fonction.",
+        extras: [
+          { id: "art_power", name: "Puissance décuplée", desc: "Augmente temporairement le bonus accordé par l'Artefact." },
+          { id: "art_lure", name: "Attrait", desc: "Peut servir d'appât et faciliter une embuscade contre une proie attirée par l'objet." },
+          { id: "art_detection", name: "Détection", desc: "Permet à l'Artefact de détecter la présence proche du surnaturel." },
+          { id: "art_protection", name: "Bouclier", desc: "Réduit les dégâts physiques infligés par une source surnaturelle." }
         ]
       }
     ];
 
-    // 6. AVANTAGES (7 POINTS) ET HANDICAPS (2 POINTS) OFFICIELS
+    const LEGACY_CUSTOM_EXTRAS = {
+      ordnance: {
+        ord_remote: { name: "Déclencheurs à distance", desc: "Mise à feu sécurisée par fréquence chiffrée ou minuterie de précision." },
+        ord_shaped: { name: "Charges creuses ciblées", desc: "Explosion directionnelle limitant les dégâts collatéraux civils." },
+        ord_special: { name: "Compositions incendiaires / UV", desc: "Substances spécialement formulées pour brûler les vampires ou les bêtes." }
+      },
+      library: {
+        lib_grimoires: { name: "Grimoires & Écrits rares", desc: "Textes anciens détaillant les faiblesses précises de créatures uniques." },
+        lib_encrypted: { name: "Réseau chiffré décentralisé", desc: "Partage sécurisé de données sur le darknet inaccessible aux autorités." },
+        lib_crossref: { name: "Dépouillement rapide", desc: "Bonus aux jets d'Enquêtes et Occultisme lors des phases de préparation." }
+      },
+      improvised_gear: {
+        imp_speed: { name: "Fabrication d'urgence", desc: "Confectionne un piège ou une arme de fortune en quelques secondes sous le feu." },
+        imp_frugal: { name: "Économe en ressources", desc: "N'a besoin que d'un minimum d'objets pour fabriquer du matériel fiable." },
+        imp_spec: { name: "Spécialité incendiaire / Électrique", desc: "Maîtrise pointue de pièges électriques ou de cocktails incendiaires." }
+      },
+      global_access: {
+        glo_clearance: { name: "Fausses accréditations fédérales", desc: "Badges de très haute qualité trompant les officiers réguliers." },
+        glo_border: { name: "Passage de frontières", desc: "Facilité à transporter du matériel interdit à travers les points de contrôle." }
+      },
+      drone_jockey: {
+        drn_thermal: { name: "Vision thermique & nocturne", desc: "Détecte les créatures dissimulées dans le noir ou les conduits." },
+        drn_payload: { name: "Charge utile largable", desc: "Le drone peut larguer une balise GPS, un fumigène ou une mini-charge." }
+      },
+      beast_whisperer: {
+        bst_hound: { name: "Pistage canin d'élite", desc: "Un animal dressé détecte immédiatement l'odeur du sang surnaturel." },
+        bst_calm: { name: "Apaisement immédiat", desc: "Calme instantanément des bêtes rendues folles par la présence d'un monstre." }
+      },
+      repel_unnatural: {
+        rep_circle: { name: "Cercle sanctifié", desc: "Crée une zone temporaire infranchissable pour les entités repoussées." },
+        rep_force: { name: "Onde de choc psychique", desc: "Fait reculer physiquement les prédateurs qui s'approchent trop près." }
+      },
+      thwart_unnatural: {
+        thw_mind: { name: "Forteresse mentale", desc: "Bonus massif de dés pour résister aux ordres télépathiques ou hypnotiques." },
+        thw_purge: { name: "Purge de toxine", desc: "Résiste plus facilement aux venins et substances altérées." }
+      },
+      artifact: {
+        art_strike: { name: "Lame / Arme sanctifiée", desc: "Inflige des blessures aggravées directes aux entités vulnérables." },
+        art_shield: { name: "Bouclier protecteur", desc: "Dévie les attaques surnaturelles une fois par combat." }
+      }
+    };
+
+    function getSelectedExtraIds(edgeEntry) {
+      return Array.isArray(edgeEntry.perkIds) ? edgeEntry.perkIds : [];
+    }
+
+    function getExtraForId(ascendant, extraId) {
+      const officialExtra = ascendant.extras.find(extra => extra.id === extraId);
+      if (officialExtra) return { ...officialExtra, custom: false };
+
+      const legacyExtra = LEGACY_CUSTOM_EXTRAS[ascendant.id] && LEGACY_CUSTOM_EXTRAS[ascendant.id][extraId];
+      return legacyExtra
+        ? { id: extraId, ...legacyExtra, custom: true }
+        : { id: extraId, name: "Extra personnalisé ancien", desc: "Choix sauvegardé non reconnu; vérification nécessaire.", custom: true };
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    // 6. AVANTAGES (7 POINTS : ATOUTS & HISTORIQUES) ET HANDICAPS (2 POINTS) OFFICIELS
     const OFFICIAL_ADVANTAGES = [
-      { id: "allies_1", name: "Alliés (1 pt)", points: 1, desc: "Un allié dévoué (ex: collègue ambulancier, ami d'enfance)." },
-      { id: "allies_2", name: "Alliés (2 pts)", points: 2, desc: "Deux alliés fiables ou un allié disposant de moyens sérieux." },
-      { id: "allies_3", name: "Alliés (3 pts)", points: 3, desc: "Un groupe d'alliés ou un contact de haut vol pouvant intervenir." },
-      { id: "contacts_1", name: "Contacts (1 pt)", points: 1, desc: "Accès à des informations dans un milieu précis (police de quartier, hôpital)." },
-      { id: "contacts_2", name: "Contacts (2 pts)", points: 2, desc: "Réseau d'informateurs dans deux domaines clés." },
-      { id: "contacts_3", name: "Contacts (3 pts)", points: 3, desc: "Réseau influent capable de fournir des renseignements confidentiels." },
-      { id: "safehouse_1", name: "Planque sécurisée (1 pt)", points: 1, desc: "Un sous-sol ou garage secret, discret et difficile à localiser." },
-      { id: "safehouse_2", name: "Planque fortifiée (2 pts)", points: 2, desc: "Porte blindée, issue de secours secrète et surveillance extérieure." },
-      { id: "safehouse_3", name: "Refuge autonome (3 pts)", points: 3, desc: "Bunker urbain avec réserves médicales, générateur et matériel de pointe." },
-      { id: "resources_1", name: "Ressources : Classe moyenne (1 pt)", points: 1, desc: "Revenus stables, logement décent, véhicule ordinaire." },
-      { id: "resources_2", name: "Ressources : Aisé (2 pts)", points: 2, desc: "Épargne confortable, atelier bien équipé, fonds d'urgence." },
-      { id: "resources_3", name: "Ressources : Fortune (3 pts)", points: 3, desc: "Comptes approvisionnés permettant d'acheter du matériel haut de gamme." },
-      { id: "iron_stamina", name: "Santé de fer (2 pts)", points: 2, desc: "Votre constitution physique vous octroie +1 case de Santé maximale." },
-      { id: "iron_will", name: "Volonté d'acier (2 pts)", points: 2, desc: "Votre détermination inébranlable vous octroie +1 case de Volonté maximale." },
-      { id: "fame_1", name: "Renommée locale (1 pt)", points: 1, desc: "Figure respectée dans votre communauté ou profession." },
-      { id: "veil_lore", name: "Connaissance du Voile (1 pt)", points: 1, desc: "Aperçu des lois secrètes régissant le comportement des monstres locaux." }
+      // ATOUTS
+      { id: "beau", name: "Apparence : Beau (2 pts)", points: 2, desc: "+1 dé aux groupements sociaux influencés par l'apparence." },
+      { id: "splendide", name: "Apparence : Splendide (4 pts)", points: 4, desc: "+2 dés aux groupements sociaux influencés par l'apparence." },
+      { id: "aura_incongrue", name: "Condition surnaturelle : Aura incongrue (2 pts)", points: 2, desc: "Votre aura paraît différente aux créatures surnaturelles." },
+      { id: "linguistique_1", name: "Linguistique : 1 langue supplémentaire (1 pt)", points: 1, desc: "Parle, lit et écrit couramment 1 langue supplémentaire." },
+      { id: "repas_solitaire", name: "Nutritionniste : Repas en solitaire (1 pt)", points: 1, desc: "Soigne 1 niveau de santé superficiel supplémentaire en début de partie." },
+      { id: "chef_cuisinier", name: "Nutritionniste : Chef cuisinier de la cellule (2 pts)", points: 2, desc: "Toute la cellule soigne 1 niveau de santé superficiel supplémentaire en début de partie." },
+      // HISTORIQUES
+      { id: "abri_1", name: "Abri de base : Petit abri (1 pt)", points: 1, desc: "Petit abri sûr (appartement au sous-sol, arrière-boutique)." },
+      { id: "abri_2", name: "Abri de base : Moyen (2 pts)", points: 2, desc: "Abri de bonne taille, sécurité ou discrétion (maison, boutique)." },
+      { id: "abri_3", name: "Abri de base : Vaste (3 pts)", points: 3, desc: "Abri très grand, très sûr ou très discret (complexe, station abandonnée)." },
+      { id: "abri_piece_secu", name: "Abri : Pièce sécurisée (1 pt)", points: 1, desc: "Pièce fortifiée (difficulté 5 pour forcer l'entrée)." },
+      { id: "abri_armurerie", name: "Abri : Armurerie dissimulée (1 pt)", points: 1, desc: "Un pistolet et un fusil cachés avec munitions pour 1 personne." },
+      { id: "abri_veilleurs", name: "Abri : Veilleurs (1 pt)", points: 1, desc: "Quatre gardes moyens et un chef doué surveillent l'abri." },
+      { id: "abri_labo", name: "Abri : Laboratoire (1 pt)", points: 1, desc: "+1 dé aux jets liés à une spécialité de Science ou Technologie dans l'abri." },
+      { id: "abri_luxueux", name: "Abri : Luxueux (2 pts)", points: 2, desc: "+2 dés sur les jets sociaux concernant les invités dans l'abri." },
+      { id: "abri_evacuation", name: "Abri : Évacuation (1 pt)", points: 1, desc: "+1 dé pour échapper à une surveillance près de l'abri." },
+      { id: "abri_securite", name: "Abri : Système de sécurité (1 pt)", points: 1, desc: "+1 dé pour contrer ou repérer une intrusion dans l'abri." },
+      { id: "abri_bloc", name: "Abri : Bloc opératoire (2 pts)", points: 2, desc: "+2 dés aux jets de Médecine effectués dans l'abri." },
+      { id: "allies_1", name: "Alliés (1 pt)", points: 1, desc: "Allié faible ou peu fiable mais prêt à aider." },
+      { id: "allies_2", name: "Alliés (2 pts)", points: 2, desc: "Allié moyen ou fiable (efficacité + fiabilité = 2)." },
+      { id: "allies_3", name: "Alliés (3 pts)", points: 3, desc: "Allié doué ou très fiable (efficacité + fiabilité = 3)." },
+      { id: "allies_4", name: "Alliés (4 pts)", points: 4, desc: "Allié exceptionnel ou groupe bien armé (efficacité + fiabilité = 4)." },
+      { id: "contacts_1", name: "Contacts (1 pt)", points: 1, desc: "Contact capable d'obtenir des informations ou objets courants (Ressources 1)." },
+      { id: "contacts_2", name: "Contacts (2 pts)", points: 2, desc: "Contact utile (Ressources 2, ex: petit trafiquant d'armes)." },
+      { id: "contacts_3", name: "Contacts (3 pts)", points: 3, desc: "Contact expert ou haut placé (Ressources 4, ex: opérateur d'orga)." },
+      { id: "influence_1", name: "Influence : Relations (1 pt)", points: 1, desc: "Écouté respectueusement dans votre zone ou milieu." },
+      { id: "influence_2", name: "Influence : Influent (2 pts)", points: 2, desc: "Les gens cherchent à vous rendre service." },
+      { id: "influence_3", name: "Influence : Mandarin (3 pts)", points: 3, desc: "Les factions mortelles hésitent à s'opposer à vous." },
+      { id: "masque_1", name: "Masque : Identité locale (1 pt)", points: 1, desc: "Fausse identité résistant aux vérifications de la police locale." },
+      { id: "masque_2", name: "Masque : Identité fédérale (2 pts)", points: 2, desc: "Résiste aux vérifications du FBI, Scotland Yard, etc." },
+      { id: "masque_fantome", name: "Masque : Fantôme (1 pt)", points: 1, desc: "Vos vrais documents officiels ont été effacés (nécessite Masque 2)." },
+      { id: "masque_costumier", name: "Masque : Costumier (1 pt)", points: 1, desc: "Permet de créer ou obtenir des Masques (nécessite Masque 2)." },
+      { id: "mentor_1", name: "Mentor : Chasseur débutant (1 pt)", points: 1, desc: "Un Chasseur ayant une chasse réussie qui vous conseille." },
+      { id: "mentor_2", name: "Mentor : Apprenti Chasseur (2 pts)", points: 2, desc: "Un Chasseur expérimenté (~3 chasses réussies)." },
+      { id: "mentor_3", name: "Mentor : Chasseur expérimenté (3 pts)", points: 3, desc: "Une demi-douzaine de chasses réussies." },
+      { id: "renommee_1", name: "Renommée : Sous-culture (1 pt)", points: 1, desc: "Connu et admiré par une sous-culture confidentielle." },
+      { id: "renommee_2", name: "Renommée : Célébrité locale (2 pts)", points: 2, desc: "Reconnu par la majeure partie des habitants de la ville." },
+      { id: "ressources_1", name: "Ressources : Prolétaire (1 pt)", points: 1, desc: "Appartement, voiture et revenus modestes." },
+      { id: "ressources_2", name: "Ressources : Classe moyenne (2 pts)", points: 2, desc: "Bel appartement ou petite maison, 1-2 voitures, bon matériel." },
+      { id: "ressources_3", name: "Ressources : Riche (3 pts)", points: 3, desc: "Grande maison, biens de luxe, fonds confortables." },
+      { id: "statut_1", name: "Statut : Connu (1 pt)", points: 1, desc: "Chasseur reconnu et bien accueilli dans sa faction locale." },
+      { id: "statut_2", name: "Statut : Respecté (2 pts)", points: 2, desc: "Responsabilités et admiration des recrues de votre faction." },
+      { id: "suivants_1", name: "Suivants : Suivant mineur (1 pt)", points: 1, desc: "Un subalterne loyal (profil d'individu faible)." },
+      { id: "suivants_2", name: "Suivants : Acolyte dévoué (2 pts)", points: 2, desc: "Un assistant compétent (profil d'individu moyen)." }
     ];
 
     const OFFICIAL_FLAWS = [
-      { id: "nemesis_1", name: "Ennemi juré (1 pt)", points: 1, desc: "Un flic corrompu ou un criminel local cherche à vous nuire." },
-      { id: "nemesis_2", name: "Traque mortelle (2 pts)", points: 2, desc: "Un serviteur de monstre ou une faction vous traque activement." },
-      { id: "wanted_1", name: "Signalé aux autorités (1 pt)", points: 1, desc: "Votre nom apparaît dans des rapports d'incidents suspects." },
-      { id: "wanted_2", name: "Avis de recherche fédéral (2 pts)", points: 2, desc: "La police vous recherche pour des actes présumés terroristes ou criminels." },
-      { id: "addiction_1", name: "Dépendance légère (1 pt)", points: 1, desc: "Alcool ou analgésiques nécessaires pour supporter la tension nerveuse." },
-      { id: "addiction_2", name: "Dépendance sévère (2 pts)", points: 2, desc: "Besoin impérieux d'une substance lourde affectant votre efficacité sans dose." },
-      { id: "dark_secret_1", name: "Secret compromettant (1 pt)", points: 1, desc: "Un passé qui ruinerait votre famille ou votre statut s'il éclatait." },
-      { id: "dark_secret_2", name: "Faute impardonnable (2 pts)", points: 2, desc: "Vous avez causé la mort d'innocents ou aidé un monstre par le passé." },
-      { id: "nightmares", name: "Cauchemars traumatiques (1 pt)", points: 1, desc: "Sommeil agité diminuant votre récupération de Volonté." },
-      { id: "chronic_injury", name: "Séquelle physique permanente (2 pts)", points: 2, desc: "Ancienne blessure non soignée pénalisant les efforts athlétiques prolongés." },
-      { id: "pariah", name: "Paria (1 pt)", points: 1, desc: "Votre quartier ou entourage vous considère comme un fou dangereux." }
+      { id: "laid", name: "Laid (1 pt)", points: 1, desc: "-1 dé aux groupements sociaux influencés par l'apparence." },
+      { id: "repoussant", name: "Repoussant (2 pts)", points: 2, desc: "-2 dés aux groupements sociaux influencés par l'apparence." },
+      { id: "stigmates", name: "Stigmates (1 pt)", points: 1, desc: "Des plaies saignent lorsque vous subissez des dégâts (Santé ou Volonté)." },
+      { id: "aging_curse", name: "Malédiction de vieillesse (2 pts)", points: 2, desc: "Paraît 10 ans plus âgé et dispose d'1 case de Santé en moins." },
+      { id: "illettre", name: "Illettré (2 pts)", points: 2, desc: "Ne sait ni lire ni écrire (Érudition et Sciences limitées à 1)." },
+      { id: "addiction_1", name: "Addiction (1 pt)", points: 1, desc: "-1 dé à tous les groupements sans votre dose quotidienne." },
+      { id: "addiction_2", name: "Addiction lourde (2 pts)", points: 2, desc: "-2 dés à tous les groupements sans votre dose à la dernière scène." },
+      { id: "vie_dangers", name: "Une vie de dangers (2 pts)", points: 2, desc: "-2 dés si vous résistez à une tentation risquée inédite." },
+      { id: "faible_volonte", name: "Faible volonté (2 pts)", points: 2, desc: "Échoue automatiquement aux jets de résistance contre la manipulation surnaturelle." },
+      { id: "sans_abri", name: "Sans abri (1 pt)", points: 1, desc: "Ne dispose d'aucun lieu sûr où se reposer." },
+      { id: "flippant", name: "Flippant (1 pt)", points: 1, desc: "Abri inquiétant : -2 dés sociaux avec les invités humains." },
+      { id: "hante", name: "Hanté (1 pt)", points: 1, desc: "Un phénomène surnaturel incontrôlé hante votre abri." },
+      { id: "compromis", name: "Compromis (2 pts)", points: 2, desc: "Abri repéré : +2 dés aux intrus ou espions." },
+      { id: "mal_aime", name: "Mal-aimé (1 pt)", points: 1, desc: "-1 dé aux jets sociaux hors Alliés et Contacts." },
+      { id: "meprise", name: "Méprisé (2 pts)", points: 2, desc: "-2 dés pour convaincre un acteur neutre de vous soutenir." },
+      { id: "erreurs_serie", name: "Erreurs en série (1 pt)", points: 1, desc: "Signalé par erreur comme mort ou dangereux dans les bases de données." },
+      { id: "personne_interet", name: "Personne d'intérêt (2 pts)", points: 2, desc: "Signalé comme suspect de terrorisme dans les bases de renseignement." },
+      { id: "adversaire_1", name: "Adversaire (1 pt)", points: 1, desc: "Un autre Chasseur expérimenté vous veut du mal." },
+      { id: "adversaire_2", name: "Adversaire redoutable (2 pts)", points: 2, desc: "Un vétéran ou duo de Chasseurs cherche à vous nuire." },
+      { id: "partenaire_infame", name: "Partenaire tristement célèbre (1 pt)", points: 1, desc: "Un proche est frappé d'Infamie." },
+      { id: "sombre_secret", name: "Sombre secret (1 pt)", points: 1, desc: "Un acte atroce ou une lourde dette connue de peu de gens." },
+      { id: "infamie", name: "Infamie (2 pts)", points: 2, desc: "Célèbre pour un acte horrible (+2 difficulté sociale, traqué)." },
+      { id: "indigent", name: "Indigent (1 pt)", points: 1, desc: "Ne possède ni argent ni logement." },
+      { id: "hai", name: "Haï (2 pts)", points: 2, desc: "Abhorré par une faction qui cherche activement à vous nuire." },
+      { id: "suspect", name: "Suspect (2 pts)", points: 2, desc: "-2 dés aux jets sociaux avec une faction offensée." },
+      { id: "harceleur", name: "Harceleur (1 pt)", points: 1, desc: "Attire des individus obsessionnels (ancien suivant ou fan)." }
     ];
 
     /* ===================================================================
@@ -2260,7 +2495,7 @@
        =================================================================== */
     const PRESETS = [
       {
-        name: "Combattant Tactique (Crédo Martial)",
+        name: "Combattant tactique (credo martial)",
         creed: "martial",
         drive: "vengeance",
         package: "specialist",
@@ -2269,7 +2504,7 @@
         specs: { firearms: "Fusils d'assaut", melee: "Couteaux", awareness: "Détection d'embuscades" }
       },
       {
-        name: "Enquêteur Occulte (Crédo Inquisiteur)",
+        name: "Enquêteur occulte (credo investigateur)",
         creed: "inquisitive",
         drive: "curiosity",
         package: "balanced",
@@ -2278,7 +2513,7 @@
         specs: { investigation: "Scènes de crime", occult: "Vampires & Sang", academics: "Histoire occulte" }
       },
       {
-        name: "Hacker Clandestin (Crédo Clandestin)",
+        name: "Hacker clandestin (credo clandestin)",
         creed: "underground",
         drive: "oath",
         package: "jack",
@@ -2343,23 +2578,24 @@
         },
         edgeConfig: "2-1", // '2-1' ou '1-2'
         edges: [
-          { edgeId: "library", perkIds: ["lib_grimoires"] },
+          { edgeId: "library", perkIds: ["lib_hide"] },
           { edgeId: "sense_unnatural", perkIds: [] }
         ],
         advantages: [
-          { id: "safehouse_2", points: 2, name: "Planque fortifiée (2 pts)" },
+          { id: "abri_2", points: 2, name: "Abri de base : Moyen (2 pts)" },
           { id: "contacts_2", points: 2, name: "Contacts (2 pts)" },
-          { id: "resources_2", points: 2, name: "Ressources : Aisé (2 pts)" },
-          { id: "veil_lore", points: 1, name: "Connaissance du Voile (1 pt)" }
+          { id: "ressources_2", points: 2, name: "Ressources : Classe moyenne (2 pts)" },
+          { id: "linguistique_1", points: 1, name: "Linguistique : 1 langue supplémentaire (1 pt)" }
         ],
         flaws: [
-          { id: "nemesis_2", points: 2, name: "Traque mortelle (2 pts)" }
+          { id: "adversaire_2", points: 2, name: "Adversaire redoutable (2 pts)" }
         ],
+        experienceLedger: [],
         // Données dynamiques de jeu
         healthDamage: { superficial: 0, aggravated: 0 },
         willpowerDamage: { superficial: 0, aggravated: 0 },
         cellDesperation: 1,
-        cellDanger: 1,
+        cellDanger: 0,
         inDespair: false
       };
     }
@@ -2411,8 +2647,247 @@
       renderSkills();
       renderEdges();
       renderAdvantagesAndFlaws();
+      renderExperience();
       updateAllComplianceTrackers();
       syncPlayModeView();
+    }
+
+    const EXPERIENCE_EXPENSE_LABELS = {
+      attribute: "Augmentation d'attribut",
+      skill: "Augmentation de compétence",
+      specialty: "Nouvelle spécialité",
+      edge: "Ascendant",
+      extra: "Extra",
+      advantage: "Avantage"
+    };
+
+    function getExperienceEntries() {
+      if (!Array.isArray(currentCharacter.experienceLedger)) {
+        currentCharacter.experienceLedger = [];
+      }
+      return currentCharacter.experienceLedger;
+    }
+
+    function getExperienceTotals() {
+      return getExperienceEntries().reduce((totals, entry) => {
+        if (!entry || !Number.isSafeInteger(entry.points) || entry.points < 1) return totals;
+        if (entry.type === "gain") totals.earned += entry.points;
+        if (entry.type === "spend") totals.spent += entry.points;
+        return totals;
+      }, { earned: 0, spent: 0 });
+    }
+
+    function renderExperience() {
+      const entries = getExperienceEntries();
+      const totals = getExperienceTotals();
+      const balance = totals.earned - totals.spent;
+      if (document.getElementById("xp-gain-amount").options.length === 0) {
+        updateExperienceGainSuggestion();
+      }
+      document.getElementById("xp-total-earned").textContent = `${totals.earned} PX`;
+      document.getElementById("xp-total-spent").textContent = `${totals.spent} PX`;
+      document.getElementById("xp-balance").textContent = `${balance} PX`;
+      document.getElementById("xp-balance").style.color = balance < 0 ? "#fc8181" : "#68d391";
+
+      const ledger = document.getElementById("xp-ledger");
+      ledger.replaceChildren();
+      if (entries.length === 0) {
+        const emptyState = document.createElement("p");
+        emptyState.className = "form-help";
+        emptyState.textContent = "Aucun gain ni dépense enregistré.";
+        ledger.appendChild(emptyState);
+      } else {
+        entries.slice().reverse().forEach(entry => {
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.55rem 0;border-top:1px solid var(--border-color);";
+
+          const description = document.createElement("div");
+          description.style.minWidth = "0";
+          const title = document.createElement("strong");
+          title.style.color = entry.type === "gain" ? "#68d391" : "#fc8181";
+          title.textContent = `${entry.type === "gain" ? "+" : "−"}${entry.points} PX · ${entry.label}`;
+          const date = document.createElement("div");
+          date.className = "form-help";
+          date.textContent = new Date(entry.createdAt).toLocaleDateString("fr-FR");
+          description.append(title, date);
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "btn-action";
+          remove.textContent = "Retirer";
+          remove.setAttribute("aria-label", `Retirer l'entrée : ${entry.label}`);
+          remove.onclick = () => removeExperienceEntry(entry.id);
+          row.append(description, remove);
+          ledger.appendChild(row);
+        });
+      }
+
+      updateExperienceExpenseControls();
+    }
+
+    function updateExperienceGainSuggestion() {
+      const reason = document.getElementById("xp-gain-reason");
+      const option = reason.options[reason.selectedIndex];
+      const amount = document.getElementById("xp-gain-amount");
+      const allowedAmounts = reason.value === "scenario" ? [2, 3] : [1];
+      amount.replaceChildren();
+      allowedAmounts.forEach(value => {
+        const amountOption = document.createElement("option");
+        amountOption.value = String(value);
+        amountOption.textContent = `${value} PX`;
+        amount.appendChild(amountOption);
+      });
+      const customOption = document.createElement("option");
+      customOption.value = "custom";
+      customOption.textContent = "Autre montant…";
+      amount.appendChild(customOption);
+      amount.value = option.dataset.suggested || String(allowedAmounts[0]);
+      toggleExperienceCustomGainAmount();
+    }
+
+    function toggleExperienceCustomGainAmount() {
+      const isCustom = document.getElementById("xp-gain-amount").value === "custom";
+      document.getElementById("xp-gain-custom-amount-group").style.display = isCustom ? "block" : "none";
+    }
+
+    function getExperienceExpenseCost(type, quantity) {
+      if (!Number.isSafeInteger(quantity) || quantity < 1) return null;
+      if (type === "attribute" && quantity <= 5) return quantity * 5;
+      if (type === "skill" && quantity <= 5) return quantity * 3;
+      if (type === "specialty" && quantity === 1) return 3;
+      if (type === "edge" && quantity === 1) return 7;
+      if (type === "extra" && quantity === 1) return 3;
+      if (type === "advantage" && quantity <= 7) return quantity * 3;
+      return null;
+    }
+
+    function updateExperienceExpenseControls() {
+      const type = document.getElementById("xp-expense-type").value;
+      const quantity = document.getElementById("xp-expense-quantity");
+      const quantityGroup = document.getElementById("xp-expense-quantity-group");
+      const quantityLabel = document.getElementById("xp-expense-quantity-label");
+      const currentValue = Number(quantity.value) || 1;
+      let options = [];
+
+      if (type === "attribute" || type === "skill") {
+        quantityLabel.textContent = "Niveau visé";
+        options = [1, 2, 3, 4, 5];
+      } else if (type === "advantage") {
+        quantityLabel.textContent = "Nombre de points achetés";
+        options = [1, 2, 3, 4, 5, 6, 7];
+      } else {
+        quantityLabel.textContent = "Quantité";
+        options = [1];
+      }
+
+      quantity.replaceChildren();
+      options.forEach(value => {
+        const option = document.createElement("option");
+        option.value = String(value);
+        option.textContent = String(value);
+        quantity.appendChild(option);
+      });
+      quantity.value = String(options.includes(currentValue) ? currentValue : options[0]);
+      quantityGroup.style.display = type === "specialty" || type === "edge" || type === "extra" ? "none" : "block";
+
+      const cost = getExperienceExpenseCost(type, Number(quantity.value));
+      document.getElementById("xp-expense-cost").textContent = cost === null ? "—" : `${cost} PX`;
+
+      const balance = getExperienceTotals().earned - getExperienceTotals().spent;
+      const submit = document.getElementById("xp-expense-submit");
+      const status = document.getElementById("xp-status");
+      submit.disabled = cost === null || balance < cost;
+      submit.title = balance < (cost || 0) ? "Expérience disponible insuffisante" : "";
+      if (cost !== null && balance < cost) {
+        status.textContent = `Solde insuffisant : ${balance} PX disponibles, ${cost} PX requis.`;
+      } else if (status.textContent.startsWith("Solde insuffisant :")) {
+        status.textContent = "";
+      }
+    }
+
+    function addExperienceGain() {
+      const amountSelection = document.getElementById("xp-gain-amount").value;
+      const amount = amountSelection === "custom"
+        ? Number(document.getElementById("xp-gain-custom-amount").value)
+        : Number(amountSelection);
+      const reason = document.getElementById("xp-gain-reason");
+      const option = reason.options[reason.selectedIndex];
+      const note = document.getElementById("xp-gain-note").value.trim();
+      const status = document.getElementById("xp-status");
+      if (!Number.isSafeInteger(amount) || amount < 1) {
+        status.textContent = "Indiquez un gain d'expérience entier supérieur à zéro.";
+        return;
+      }
+
+      const reasonLabels = {
+        participation: "Participation à la partie",
+        remarkable: "Action ou parole remarquable",
+        "trait-use": "Utilisation intelligente ou critique d'un trait",
+        learning: "Apprentissage important",
+        scenario: "Conclusion d'un scénario",
+        custom: "Récompense personnalisée"
+      };
+      const label = [reasonLabels[option.value], note].filter(Boolean).join(" — ");
+      getExperienceEntries().push({
+        id: `xp_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        type: "gain",
+        points: amount,
+        label,
+        createdAt: new Date().toISOString()
+      });
+      document.getElementById("xp-gain-note").value = "";
+      status.textContent = `Gain de ${amount} PX enregistré.`;
+      renderExperience();
+      autoSave();
+    }
+
+    function addExperienceExpense() {
+      const type = document.getElementById("xp-expense-type").value;
+      const quantity = Number(document.getElementById("xp-expense-quantity").value);
+      const cost = getExperienceExpenseCost(type, quantity);
+      const status = document.getElementById("xp-status");
+      if (cost === null) {
+        status.textContent = "Cette dépense ne correspond pas à un coût d'expérience valide.";
+        return;
+      }
+
+      const totals = getExperienceTotals();
+      const balance = totals.earned - totals.spent;
+      if (cost > balance) {
+        status.textContent = `Solde insuffisant : ${balance} PX disponibles, ${cost} PX requis.`;
+        return;
+      }
+
+      const levelText = type === "attribute" || type === "skill"
+        ? ` · niveau visé ${quantity}`
+        : type === "advantage" ? ` · ${quantity} point${quantity > 1 ? "s" : ""}` : "";
+      const note = document.getElementById("xp-expense-note").value.trim();
+      const label = `${EXPERIENCE_EXPENSE_LABELS[type]}${levelText}${note ? ` — ${note}` : ""}`;
+      getExperienceEntries().push({
+        id: `xp_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        type: "spend",
+        points: cost,
+        label,
+        createdAt: new Date().toISOString()
+      });
+      document.getElementById("xp-expense-note").value = "";
+      status.textContent = `Dépense de ${cost} PX enregistrée.`;
+      renderExperience();
+      autoSave();
+    }
+
+    function removeExperienceEntry(entryId) {
+      const entries = getExperienceEntries();
+      const entry = entries.find(item => item.id === entryId);
+      const totals = getExperienceTotals();
+      if (entry && entry.type === "gain" && totals.earned - entry.points < totals.spent) {
+        document.getElementById("xp-status").textContent = "Retirez d'abord les dépenses financées par ce gain.";
+        return;
+      }
+      currentCharacter.experienceLedger = entries.filter(item => item.id !== entryId);
+      document.getElementById("xp-status").textContent = "Entrée retirée de l'historique.";
+      renderExperience();
+      autoSave();
     }
 
     // 1. Identité
@@ -2523,7 +2998,7 @@
       autoSave();
     }
 
-    // 2. Crédos (Sélection par carte)
+    // 2. Credo (sélection par carte)
     function renderCreeds() {
       const container = document.getElementById('creed-cards-container');
       container.innerHTML = "";
@@ -2550,7 +3025,7 @@
       });
     }
 
-    // 3. Pulsions (Drives) (Sélection par carte)
+    // 3. Pulsions (sélection par carte)
     function renderDrives() {
       const container = document.getElementById('drive-cards-container');
       container.innerHTML = "";
@@ -2592,18 +3067,12 @@
               <span style="font-size: 0.7rem; color: var(--text-dim);">${attr.desc}</span>
             </div>
             <div class="trait-controls">
-              <!-- Dots visuels -->
+              <!-- Points cliquables -->
               <div class="dots-selector">
                 ${[1, 2, 3, 4, 5].map(dot => `
                   <button type="button" class="dot-btn ${dot <= val ? 'filled' : ''}" onclick="setAttributeScore('${attr.id}', ${dot})" title="${attr.name} : ${dot}"></button>
                 `).join('')}
               </div>
-              <!-- Sélecteur strict obligatoire -->
-              <select class="score-select" onchange="setAttributeScore('${attr.id}', parseInt(this.value))">
-                ${[1, 2, 3, 4, 5].map(num => `
-                  <option value="${num}" ${num === val ? 'selected' : ''}>${num}</option>
-                `).join('')}
-              </select>
             </div>
           `;
           col.appendChild(row);
@@ -2662,11 +3131,12 @@
           row.style.alignItems = "stretch";
 
           let specSelectorHTML = "";
-          if (val >= 3) {
+          const isAutoSpecSkill = ['craft', 'performance', 'academics', 'science'].includes(skill.id);
+          if (val >= 1) {
             // Liste déroulante des spécialités officielles de la compétence
             specSelectorHTML = `
               <div style="margin-top: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">
-                <span style="font-size: 0.72rem; color: var(--accent-amber); font-weight: 700;">Spécialité :</span>
+                <span style="font-size: 0.72rem; color: var(--accent-amber); font-weight: 700;">Spécialité${isAutoSpecSkill ? ' (auto)' : ''} :</span>
                 <select class="form-select" style="padding: 0.2rem 0.4rem; font-size: 0.75rem; flex: 1;" onchange="setSkillSpecialty('${skill.id}', this.value)">
                   <option value="">-- Choisir une spécialité --</option>
                   ${skill.specs.map(s => `<option value="${s}" ${s === currentSpec ? 'selected' : ''}>${s}</option>`).join('')}
@@ -2679,21 +3149,15 @@
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <div class="trait-name-wrap">
                 <span class="trait-name">${skill.name}</span>
-                ${currentSpec && val >= 3 ? `<span class="trait-spec">(${currentSpec})</span>` : ''}
+                ${currentSpec && val >= 1 ? `<span class="trait-spec">(${currentSpec})</span>` : ''}
               </div>
               <div class="trait-controls">
-                <!-- Dots visuels -->
+                <!-- Points cliquables -->
                 <div class="dots-selector">
                   ${[1, 2, 3, 4, 5].map(dot => `
                     <button type="button" class="dot-btn ${dot <= val ? 'gold' : ''}" onclick="setSkillScore('${skill.id}', ${dot === val ? dot - 1 : dot})" title="${skill.name} : ${dot}"></button>
                   `).join('')}
                 </div>
-                <!-- Sélecteur strict -->
-                <select class="score-select" onchange="setSkillScore('${skill.id}', parseInt(this.value))">
-                  ${[0, 1, 2, 3, 4, 5].map(num => `
-                    <option value="${num}" ${num === val ? 'selected' : ''}>${num}</option>
-                  `).join('')}
-                </select>
               </div>
             </div>
             ${specSelectorHTML}
@@ -2710,9 +3174,6 @@
         delete currentCharacter.specialties[skillId];
       } else {
         currentCharacter.skills[skillId] = score;
-        if (score < 3 && currentCharacter.specialties[skillId]) {
-          delete currentCharacter.specialties[skillId];
-        }
       }
       renderSkills();
       updateAllComplianceTrackers();
@@ -2729,7 +3190,7 @@
       autoSave();
     }
 
-    // 6. Atouts (Edges) & Améliorations (Perks)
+    // 6. Ascendants et Extras
     function onEdgeConfigChange(val) {
       currentCharacter.edgeConfig = val;
       if (val === '2-1') {
@@ -2763,14 +3224,19 @@
       for (let i = 0; i < edgeSlots; i++) {
         const edgeEntry = currentCharacter.edges[i] || { edgeId: OFFICIAL_EDGES[0].id, perkIds: [] };
         const selectedEdgeObj = OFFICIAL_EDGES.find(e => e.id === edgeEntry.edgeId) || OFFICIAL_EDGES[0];
+        const selectedExtraIds = getSelectedExtraIds(edgeEntry);
+        const legacyExtras = selectedExtraIds
+          .filter(extraId => !selectedEdgeObj.extras.some(extra => extra.id === extraId))
+          .map(extraId => getExtraForId(selectedEdgeObj, extraId));
+        const extrasToRender = [...selectedEdgeObj.extras, ...legacyExtras];
 
         const slotCard = document.createElement('div');
         slotCard.className = "card";
         slotCard.style.background = "var(--bg-card-alt)";
 
-        // Options d'Atouts groupées par catégorie
+        // Options d'Ascendants groupées par catégorie
         let edgeOptionsHTML = "";
-        const categories = ["Ressources (Assets)", "Aptitudes", "Dons (Endowments)"];
+        const categories = ["Dotations", "Aptitudes", "Facultés"];
         categories.forEach(cat => {
           edgeOptionsHTML += `<optgroup label="${cat}">`;
           OFFICIAL_EDGES.filter(e => e.category === cat).forEach(e => {
@@ -2779,37 +3245,38 @@
           edgeOptionsHTML += `</optgroup>`;
         });
 
-        // Améliorations associées à cet atout
-        let perksHTML = "";
-        if (selectedEdgeObj.perks && selectedEdgeObj.perks.length > 0) {
-          perksHTML = `
+        // Extras associés à cet Ascendant
+        let extrasHTML = "";
+        if (extrasToRender.length > 0) {
+          extrasHTML = `
             <div style="margin-top: 0.85rem;">
-              <span class="form-label" style="font-size: 0.8rem; color: var(--accent-amber);">Améliorations (Perks) disponibles :</span>
+              <span class="form-label" style="font-size: 0.8rem; color: var(--accent-amber);">Extras disponibles :</span>
               <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.35rem;">
-                ${selectedEdgeObj.perks.map(p => {
-                  const isChecked = edgeEntry.perkIds.includes(p.id);
+                ${extrasToRender.map(extra => {
+                  const isChecked = selectedExtraIds.includes(extra.id);
                   return `
                     <label style="display: flex; align-items: flex-start; gap: 0.5rem; background: var(--bg-input); padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); cursor: pointer;">
-                      <input type="checkbox" style="margin-top: 3px; accent-color: var(--accent-red);" ${isChecked ? 'checked' : ''} onchange="toggleEdgePerk(${i}, '${p.id}', this.checked)">
+                      <input type="checkbox" data-extra-id="${escapeHTML(extra.id)}" style="margin-top: 3px; accent-color: var(--accent-red);" ${isChecked ? 'checked' : ''}>
                       <div>
-                        <strong style="font-size: 0.85rem; color: #fff;">${p.name}</strong>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">${p.desc}</div>
+                        <strong style="font-size: 0.85rem; color: #fff;">${extra.name} ${extra.custom ? '<span class="card-badge">Personnalisé conservé</span>' : ''}</strong>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${extra.desc}</div>
                       </div>
                     </label>
                   `;
                 }).join('')}
               </div>
+              ${legacyExtras.length > 0 ? '<div class="form-help">Les anciens Extras personnalisés sont conservés pour cette fiche; ils peuvent être retirés mais ne font pas partie du catalogue officiel.</div>' : ''}
             </div>
           `;
         }
 
         slotCard.innerHTML = `
           <div class="card-header" style="margin-bottom: 0.75rem;">
-            <h3 style="font-size: 0.95rem; color: #fc8181;">Atout n°${i + 1}</h3>
+            <h3 style="font-size: 0.95rem; color: #fc8181;">Ascendant n°${i + 1}</h3>
             <span class="card-badge">${selectedEdgeObj.category}</span>
           </div>
           <div class="form-group">
-            <label class="form-label" for="edge-slot-select-${i}">Choisir l'Atout officiel <span class="req">*</span></label>
+            <label class="form-label" for="edge-slot-select-${i}">Choisir l'Ascendant officiel <span class="req">*</span></label>
             <select id="edge-slot-select-${i}" class="form-select" onchange="changeSlotEdge(${i}, this.value)">
               ${edgeOptionsHTML}
             </select>
@@ -2817,8 +3284,13 @@
           <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
             ${selectedEdgeObj.desc}
           </div>
-          ${perksHTML}
+          ${extrasHTML}
         `;
+        slotCard.querySelectorAll('input[data-extra-id]').forEach(input => {
+          input.addEventListener('change', event => {
+            toggleEdgeExtra(i, event.currentTarget.dataset.extraId, event.currentTarget.checked);
+          });
+        });
         container.appendChild(slotCard);
       }
       updateEdgesCompliance();
@@ -2836,15 +3308,15 @@
       autoSave();
     }
 
-    function toggleEdgePerk(slotIndex, perkId, isChecked) {
+    function toggleEdgeExtra(slotIndex, extraId, isChecked) {
       if (!currentCharacter.edges[slotIndex]) return;
-      let perks = currentCharacter.edges[slotIndex].perkIds || [];
+      let selectedExtras = getSelectedExtraIds(currentCharacter.edges[slotIndex]);
       if (isChecked) {
-        if (!perks.includes(perkId)) perks.push(perkId);
+        if (!selectedExtras.includes(extraId)) selectedExtras.push(extraId);
       } else {
-        perks = perks.filter(id => id !== perkId);
+        selectedExtras = selectedExtras.filter(id => id !== extraId);
       }
-      currentCharacter.edges[slotIndex].perkIds = perks;
+      currentCharacter.edges[slotIndex].perkIds = selectedExtras;
       updateEdgesCompliance();
       autoSave();
     }
@@ -3015,22 +3487,30 @@
 
     function updateEdgesCompliance() {
       const isConfig21 = currentCharacter.edgeConfig === '2-1';
-      let totalPerks = 0;
-      currentCharacter.edges.forEach(e => {
-        totalPerks += (e.perkIds || []).length;
+      let totalOfficialExtras = 0;
+      let totalCustomExtras = 0;
+      currentCharacter.edges.forEach(edgeEntry => {
+        const edge = OFFICIAL_EDGES.find(item => item.id === edgeEntry.edgeId);
+        getSelectedExtraIds(edgeEntry).forEach(extraId => {
+          if (edge && edge.extras.some(extra => extra.id === extraId)) totalOfficialExtras++;
+          else totalCustomExtras++;
+        });
       });
 
       let isOk = false;
       if (isConfig21) {
-        isOk = (currentCharacter.edges.length === 2 && totalPerks === 1);
+        isOk = (currentCharacter.edges.length === 2 && totalOfficialExtras === 1 && totalCustomExtras === 0);
       } else {
-        isOk = (currentCharacter.edges.length === 1 && totalPerks === 2);
+        isOk = (currentCharacter.edges.length === 1 && totalOfficialExtras === 2 && totalCustomExtras === 0);
       }
 
       const badge = document.getElementById('edges-quota-badge');
       if (badge) {
         badge.className = isOk ? "card-badge valid" : "card-badge warning";
-        badge.textContent = isConfig21 ? `Config 2-1 : 2 Atouts (${currentCharacter.edges.length}/2), 1 Perk (${totalPerks}/1)` : `Config 1-2 : 1 Atout (${currentCharacter.edges.length}/1), 2 Perks (${totalPerks}/2)`;
+        const quota = isConfig21
+          ? `Configuration 2-1 : 2 Ascendants (${currentCharacter.edges.length}/2), 1 Extra officiel (${totalOfficialExtras}/1)`
+          : `Configuration 1-2 : 1 Ascendant (${currentCharacter.edges.length}/1), 2 Extras officiels (${totalOfficialExtras}/2)`;
+        badge.textContent = `${quota}${totalCustomExtras ? ` • ${totalCustomExtras} personnalisé(s) à valider` : ''}`;
       }
       return isOk;
     }
@@ -3080,7 +3560,7 @@
        APPLICATION DE MODÈLES RAPIDES LÉGAUX (PRESETS)
        =================================================================== */
     function applyPresetArch() {
-      const choice = prompt("Choisissez un modèle préconfiguré 100% légal :\n1. Combattant Tactique (Martial)\n2. Enquêteur Occulte (Inquisiteur)\n3. Hacker Clandestin (Clandestin)", "1");
+      const choice = prompt("Choisissez un modèle préconfiguré conforme aux règles :\n1. Combattant tactique (Martial)\n2. Enquêteur occulte (Investigateur)\n3. Hacker clandestin (Clandestin)", "1");
       let selectedPreset = null;
       if (choice === "1") selectedPreset = PRESETS[0];
       else if (choice === "2") selectedPreset = PRESETS[1];
@@ -3103,13 +3583,13 @@
        SYNCHRONISATION ET GESTION DU MODE JEU (PLAY MODE)
        =================================================================== */
     function syncPlayModeView() {
-      // Nom, crédo, motivation
+      // Nom, credo et Pulsion
       document.getElementById('play-hero-name').textContent = currentCharacter.name || "Chasseur Sans Nom";
       
       const creedObj = OFFICIAL_CREEDS.find(c => c.id === currentCharacter.creed);
       const driveObj = OFFICIAL_DRIVES.find(d => d.id === currentCharacter.drive);
 
-      document.getElementById('play-hero-meta').textContent = `Crédo : ${creedObj ? creedObj.name : 'Inconnu'} • Cellule : ${currentCharacter.cell || 'Non assignée'}`;
+      document.getElementById('play-hero-meta').textContent = `Credo : ${creedObj ? creedObj.name : 'Inconnu'} • Cellule : ${currentCharacter.cell || 'Non assignée'}`;
       document.getElementById('play-hero-drive').textContent = driveObj ? `${driveObj.name} (« ${driveObj.desc} »)` : "-";
       document.getElementById('play-hero-redemption').textContent = driveObj ? driveObj.redemption : "-";
       document.getElementById('play-hero-ambition').textContent = currentCharacter.ambition || "Non définie";
@@ -3120,9 +3600,10 @@
       renderWillpowerTrack();
 
       // Pistes de cellule
-      document.getElementById('cell-desperation-val').textContent = currentCharacter.cellDesperation || 1;
-      document.getElementById('cell-danger-val').textContent = currentCharacter.cellDanger || 1;
-      document.getElementById('roll-desp-dice-count').textContent = currentCharacter.cellDesperation || 1;
+      const desperationDice = getCellDesperation();
+      document.getElementById('cell-desperation-val').textContent = desperationDice;
+      document.getElementById('cell-danger-val').textContent = getCellDanger();
+      document.getElementById('roll-desp-dice-count').textContent = `${desperationDice} dé${desperationDice === 1 ? '' : 's'} de Détresse`;
 
       // État de désespoir
       syncDespairBanner();
@@ -3135,29 +3616,28 @@
       renderQuickPlayLists();
     }
 
-    // Calcul de la Santé Max = Vigueur + 3 (+ Avantage Santé de fer)
+    // Calcul de la Santé Max = Vigueur + 3 (-1 si Handicap Malédiction de vieillesse)
     function getMaxHealth() {
       let stam = currentCharacter.attributes.stamina || 1;
-      let hasIronStamina = currentCharacter.advantages.some(a => a.id === 'iron_stamina');
-      return stam + 3 + (hasIronStamina ? 1 : 0);
+      let hasAgingCurse = (currentCharacter.flaws || []).some(f => f.id === 'aging_curse');
+      return Math.max(1, stam + 3 - (hasAgingCurse ? 1 : 0));
     }
 
-    // Calcul de la Volonté Max = Sang-froid + Résolution (+ Avantage Volonté d'acier)
+    // Calcul de la Volonté Max = Sang-froid + Résolution
     function getMaxWillpower() {
       let comp = currentCharacter.attributes.composure || 1;
       let res = currentCharacter.attributes.resolve || 1;
-      let hasIronWill = currentCharacter.advantages.some(a => a.id === 'iron_will');
-      return comp + res + (hasIronWill ? 1 : 0);
+      return comp + res;
     }
 
     function renderHealthTrack() {
       const maxH = getMaxHealth();
-      document.getElementById('play-health-counter').textContent = `Max : ${maxH}`;
-      const container = document.getElementById('play-health-boxes');
-      container.innerHTML = "";
-
       let sup = currentCharacter.healthDamage.superficial || 0;
       let agg = currentCharacter.healthDamage.aggravated || 0;
+      const isWeakened = (sup + agg >= maxH);
+      document.getElementById('play-health-counter').textContent = isWeakened ? `Max : ${maxH} (⚠️ Affaibli -2 dés)` : `Max : ${maxH}`;
+      const container = document.getElementById('play-health-boxes');
+      container.innerHTML = "";
 
       for (let i = 0; i < maxH; i++) {
         const box = document.createElement('div');
@@ -3212,12 +3692,12 @@
 
     function renderWillpowerTrack() {
       const maxW = getMaxWillpower();
-      document.getElementById('play-willpower-counter').textContent = `Max : ${maxW}`;
-      const container = document.getElementById('play-willpower-boxes');
-      container.innerHTML = "";
-
       let sup = currentCharacter.willpowerDamage.superficial || 0;
       let agg = currentCharacter.willpowerDamage.aggravated || 0;
+      const isWeakened = (sup + agg >= maxW);
+      document.getElementById('play-willpower-counter').textContent = isWeakened ? `Max : ${maxW} (⚠️ Affaibli -2 dés)` : `Max : ${maxW}`;
+      const container = document.getElementById('play-willpower-boxes');
+      container.innerHTML = "";
 
       for (let i = 0; i < maxW; i++) {
         const box = document.createElement('div');
@@ -3266,24 +3746,35 @@
       autoSave();
     }
 
-    // Gestion de la Détresse & du Danger
+    // Gestion de la Détresse et du Danger
+    function getCellDesperation() {
+      const desp = Number(currentCharacter.cellDesperation);
+      return Number.isFinite(desp) ? Math.min(5, Math.max(1, Math.floor(desp))) : 1;
+    }
+
+    function getCellDanger() {
+      const danger = Number(currentCharacter.cellDanger);
+      return Number.isFinite(danger) ? Math.min(5, Math.max(0, Math.floor(danger))) : 0;
+    }
+
     function adjustCellDesperation(delta) {
-      let val = (currentCharacter.cellDesperation || 1) + delta;
+      let val = getCellDesperation() + delta;
       if (val < 1) val = 1;
       if (val > 5) val = 5;
       currentCharacter.cellDesperation = val;
       document.getElementById('cell-desperation-val').textContent = val;
-      document.getElementById('roll-desp-dice-count').textContent = val;
+      document.getElementById('roll-desp-dice-count').textContent = `${val} dé${val === 1 ? '' : 's'} de Détresse`;
       calculateRollPool();
       autoSave();
     }
 
     function adjustCellDanger(delta) {
-      let val = (currentCharacter.cellDanger || 1) + delta;
-      if (val < 1) val = 1;
+      let val = getCellDanger() + delta;
+      if (val < 0) val = 0;
       if (val > 5) val = 5;
       currentCharacter.cellDanger = val;
       document.getElementById('cell-danger-val').textContent = val;
+      calculateRollPool();
       autoSave();
     }
 
@@ -3369,12 +3860,15 @@
       let totalBase = attrScore + skillScore + mod + specBonus;
       if (totalBase < 1) totalBase = 1;
 
-      let desperationDice = useDesperation ? (currentCharacter.cellDesperation || 1) : 0;
+      let desperationDice = useDesperation ? getCellDesperation() : 0;
       let regularDice = totalBase;
 
-      // Dans le système WoD, les dés de détresse ne s'ajoutent pas au-delà sauf règle H5 où ils s'ajoutent
-      // Selon H5 p. 128 : "When you tap your Drive, you ADD Desperation Dice equal to the cell's Desperation rating to your pool."
-      document.getElementById('pool-preview-badge').textContent = `Réserve : ${regularDice} Réguliers + ${desperationDice} Détresse = ${regularDice + desperationDice} Dés`;
+      // La Pulsion ajoute autant de dés de Détresse que la Détresse actuelle.
+      const regularDiceLabel = `${regularDice} dé${regularDice === 1 ? '' : 's'} ordinaire${regularDice === 1 ? '' : 's'}`;
+      const desperationDiceLabel = `${desperationDice} dé${desperationDice === 1 ? '' : 's'} de Détresse`;
+      const totalDice = regularDice + desperationDice;
+      const totalDiceLabel = `${totalDice} dé${totalDice === 1 ? '' : 's'}`;
+      document.getElementById('pool-preview-badge').textContent = `Groupement : ${regularDiceLabel} + ${desperationDiceLabel} = ${totalDiceLabel}`;
 
       return { regularDice, desperationDice };
     }
@@ -3442,21 +3936,18 @@
       const edgesContainer = document.getElementById('play-edges-summary');
       edgesContainer.innerHTML = "";
       if (currentCharacter.edges.length === 0) {
-        edgesContainer.innerHTML = `<div style="font-size: 0.78rem; color: var(--text-dim); padding: 0.5rem;">Aucun atout sélectionné.</div>`;
+        edgesContainer.innerHTML = `<div style="font-size: 0.78rem; color: var(--text-dim); padding: 0.5rem;">Aucun Ascendant sélectionné.</div>`;
       } else {
         currentCharacter.edges.forEach(e => {
           const edgeObj = OFFICIAL_EDGES.find(oe => oe.id === e.edgeId);
           if (edgeObj) {
-            const perkNames = (e.perkIds || []).map(pid => {
-              const p = edgeObj.perks.find(op => op.id === pid);
-              return p ? p.name : pid;
-            });
+            const extras = getSelectedExtraIds(e).map(extraId => getExtraForId(edgeObj, extraId));
             const div = document.createElement('div');
             div.style.cssText = "background: var(--bg-input); border: 1px solid var(--border-color); padding: 0.5rem; border-radius: var(--radius-sm); margin-bottom: 0.4rem;";
             div.innerHTML = `
               <strong style="font-size: 0.85rem; color: #fc8181;">${edgeObj.name}</strong>
               <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">${edgeObj.desc}</div>
-              ${perkNames.length > 0 ? `<div style="font-size: 0.72rem; color: var(--accent-amber); margin-top: 0.25rem;">Amélioration(s) : ${perkNames.join(', ')}</div>` : ''}
+              ${extras.length > 0 ? `<div style="font-size: 0.72rem; color: var(--accent-amber); margin-top: 0.25rem;">Extra${extras.length > 1 ? 's' : ''} : ${extras.map(extra => `${escapeHTML(extra.name)}${extra.custom ? ' (personnalisé)' : ''}`).join(', ')}</div>` : ''}
             `;
             edgesContainer.appendChild(div);
           }
@@ -3468,6 +3959,11 @@
        MOTEUR DE SIMULATION DE JETS D10 (STORYTELLER H5)
        =================================================================== */
     function executeRoll() {
+      if (lastRollData && !lastRollData.finalized) {
+        alert("Terminez d'abord la résolution du jet précédent.");
+        return;
+      }
+
       const { regularDice, desperationDice } = calculateRollPool();
       const difficulty = parseInt(document.getElementById('roll-select-diff').value) || 2;
 
@@ -3498,7 +3994,9 @@
         desperationDice,
         rollsRegular: [...rollsRegular],
         rollsDesperation: [...rollsDesperation],
-        difficulty
+        difficulty,
+        willpowerRerolled: false,
+        finalized: false
       };
 
       analyzeAndDisplayRoll(rollsRegular, rollsDesperation, difficulty);
@@ -3513,7 +4011,7 @@
       let totalTens = 0;
       let desperationOnes = 0;
 
-      // 1. Dés réguliers
+      // 1. Dés ordinaires
       rollsRegular.forEach(val => {
         let isSuccess = val >= 6;
         let isTen = val === 10;
@@ -3524,7 +4022,7 @@
         die.className = `die regular ${isTen ? 'critical' : (isSuccess ? 'success' : '')}`;
         die.innerHTML = `
           <span>${val}</span>
-          <span class="die-sub">${val === 10 ? 'CRIT' : (isSuccess ? 'SUCCÈS' : 'ÉCHEC')}</span>
+          <span class="die-sub">${isSuccess ? 'RÉUSSITE' : 'ÉCHEC'}</span>
         `;
         displayArea.appendChild(die);
       });
@@ -3543,83 +4041,155 @@
         die.className = `die desperation ${isTen ? 'critical' : (isSuccess ? 'success' : (isOne ? 'fumble' : ''))}`;
         die.innerHTML = `
           <span>${val}</span>
-          <span class="die-sub">${isOne ? 'DANGER' : (val === 10 ? 'CRIT' : (isSuccess ? 'SUCCÈS' : 'ÉCHEC'))}</span>
+          <span class="die-sub">${isOne ? 'DANGER' : (isSuccess ? 'RÉUSSITE' : 'ÉCHEC')}</span>
         `;
         displayArea.appendChild(die);
       });
 
-      // Règle des critiques : Paires de 10 = +2 succès bonus par paire
+      // Chaque paire de 10 accorde 2 réussites supplémentaires.
       const critPairs = Math.floor(totalTens / 2);
       const totalSuccesses = successes + (critPairs * 2);
 
       const isOverallSuccess = totalSuccesses >= difficulty;
 
-      // Analyse narrative H5 officielle
-      let badgeClass = "";
-      let badgeText = "";
+      const currentWillpowerDamage = currentCharacter.willpowerDamage || { superficial: 0, aggravated: 0 };
+      const canReroll = Boolean(
+        lastRollData &&
+        !lastRollData.willpowerRerolled &&
+        rollsRegular.some(val => val < 6) &&
+        currentWillpowerDamage.aggravated < getMaxWillpower()
+      );
+      const rerollButton = document.getElementById('btn-reroll-willpower');
+      const finishButton = document.getElementById('btn-resolve-without-reroll');
+      const resolutionOptions = document.getElementById('distress-resolution-options');
+      rerollButton.style.display = canReroll ? 'inline-flex' : 'none';
+      finishButton.style.display = canReroll ? 'inline-flex' : 'none';
+      resolutionOptions.style.display = 'none';
+      resolutionOptions.innerHTML = "";
 
-      if (desperationOnes > 0) {
-        if (isOverallSuccess) {
-          // Excès de zèle (Overreach)
-          badgeClass = "roll-summary-badge overreach";
-          badgeText = `⚠️ EXCÈS DE ZÈLE (OVERREACH) ! [${totalSuccesses} succès vs diff ${difficulty}] — Votre action réussit, mais au moins un '1' sur un dé de Détresse fait grimper le Danger de la cellule de +1 !`;
-          playAudio('warning');
-          // Augmenter automatiquement le Danger
-          adjustCellDanger(1);
+      let badgeClass = "roll-summary-badge";
+      let badgeText = "";
+      let shouldLog = !canReroll;
+
+      if (desperationOnes > 0 && canReroll) {
+        badgeClass += " overreach";
+        badgeText = `RÉSULTAT PROVISOIRE [${totalSuccesses} réussites / difficulté ${difficulty}] — Relancez éventuellement les dés ordinaires avant de résoudre les ${desperationOnes} « 1 » de Détresse.`;
+        shouldLog = false;
+      } else if (desperationOnes > 0 && isOverallSuccess) {
+        badgeClass += " overreach";
+        badgeText = `VICTOIRE AVEC ${desperationOnes} « 1 » DE DÉTRESSE [${totalSuccesses} réussites / difficulté ${difficulty}] — Choisissez l'issue.`;
+        showDistressResolutionOptions(desperationOnes, totalSuccesses, difficulty);
+        shouldLog = false;
+      } else if (desperationOnes > 0) {
+        badgeClass += " despair";
+        badgeText = `☠ DÉSESPOIR ! [${totalSuccesses} réussites / difficulté ${difficulty}] — Le jet échoue et le Chasseur sombre dans le Désespoir.`;
+        playAudio('despair');
+        currentCharacter.inDespair = true;
+        syncDespairBanner();
+        calculateRollPool();
+        autoSave();
+      } else if (isOverallSuccess) {
+        if (critPairs > 0) {
+          badgeClass += " success-crit";
+          badgeText = `★ VICTOIRE CRITIQUE ! [${totalSuccesses} réussites (${critPairs} paire${critPairs > 1 ? 's' : ''} de 10) / difficulté ${difficulty}] — Triomphe spectaculaire !`;
+          playAudio('crit');
         } else {
-          // Désespoir (Despair)
-          badgeClass = "roll-summary-badge despair";
-          badgeText = `☠ DÉSESPOIR (DESPAIR) ! [${totalSuccesses} succès vs diff ${difficulty}] — Jet raté avec un '1' sur un dé de Détresse ! Le chasseur sombre dans le Désespoir et perd l'accès à sa Pulsion.`;
-          playAudio('despair');
-          currentCharacter.inDespair = true;
-          syncDespairBanner();
-          autoSave();
+          badgeClass += " success-normal";
+          badgeText = `✓ VICTOIRE ! [${totalSuccesses} réussites / difficulté ${difficulty}]`;
+          playAudio('success');
         }
       } else {
-        if (isOverallSuccess) {
-          if (critPairs > 0) {
-            badgeClass = "roll-summary-badge success-crit";
-            badgeText = `★ RÉUSSITE CRITIQUE MAJEURE ! [${totalSuccesses} succès (${critPairs} paire${critPairs > 1 ? 's' : ''} de 10) vs diff ${difficulty}] — Triomphe spectaculaire !`;
-            playAudio('crit');
-          } else {
-            badgeClass = "roll-summary-badge success-normal";
-            badgeText = `✓ SUCCÈS CONFIRMÉ ! [${totalSuccesses} succès vs difficulté ${difficulty}]`;
-            playAudio('success');
-          }
-        } else {
-          badgeClass = "roll-summary-badge failure";
-          badgeText = `✗ ÉCHEC... [${totalSuccesses} succès vs difficulté ${difficulty}]`;
-          playAudio('fail');
-        }
+        badgeClass += " failure";
+        badgeText = `✗ ÉCHEC... [${totalSuccesses} réussites / difficulté ${difficulty}]`;
+        playAudio('fail');
+      }
+
+      if (canReroll && desperationOnes === 0) {
+        badgeText += " — Relance de Volonté possible avant de terminer le jet.";
+        shouldLog = false;
       }
 
       badge.className = badgeClass;
       badge.textContent = badgeText;
 
-      // Afficher le bouton de relance de volonté si des dés réguliers ont échoué
-      const canReroll = rollsRegular.some(val => val < 6);
-      document.getElementById('btn-reroll-willpower').style.display = canReroll ? 'inline-flex' : 'none';
-
-      // Ajouter à l'historique
-      logRollEntry(totalSuccesses, difficulty, badgeText, rollsRegular, rollsDesperation);
+      if (shouldLog && lastRollData && !lastRollData.finalized) {
+        lastRollData.finalized = true;
+        logRollEntry(totalSuccesses, difficulty, badgeText, rollsRegular, rollsDesperation);
+      }
     }
 
-    // Relance de Volonté (Relance jusqu'à 3 dés réguliers ratés)
+    function showDistressResolutionOptions(desperationOnes, successes, difficulty) {
+      const options = document.getElementById('distress-resolution-options');
+      options.innerHTML = "";
+      options.style.display = 'flex';
+
+      const overreachButton = document.createElement('button');
+      overreachButton.className = 'btn-reroll';
+      overreachButton.textContent = `Conserver la victoire — Viser trop haut (+${desperationOnes} Danger)`;
+      overreachButton.addEventListener('click', () => {
+        adjustCellDanger(desperationOnes);
+        const summary = document.getElementById('roll-summary-badge');
+        summary.className = 'roll-summary-badge overreach';
+        summary.textContent = `⚠️ VISER TROP HAUT — Victoire conservée; Danger +${desperationOnes}.`;
+        options.style.display = 'none';
+        finalizeCurrentRoll(successes, difficulty, summary.textContent);
+        playAudio('warning');
+      });
+
+      const despairButton = document.createElement('button');
+      despairButton.className = 'btn-action';
+      despairButton.textContent = 'Renoncer à la victoire — échouer et sombrer dans le Désespoir';
+      despairButton.addEventListener('click', () => {
+        currentCharacter.inDespair = true;
+        syncDespairBanner();
+        calculateRollPool();
+        autoSave();
+        const summary = document.getElementById('roll-summary-badge');
+        summary.className = 'roll-summary-badge despair';
+        summary.textContent = '☠ DÉSESPOIR — Vous renoncez à la victoire et sombrez dans le Désespoir.';
+        options.style.display = 'none';
+        finalizeCurrentRoll(successes, difficulty, summary.textContent);
+        playAudio('despair');
+      });
+
+      options.append(overreachButton, despairButton);
+    }
+
+    function finalizeCurrentRoll(successes, difficulty, summaryText) {
+      if (!lastRollData || lastRollData.finalized) return;
+      lastRollData.finalized = true;
+      logRollEntry(successes, difficulty, summaryText, lastRollData.rollsRegular, lastRollData.rollsDesperation);
+    }
+
+    function resolveRollWithoutReroll() {
+      if (!lastRollData || lastRollData.willpowerRerolled) return;
+      lastRollData.willpowerRerolled = true;
+      analyzeAndDisplayRoll(lastRollData.rollsRegular, lastRollData.rollsDesperation, lastRollData.difficulty);
+    }
+
+    // Relance de Volonté (jusqu'à 3 dés ordinaires ratés)
     function rerollWithWillpower() {
-      if (!lastRollData) return;
+      if (!lastRollData || lastRollData.willpowerRerolled) return;
       
       // Cocher 1 case de dégât superficiel de Volonté
       const maxW = getMaxWillpower();
+      currentCharacter.willpowerDamage = currentCharacter.willpowerDamage || { superficial: 0, aggravated: 0 };
       let sup = currentCharacter.willpowerDamage.superficial || 0;
       let agg = currentCharacter.willpowerDamage.aggravated || 0;
+      if (agg >= maxW || !lastRollData.rollsRegular.some(val => val < 6)) return;
       if (sup + agg < maxW) {
         currentCharacter.willpowerDamage.superficial++;
-        renderWillpowerTrack();
+      } else if (sup > 0) {
+        // Règle d'Affaiblissement : convertit 1 dégât superficiel en dégât aggravé
+        currentCharacter.willpowerDamage.superficial--;
+        currentCharacter.willpowerDamage.aggravated++;
       }
+      lastRollData.willpowerRerolled = true;
+      renderWillpowerTrack();
 
       playAudio('dice');
 
-      // Identifier jusqu'à 3 dés réguliers qui ne sont pas des succès (< 6)
+      // Identifier jusqu'à 3 dés ordinaires qui n'ont pas donné de réussite (< 6)
       let rerolledCount = 0;
       for (let i = 0; i < lastRollData.rollsRegular.length; i++) {
         if (lastRollData.rollsRegular[i] < 6 && rerolledCount < 3) {
@@ -3630,6 +4200,7 @@
 
       // Désactiver le bouton de relance pour ce jet
       document.getElementById('btn-reroll-willpower').style.display = 'none';
+      document.getElementById('btn-resolve-without-reroll').style.display = 'none';
 
       analyzeAndDisplayRoll(lastRollData.rollsRegular, lastRollData.rollsDesperation, lastRollData.difficulty);
       autoSave();
@@ -3644,7 +4215,7 @@
       entry.innerHTML = `
         <div>
           <span style="color: var(--text-dim); margin-right: 0.5rem;">[${time}]</span>
-          <span style="color: #fff; font-weight: 700;">${successes} succès (diff ${diff})</span> : 
+          <span style="color: #fff; font-weight: 700;">${successes} réussites (difficulté ${diff})</span> :
           <span style="color: var(--text-muted); font-size: 0.75rem;">${summaryText.substring(0, 75)}...</span>
         </div>
         <div style="font-size: 0.72rem; color: var(--accent-amber);">
@@ -3827,7 +4398,7 @@
           row.innerHTML = `
             <div>
               <strong style="color: #fff; font-size: 0.95rem;">${c.name}</strong>
-              <div style="font-size: 0.75rem; color: var(--accent-amber);">Crédo : ${creedObj ? creedObj.name : 'Non défini'} ${isCurrent ? '• (Personnage Actuel)' : ''}</div>
+              <div style="font-size: 0.75rem; color: var(--accent-amber);">Credo : ${creedObj ? creedObj.name : 'Non défini'} ${isCurrent ? '• (Personnage actuel)' : ''}</div>
             </div>
             <div style="display: flex; gap: 0.4rem;">
               ${!isCurrent ? `<button class="btn-action primary" onclick="loadCharacterById('${c.id}')" style="font-size: 0.75rem;">Charger</button>` : ''}
